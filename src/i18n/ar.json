@@ -405,5 +405,6 @@
   "dataset.makersName": "سجلات مصنّعي المضخات والصمامات في السعودية",
   "dataset.makersDescription": "سجلات مصنّعين معتمدة تشمل فئات المنتجات والمواقع وروابط المصادر وتواريخ المراجعة.",
   "article.presentation": "التنقّل في الموقع",
-  "article.documentation": "وثائق المشروع"
+  "article.documentation": "وثائق المشروع",
+  "product.reviewedItems": "عدد بنود القائمة التي تحقّقنا منها ضمن هذه الفئة: {n}"
 }

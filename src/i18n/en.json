@@ -405,5 +405,6 @@
   "dataset.makersName": "Saudi pump and valve maker records",
   "dataset.makersDescription": "Approved manufacturer records with product groups, locations, source links and review dates.",
   "article.presentation": "Website navigation",
-  "article.documentation": "Project documentation"
+  "article.documentation": "Project documentation",
+  "product.reviewedItems": "Reviewed list items in this group: {n}"
 }

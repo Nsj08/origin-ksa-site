@@ -48,6 +48,11 @@ export type Product = {
     source?: string;
     document?: string;
     document_date?: string;
+    item_wording?: string;
+    item_lang?: 'ar' | 'en';
+    items?: {claim:string; claim_ar:string; item_wording:string; item_lang:'ar'|'en'; source:string; page:string; document:string;
+      document_date:string; checked:string; effective_date?:string; notice_wording?:string;
+      notice_source?:string; notice_document?:string; notice_page?:string}[];
     page?: string;
     checked?: string;
   };

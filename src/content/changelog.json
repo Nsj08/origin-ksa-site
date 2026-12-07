@@ -1,0 +1,58 @@
+[
+  {
+    "date": "2026-12-07",
+    "type": "procurement",
+    "text": {
+      "en": "Documented how to check a tender item against the Saudi Mandatory List.",
+      "ar": "وثّقنا طريقة التحقق من مطابقة بند المنافسة للقائمة الإلزامية السعودية."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "directory",
+    "text": {
+      "en": "Added a searchable directory of approved Saudi makers, with sources and downloads.",
+      "ar": "أضفنا دليلًا للمصنّعين السعوديين المعتمد نشرهم، مع المصادر وإمكانية تنزيل السجلات."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "research",
+    "text": {
+      "en": "Added a local experiment for comparing product search with a query classifier.",
+      "ar": "أضفنا تجربة محلية لمقارنة بحث المنتجات بمصنّف لعبارات البحث."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "search",
+    "text": {
+      "en": "Search now handles more trade terms, sizes and product names. Methods reports its results on the seed queries.",
+      "ar": "يوسّع البحث تغطية مسميات السوق والمقاسات وأسماء المنتجات. وتعرض صفحة المنهجية نتائج الاختبار على العبارات الأولية."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "evaluation",
+    "text": {
+      "en": "Added a reproducible benchmark of 67 English and Arabic searches.",
+      "ar": "أضفنا اختبارًا يمكن تكراره لقياس نتائج 67 عبارة بحث بالعربية والإنجليزية."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "maintenance",
+    "text": {
+      "en": "Added email as the main route for product corrections and kept GitHub Issues as a public option. Updated verification dependencies.",
+      "ar": "أضفنا البريد الإلكتروني وسيلةً رئيسية لطلب تصحيح معلومات المنتجات، وأبقينا طلبات GitHub خيارًا علنيًا. وحدّثنا حزم التحقق من الموقع."
+    }
+  },
+  {
+    "date": "2026-11-18",
+    "type": "release",
+    "text": {
+      "en": "This version covers pumps, valves and their parts. It adds bilingual search, reported import origins and values, concentration labels, supplier-stop illustrations and a process for reviewing local evidence.",
+      "ar": "تشمل هذه النسخة المضخات والصمامات وأجزاءها. وتتيح البحث باللغتين، وتعرض مصادر الواردات وقيمها وتصنيف تركّزها ومثالًا افتراضيًا لتوقف أكبر مورّد. كما تتيح للمالك مراجعة أدلة التصنيع المحلي."
+    }
+  }
+]

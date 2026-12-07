@@ -1,0 +1,23 @@
+[
+  {
+    "id": "avk-saudi",
+    "claimKey": "a35f28e3ab94e829c6ccddded4e8e096014572a97cc1c41dba03395d9acda701",
+    "city": {
+      "en": "Jeddah",
+      "ar": "جدة"
+    },
+    "zone": null,
+    "activity": "manufactures",
+    "productTypes": [
+      {
+        "en": "Gate valves",
+        "ar": "صمامات بوابية"
+      },
+      {
+        "en": "Butterfly valves",
+        "ar": "صمامات فراشة"
+      }
+    ],
+    "recheck": "2027-11-18"
+  }
+]

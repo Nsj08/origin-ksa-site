@@ -197,7 +197,7 @@
   "article.repoPrivate": "The source repository is private.",
   "article.ties": "Tied products share the average of their ranks. The 100% cap can create ties as the assumed growth rises.",
   "article.sourceYear": "Reporting year",
-  "article.release": "Version 1",
+  "article.release": "Release",
   "product.calculationCredit": "Calculations by Origin KSA",
   "product.riskReasonLow": "Imports are spread across supplier countries.",
   "product.listPendingAnswer": "We have no approved document match for this group.",
@@ -260,5 +260,10 @@
   "article.fingerprints": "Source file checksums (CSV)",
   "article.versionNote": "The UN can revise a year after retrieval. The indicator checksum identifies this download. The source checksums identify the files used in the calculation.",
   "product.shareBand": "The largest country supplied {share} of import value. The {label} band begins at {threshold}.",
-  "product.correctionForm": "Open the correction form"
+  "product.correctionForm": "Open the correction form",
+  "article.maintenance": "Maintenance",
+  "article.emailPrivacyTitle": "Corrections by email",
+  "article.emailPrivacyBody": "If you send us an email, we receive your email address, message and any attachments you choose to send. We use them to review your request and reply. Gmail processes these messages under Google’s privacy policy. Send only the details needed for your request.",
+  "product.reportByEmail": "Send a correction by email",
+  "article.evaluation": "Search evaluation"
 }

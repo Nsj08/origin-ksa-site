@@ -197,7 +197,7 @@
   "article.repoPrivate": "مستودع الشفرة المصدرية خاص.",
   "article.ties": "تأخذ الفئات المتعادلة متوسط مراتبها. وقد يؤدي سقف 100% إلى تعادل فئات عند زيادة النمو المفترض.",
   "article.sourceYear": "سنة البيانات",
-  "article.release": "الإصدار الأول",
+  "article.release": "إصدار",
   "product.calculationCredit": "الحسابات أعدّها منشأ",
   "product.riskReasonLow": "تتوزّع الواردات على عدة بلدان مورّدة.",
   "product.listPendingAnswer": "لم نعتمد مطابقة لهذه المجموعة مع بند في وثيقة القائمة.",
@@ -260,5 +260,10 @@
   "article.fingerprints": "بصمات ملفات المصدر (CSV)",
   "article.versionNote": "قد تُراجع الأمم المتحدة بيانات السنة بعد جلبها. تميّز بصمة ملف المؤشرات هذه النسخة، وتحدّد بصمات ملفات المصدر النسخ المستخدمة في الحساب.",
   "product.shareBand": "بلغت حصة أكبر بلد مورّد {share} من قيمة الواردات. ويبدأ التصنيف {label} عند {threshold}.",
-  "product.correctionForm": "فتح نموذج التصحيح"
+  "product.correctionForm": "فتح نموذج التصحيح",
+  "article.maintenance": "صيانة",
+  "article.emailPrivacyTitle": "التصحيحات عبر البريد الإلكتروني",
+  "article.emailPrivacyBody": "إذا راسلتنا، يصلنا عنوان بريدك ورسالتك وأي مرفقات تختار إرسالها. نستخدمها لمراجعة طلبك والرد عليه. تعالج خدمة Gmail هذه الرسائل وفق سياسة خصوصية Google. أرسل فقط ما نحتاج إليه لمراجعة طلبك.",
+  "product.reportByEmail": "إرسال تصحيح بالبريد الإلكتروني",
+  "article.evaluation": "تقييم البحث"
 }

@@ -69,8 +69,8 @@ const products = (data as Product[]).map((product) => {
                   <span class="source-note"><bdi>{latest.year}</bdi> · <a href={product.source.url} rel="noopener noreferrer">{t(lang,'product.comtradeShort')}</a>{(latest.accessed ?? product.source.accessed) && <> · <bdi dir="ltr">{latest.accessed ?? product.source.accessed}</bdi></>}</span>
                 </> : pending}</td>
                 <td role="cell"><span class="browse-cell-label" aria-hidden="true">{b('byRisk')}</span><Status label={risk ? p(risk) : pending} kind={risk ?? 'pending'} /></td>
-                <td role="cell"><span class="browse-cell-label" aria-hidden="true">{b('list')}</span><span data-list-hs={listKey !== 'product.inProgress' ? product.hs6 : undefined} data-list-status={listKey !== 'product.inProgress' ? product.lcgpa.status : undefined}>{t(lang,listKey)}{listKey !== 'product.inProgress' && <> · {lang === 'ar' ? product.lcgpa.claim_ar : product.lcgpa.claim} · {p('listScope')}</>}</span>
-                  {listKey !== 'product.inProgress' && product.lcgpa.source && <span class="source-note"><a href={product.lcgpa.source} rel="noopener noreferrer">{p('lcgpaLink')}</a> · <bdi dir="ltr">{product.lcgpa.document_date}</bdi></span>}</td>
+                <td role="cell"><span class="browse-cell-label" aria-hidden="true">{b('list')}</span><span data-list-hs={listKey !== 'product.inProgress' ? product.hs6 : undefined} data-list-status={listKey !== 'product.inProgress' ? product.lcgpa.status : undefined}>{t(lang,listKey)}{listKey !== 'product.inProgress' && <> · {product.lcgpa.items?.length ? p('reviewedItems').replace('{n}', String(product.lcgpa.items.length)) : lang === 'ar' ? product.lcgpa.claim_ar : product.lcgpa.claim} · {p('listScope')}</>}</span>
+                  {listKey !== 'product.inProgress' && !product.lcgpa.items?.length && product.lcgpa.source && <span class="source-note"><a href={product.lcgpa.source} rel="noopener noreferrer">{p('lcgpaLink')}</a> · <bdi dir="ltr">{product.lcgpa.document_date}</bdi></span>}</td>
               </tr>)}
             </tbody>
           </table>

@@ -334,5 +334,6 @@
   "sheet.copyError": "Select and copy the message below.",
   "article.sharePrivacy": "A WhatsApp share link opens WhatsApp and passes the page title and public URL. Origin KSA does not send a message or access your contacts. Copying a supplier message keeps it on your device until you choose where to paste it.",
   "article.sharePrivacyTitle": "Sharing a page",
-  "article.buyer-tools": "Tools for buyers"
+  "article.buyer-tools": "Tools for buyers",
+  "product.reviewedItems": "Reviewed list items in this group: {n}"
 }

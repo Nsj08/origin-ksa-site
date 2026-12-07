@@ -50,3 +50,14 @@ def test_exact_list_items_are_individually_gated():
     assert all('evidence' not in row for row in result['items'])
     with pytest.raises(ValueError, match='Multiple'):
         project(copy.deepcopy(case['products']), [], [first, first])
+
+
+def test_official_workbook_month_precision(tmp_path):
+    from scripts.review import ITEM_FIELDS
+    row = json.loads(DATA.read_text())['match']
+    row.update(document_date='2026-07', item_wording='ORIGINKSA_TEST_ONLY_ITEM', item_lang='ar')
+    with (tmp_path / 'lcgpa_matches.csv').open('w', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=[*FIELDS, *ITEM_FIELDS])
+        writer.writeheader()
+        writer.writerow(row)
+    assert ledger('lcgpa_matches', tmp_path)[0]['document_date'] == '2026-07'

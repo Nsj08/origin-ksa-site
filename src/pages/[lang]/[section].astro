@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {indicatorCsv} from '../../lib/indicators';
 import Layout from '../../components/Layout.astro';
+import DatasetDownloads from '../../components/DatasetDownloads.astro';
 import { absolute, config, feedbackForm, url, counterOrigin, privateMailUrl, publicIssuesUrl } from '../../lib/site';
 import about from '../../content/about.json';
 import changelog from '../../content/changelog.json';
@@ -92,13 +93,21 @@ function splitEquation(paragraph: string) {
     {section !== 'impact' && <p class="lede">{current.intro}</p>}
 
     {section === 'about' && <>
-      <p>{about[lang].story}</p>
-      <p>{about[lang].independence}</p>
-      <p>{about[lang].ai}</p>
-      <section>
-        <h2>{label('cite')}</h2>
-        <p>{about[lang].cite}</p>
-        <p><a href={absolute(`${lang}/about/`)} rel="noopener noreferrer"><bdi>{absolute(`${lang}/about/`)}</bdi></a></p>
+      <section id="why-origin">
+        <h2>{label('whyOrigin')}</h2>
+        <p>{label('whyOwnerPlaceholder')}</p>
+      </section>
+      <section id="contributions">
+        <h2>{label('contributionsTitle')}</h2>
+        <p>{about[lang].story}</p>
+        <p>{about[lang].ai}</p>
+        <p>{label('ownerResponsibilities')}</p>
+        <p>{about[lang].independence}</p>
+        <details>
+          <summary>{label('cite')}</summary>
+          <p>{about[lang].cite}</p>
+          <p><a href={absolute(`${lang}/about/`)} rel="noopener noreferrer"><bdi>{absolute(`${lang}/about/`)}</bdi></a></p>
+        </details>
       </section>
       <ul>
         <li>{config.publicRepositoryUrl
@@ -225,7 +234,7 @@ function splitEquation(paragraph: string) {
         <p class="small">{label('searchQualityLimit')}</p>
       </section>
 
-      <a class="touch-link" href={url('indicators.csv')} download data-origin-count="csv-download">{t(lang,'browse.download')}</a>
+      <DatasetDownloads lang={lang} kind="indicators" />
       <p>{label('versionNote')} <a href={url('source-fingerprints.csv')} download data-origin-count="csv-download">{label('fingerprints')}</a></p>
       <p class="source-note">{label('snapshot')} · <code dir="ltr">{checksum}</code></p>
       <section>

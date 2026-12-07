@@ -12,6 +12,7 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
 import '../styles/global.css';
 import Brand from './Brand.astro';
 import { url, absolute, counterOrigin, feedbackForm } from '../lib/site';
+import { pageMetadata } from '../lib/metadata';
 import { t, type Language } from '../lib/ui';
 
 interface Props {
@@ -25,7 +26,7 @@ interface Props {
 }
 const { lang, path, title, description, image = 'og/site.png', chooser, fallback } = Astro.props;
 const other = lang === 'en' ? 'ar' : 'en';
-const pageTitle = `${title} | Origin KSA`;
+const meta = pageMetadata(lang, path, title, description, chooser);
 const localPath = (locale: Language) => `${locale}/${path}`;
 const href = (segment = '') => url(`${lang}/${segment}`);
 const canonical = absolute(chooser ? '' : localPath(lang));
@@ -39,8 +40,8 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
     <meta http-equiv="Content-Security-Policy" content={csp} />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
     {fallback && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={absolute(localPath('en'))} />
@@ -58,8 +59,8 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
     </>}
     {chooser && <link rel="preload" as="font" href={arabic} type="font/woff2" crossorigin="anonymous" />}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={/^https?:/.test(image) ? image : absolute(image)} />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />

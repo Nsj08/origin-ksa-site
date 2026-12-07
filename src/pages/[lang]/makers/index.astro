@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../components/Layout.astro';
+import DatasetDownloads from '../../../components/DatasetDownloads.astro';
 import { makers } from '../../../lib/makers';
 import { t, languages, type Language } from '../../../lib/ui';
 import { url } from '../../../lib/site';
@@ -21,8 +22,9 @@ const types = [...new Set(makers.flatMap(m => m.productTypes.map(type => type[la
       <p>{m.city[lang]} · {m.productTypes.map(type=>type[lang]).join(lang==='ar'?'، ':', ')}</p>
     </li>)}</ul>
     <p data-no-makers role="status" hidden>{label('none')}</p>
-    <h2>{label('downloads')}</h2><p><a class="touch-link" href={url('makers.csv')} data-origin-count="csv-download" download>{label('csv')}</a> · <a class="touch-link" href={url('makers.json')} download>{label('json')}</a></p>
-    <p>{label('licence')} <a href={url(lang+'/terms/')}>{t(lang,'common.terms')}</a></p>
+    <DatasetDownloads lang={lang} kind="makers">
+      <p>{label('licence')} <a href={url(lang+'/terms/')}>{t(lang,'common.terms')}</a></p>
+    </DatasetDownloads>
   </div>
 </Layout>
 <script>

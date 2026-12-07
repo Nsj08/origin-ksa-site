@@ -195,7 +195,7 @@ details[open] > summary { margin-block-end: 4px; }
 @media(max-width: 540px) {
   .wrap { inline-size: calc(100% - 24px); }
   .main-nav { gap: 8px; }
-  .main-nav .nav-questions { display: none; }
+  html[lang="en"] .main-nav .nav-questions { display: none; }
   .header-inner { min-block-size: 54px; gap: 0 4px; }
   .wordmark { font-size: .95rem; gap: 4px; }
   .wordmark img { inline-size: 21px; block-size: 21px; }
@@ -256,9 +256,9 @@ details[open] > summary { margin-block-end: 4px; }
 .correction-link summary { inline-size: fit-content; margin-inline-start: auto; text-decoration: underline; text-underline-offset: .22em; }
 .correction-link p { border: 1px solid var(--rule); border-radius: 4px; background: var(--white); padding: 8px 12px; margin-block-end: 8px; }
 .source-note bdi, time { white-space:nowrap; }
-@media (max-width:345px) { .header-inner {gap:4px} .main-nav {gap:4px} .main-nav .nav-questions {display:none} }
+@media (max-width:345px) { .header-inner {gap:4px} .main-nav {gap:4px} }
 @media(max-width: 340px) {
-  .header-inner { flex-wrap: nowrap; }
+  html[lang="en"] .header-inner { flex-wrap: nowrap; }
   .main-nav { flex-wrap: nowrap; gap: 4px; }
   .main-nav a { font-size: .75rem; }
   .wordmark { font-size: .89rem; }

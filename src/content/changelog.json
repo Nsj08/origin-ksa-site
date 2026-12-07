@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-07",
+    "type": "presentation",
+    "text": {
+      "en": "Updated bilingual page titles, mobile navigation and descriptions of the data downloads.",
+      "ar": "حدّثنا عناوين الصفحات باللغتين والتنقّل على الجوال وأوصاف ملفات البيانات المتاحة للتنزيل."
+    }
+  },
+  {
+    "date": "2026-12-07",
     "type": "measurement",
     "text": {
       "en": "Impact now separates figures calculated from project files from dated owner reports.",

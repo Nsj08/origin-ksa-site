@@ -40,8 +40,9 @@ const listReviewed = listStatus !== 'product.inProgress';
 const lcgpa = 'https://lcgpa.gov.sa/p/en_US/MandatoryListNationalProducts/Documents';
 const madeInSaudi = 'https://saudimade.sa/';
 const report = feedbackUrl(product.hs6);
-const reportLabel = publicIssuesUrl ? common('publicFeedbackLink') : config.feedbackFormUrl ? p('correctionForm') : p('report');
-const reportNote = publicIssuesUrl ? common('publicFeedbackNotice') : report ? p('correctionDetails') : common('privateContactUnavailable');
+const directReport = config.feedbackFormUrl || privateMailUrl;
+const reportLabel = config.feedbackFormUrl ? p('correctionForm') : privateMailUrl ? p('reportByEmail') : common('publicFeedbackLink');
+const reportNote = directReport ? p('correctionDetails') : publicIssuesUrl ? common('publicFeedbackNotice') : common('privateContactUnavailable');
 const hasDataset = Boolean(latest && product.source.accessed);
 ---
 <Layout lang={lang} path={path} title={name} description={description} image={`og/${lang}-${product.hs6}.png`}>
@@ -62,9 +63,14 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <a class="touch-link" href={href(`browse/#${product.family}`)}>{common(product.family)}</a>
       <details class="correction-link">
         <summary>{p('report')}</summary>
-        <p>{reportNote}</p>
-        {report && <a class="touch-link" href={report} rel="noopener noreferrer">{reportLabel}</a>}
+        {directReport && <p>{p('correctionDetails')}</p>}
+        {directReport && <a class="touch-link" href={report} rel="noopener noreferrer">{reportLabel}</a>}
         {privateMailUrl && config.feedbackFormUrl && <a class="touch-link" href={privateMailUrl} rel="noopener noreferrer"><bdi>{config.email}</bdi></a>}
+        {publicIssuesUrl && <>
+          <p>{common('publicFeedbackNotice')}</p>
+          <a class="touch-link" href={publicIssuesUrl} rel="noopener noreferrer">{common('publicFeedbackLink')}</a>
+        </>}
+        {!report && <p>{common('privateContactUnavailable')}</p>}
       </details>
     </nav>
     <header class="product-heading">

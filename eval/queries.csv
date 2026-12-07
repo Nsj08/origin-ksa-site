@@ -1,68 +1,68 @@
-query,lang,expected_hs6,source,label_status,notes
-gate valve,en,848180,seed,unreviewed,
-butterfly valve,en,848180,seed,unreviewed,
-ball valve 2 inch,en,848180,seed,unreviewed,
-globe valve,en,848180,seed,unreviewed,
-solenoid valve,en,848180,seed,unreviewed,
-control valve,en,848180,seed,unreviewed,
-float valve,en,848180,seed,unreviewed,
-angle valve,en,848180,seed,unreviewed,
-mixer tap,en,848180,seed,unreviewed,
-needle valve,en,848180,seed,unreviewed,
-foot valve,en,848130,seed,unreviewed,
-swing check valve,en,848130,seed,unreviewed,
-NRV,en,848130,seed,unreviewed,
-PRV,en,848110,seed,unreviewed,
-pressure regulator,en,848110,seed,unreviewed,
-pressure relief valve,en,848140,seed,unreviewed,
-air release valve,en,848180,seed,unreviewed,
-pneumatic valve,en,848120,seed,unreviewed,
-hydraulic valve,en,848120,seed,unreviewed,
-actuator,en,848190,seed,unreviewed,
-submersible pump,en,841370,seed,unreviewed,
-booster pump,en,841370,seed,unreviewed,
-fire pump,en,841370,seed,unreviewed,
-jockey pump,en,841370,seed,unreviewed,
-sewage pump,en,841370,seed,unreviewed,
-borehole pump,en,841370,seed,unreviewed,
-circulation pump,en,841370,seed,unreviewed,
-water pump,en,841370,seed,unreviewed,
-dosing pump,en,841350,seed,unreviewed,
-diaphragm pump,en,841350,seed,unreviewed,
-gear pump,en,841360,seed,unreviewed,
-screw pump,en,841360,seed,unreviewed,
-impeller,en,841391,seed,unreviewed,
-mechanical seal,en,841391,seed,unreviewed,
-fuel dispenser,en,841311,seed,unreviewed,
-hand pump,en,841320,seed,unreviewed,
-concrete pump,en,841340,seed,unreviewed,
-محبس,ar,848180,seed,unreviewed,
-بلف,ar,848180,seed,unreviewed,
-بلف كروي,ar,848180,seed,unreviewed,
-محبس سكينة,ar,848180,seed,unreviewed,
-صمام بوابي,ar,848180,seed,unreviewed,
-صمام فراشة,ar,848180,seed,unreviewed,
-محبس زاوية,ar,848180,seed,unreviewed,
-خلاط,ar,848180,seed,unreviewed,
-صمام كهربائي,ar,848180,seed,unreviewed,
-صمام تحكم,ar,848180,seed,unreviewed,
-عوامة,ar,848180,seed,unreviewed,
-صمام عدم رجوع,ar,848130,seed,unreviewed,
-محبس عدم رجوع,ar,848130,seed,unreviewed,
-رداد,ar,848130,seed,unreviewed,
-صمام امان,ar,848140,seed,unreviewed,
-منظم ضغط,ar,848110,seed,unreviewed,
-طرمبة,ar,841370,seed,unreviewed,
-دينمو,ar,841370,seed,unreviewed,
-دينمو ماء,ar,841370,seed,unreviewed,
-غطاس,ar,841370,seed,unreviewed,
-مضخة غاطسة,ar,841370,seed,unreviewed,
-مضخة حريق,ar,841370,seed,unreviewed,
-مضخة مياه,ar,841370,seed,unreviewed,
-مضخة صرف صحي,ar,841370,seed,unreviewed,
-مضخة تقوية,ar,841370,seed,unreviewed,
-مضخة حقن,ar,841350,seed,unreviewed,
-مضخة ديزل,ar,841330,seed,unreviewed,
-مروحة مضخة,ar,841391,seed,unreviewed,
-مضخة خرسانة,ar,841340,seed,unreviewed,
-طرمبة بنزين,ar,841311,seed,unreviewed,
+query,lang,expected_hs6,source,label_status,notes,expected_outcome
+gate valve,en,848180,seed,unreviewed,,ranked
+butterfly valve,en,848180,seed,unreviewed,,ranked
+ball valve 2 inch,en,848180,seed,unreviewed,,ranked
+globe valve,en,848180,seed,unreviewed,,ranked
+solenoid valve,en,848180,seed,unreviewed,,ranked
+control valve,en,848180,seed,unreviewed,,ranked
+float valve,en,848180,seed,unreviewed,,ranked
+angle valve,en,848180,seed,unreviewed,,ranked
+mixer tap,en,848180,seed,unreviewed,,ranked
+needle valve,en,848180,seed,unreviewed,,ranked
+foot valve,en,848130,seed,unreviewed,,ranked
+swing check valve,en,848130,seed,unreviewed,,ranked
+NRV,en,848130,seed,unreviewed,,ranked
+PRV,en,848110,seed,unreviewed,,ranked
+pressure regulator,en,848110,seed,unreviewed,,ranked
+pressure relief valve,en,848140,seed,unreviewed,,ranked
+air release valve,en,848180,seed,unreviewed,,ranked
+pneumatic valve,en,848120,seed,unreviewed,,ranked
+hydraulic valve,en,848120,seed,unreviewed,,ranked
+actuator,en,,seed,reviewed,Owner review 2026-12-08. Ask what the actuator operates and whether the buyer needs a complete unit or a spare part.,clarify
+submersible pump,en,841370,seed,unreviewed,,ranked
+booster pump,en,841370,seed,unreviewed,,ranked
+fire pump,en,841370,seed,unreviewed,,ranked
+jockey pump,en,841370,seed,unreviewed,,ranked
+sewage pump,en,841370,seed,unreviewed,,ranked
+borehole pump,en,841370,seed,unreviewed,,ranked
+circulation pump,en,841370,seed,unreviewed,,ranked
+water pump,en,841370,seed,unreviewed,,ranked
+dosing pump,en,841350,seed,unreviewed,,ranked
+diaphragm pump,en,841350,seed,unreviewed,,ranked
+gear pump,en,841360,seed,unreviewed,,ranked
+screw pump,en,841360,seed,unreviewed,,ranked
+impeller,en,841391,seed,unreviewed,,ranked
+mechanical seal,en,,seed,reviewed,"Owner review 2026-12-08. A separately purchased mechanical seal belongs to HS 848420, outside the current catalogue.",out_of_scope
+fuel dispenser,en,841311,seed,unreviewed,,ranked
+hand pump,en,841320,seed,unreviewed,,ranked
+concrete pump,en,841340,seed,unreviewed,,ranked
+محبس,ar,848180,seed,unreviewed,,ranked
+بلف,ar,848180,seed,unreviewed,,ranked
+بلف كروي,ar,848180,seed,unreviewed,,ranked
+محبس سكينة,ar,848180,seed,unreviewed,,ranked
+صمام بوابي,ar,848180,seed,unreviewed,,ranked
+صمام فراشة,ar,848180,seed,unreviewed,,ranked
+محبس زاوية,ar,848180,seed,unreviewed,,ranked
+خلاط,ar,848180,seed,unreviewed,,ranked
+صمام كهربائي,ar,848180,seed,unreviewed,,ranked
+صمام تحكم,ar,848180,seed,unreviewed,,ranked
+عوامة,ar,848180,seed,unreviewed,,ranked
+صمام عدم رجوع,ar,848130,seed,unreviewed,,ranked
+محبس عدم رجوع,ar,848130,seed,unreviewed,,ranked
+رداد,ar,848130,seed,unreviewed,,ranked
+صمام امان,ar,848140,seed,unreviewed,,ranked
+منظم ضغط,ar,848110,seed,unreviewed,,ranked
+طرمبة,ar,841370,seed,unreviewed,,ranked
+دينمو,ar,841370,seed,unreviewed,,ranked
+دينمو ماء,ar,841370,seed,unreviewed,,ranked
+غطاس,ar,841370,seed,unreviewed,,ranked
+مضخة غاطسة,ar,841370,seed,unreviewed,,ranked
+مضخة حريق,ar,841370,seed,unreviewed,,ranked
+مضخة مياه,ar,841370,seed,unreviewed,,ranked
+مضخة صرف صحي,ar,841370,seed,unreviewed,,ranked
+مضخة تقوية,ar,841370,seed,unreviewed,,ranked
+مضخة حقن,ar,841350,seed,unreviewed,,ranked
+مضخة ديزل,ar,841330,seed,unreviewed,,ranked
+مروحة مضخة,ar,841391,seed,unreviewed,,ranked
+مضخة خرسانة,ar,841340,seed,unreviewed,,ranked
+طرمبة بنزين,ar,841311,seed,unreviewed,,ranked

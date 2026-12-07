@@ -25,12 +25,18 @@ const entries = JSON.parse(readFileSync(reference ? 'eval/baseline/index.json' :
 const {outputFiles:[compiled]} = await build({
   entryPoints:[reference ? 'eval/baseline/search-rank.ts' : 'src/lib/search-rank.ts'],bundle:true, platform:'node',format:'esm',write:false,
 });
-const {createSearch, prepareSearchQuery} = await import('data:text/javascript;base64,' + Buffer.from(compiled.contents).toString('base64'));
+const {createSearch, prepareSearchQuery, searchOutcome} = await import('data:text/javascript;base64,' + Buffer.from(compiled.contents).toString('base64'));
 const rank = createSearch(entries);
-const rows = queries.map(row => ({...row,ranked:rank(prepareSearchQuery(row.query)).map(item => item.hs6).filter(Boolean)}));
+const rows = queries.map(row => {
+  const prepared = prepareSearchQuery(row.query);
+  const matches = rank(prepared);
+  const ranked = matches.map(item => item.hs6).filter(Boolean);
+  if (reference) return {...row, ranked};
+  return {...row, ranked, actual_outcome: searchOutcome(prepared, matches)};
+});
 const report = {
-  format:1,date:values.date,label:values.label,
-  metrics:JSON.parse(node(['scripts/python.mjs','eval/metrics.py'],{input:JSON.stringify(rows)})),
+  format:reference ? 1 : 2,date:values.date,label:values.label,
+  metrics:JSON.parse(node(['scripts/python.mjs','eval/metrics.py', ...(reference ? ['--historical'] : [])],{input:JSON.stringify(rows)})),
   rows,
 };
 console.log(JSON.stringify(report.metrics, null, 2));
@@ -47,22 +53,17 @@ function lastReference(ref) {
   return files.filter(file => /\/\d{4}-\d{2}-\d{2}-\w[\w-]*\.json$/.test(file) && !file.endsWith('-latency.json') && !file.endsWith('-baseline-replay.json')).sort().at(-1);
 }
 if (values['check-ref']) {
-  const ref = values['check-ref'];
-  const file = lastReference(ref);
-  if (file) {
-    const previous = JSON.parse(ref === 'local' ? readFileSync(file,'utf8') : execFileSync('git',['show',`${ref}:${file}`],{encoding:'utf8'}));
-    const key = row => JSON.stringify([row.query,row.lang,row.source,row.expected_hs6]);
-    const current = new Map(rows.filter(row=>row.label_status==='reviewed').map(row=>[key(row),row]));
-    const reviewed = previous.rows.filter(row=>row.label_status==='reviewed');
-    const matching = reviewed.filter(row=>current.has(key(row)));
-    if (matching.length !== reviewed.length) {
-      throw new Error('A reference judgment was removed or changed. Record a new owner-reviewed reference before gating.');
+  // The PR's own versioned results also protect first-time labels if main has no benchmark yet.
+  const references = values['check-ref'] === 'local' ? ['local'] : new Set([values['check-ref'], 'HEAD']);
+  for (const ref of references) {
+    const file = lastReference(ref);
+    if (!file) {
+      console.log(`No committed evaluation reference exists on ${ref} yet.`);
+      continue;
     }
-    const correct = reviewed.filter(row=>current.get(key(row)).ranked[0]===row.expected_hs6).length;
-    if (correct < previous.metrics.reviewed.top1_correct) throw new Error(`Reviewed top-1 fell to ${correct}/${reviewed.length} from ${previous.metrics.reviewed.top1_correct}/${reviewed.length}.`);
-    console.log(reviewed.length ? `Reviewed top-1 regression check passed on ${reviewed.length} reference labels.` : 'Reviewed top-1 regression check awaits an owner-reviewed reference.');
-  } else {
-    console.log('No committed evaluation reference exists on this ref yet.');
+    const previous = JSON.parse(ref === 'local' ? readFileSync(file,'utf8') : execFileSync('git',['show',`${ref}:${file}`],{encoding:'utf8'}));
+    const verdict = node(['scripts/python.mjs','eval/metrics.py','--check'], {input:JSON.stringify({previous,rows})});
+    console.log(`Reference ${ref}: ${verdict.trim()}`);
   }
 }
 const prefix = `eval/results/${values.date}-${values.label}${reference ? '-baseline-replay' : ''}`;

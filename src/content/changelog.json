@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-08",
+    "type": "search",
+    "text": {
+      "en": "Search asks what an actuator operates and explains why standalone mechanical seals fall outside the catalogue.",
+      "ar": "يسأل البحث عن المعدّة التي يشغّلها المشغّل، ويوضّح أن الدليل لا يشمل موانع التسرّب الميكانيكية المُباعة بمفردها."
+    }
+  },
+  {
     "date": "2026-12-07",
     "type": "documentation",
     "text": {

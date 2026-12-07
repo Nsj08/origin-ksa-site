@@ -4,6 +4,7 @@ import { searchMakers } from '../lib/search-makers';
 import productsData from '../data/products.json';
 import before from '../../eval/results/2026-12-07-01-baseline.json';
 import after from '../../eval/results/2026-12-07-02-ranking.json';
+import ownerReview from '../../eval/results/2026-12-08-03-owner-review.json';
 import timings from '../../eval/results/2026-12-07-02-ranking-latency.json';
 import reported from '../../impact/reported.json';
 import corrections from '../../impact/corrections.json';
@@ -34,6 +35,7 @@ const rows = [
   {key:'listMatches',value:localNumber.format(products.filter(product=>product.lcgpa.approved && product.lcgpa.status==='listed').length),date:metricsDate},
   {key:'searchBefore',value:proportion.format(before.metrics.overall.top1_accuracy),date:before.date},
   {key:'searchAfter',value:proportion.format(after.metrics.overall.top1_accuracy),date:after.date},
+  {key:'guidance',value:ownerReview.metrics.guidance.queries ? `${ownerReview.metrics.guidance.correct} / ${ownerReview.metrics.guidance.queries}` : null,date:ownerReview.date},
   {key:'latencyMedian',value:`${localNumber.format(timings.warm_query_to_paint.median_ms)} ${label('milliseconds')}`,date:after.date},
   {key:'latencyP95',value:`${localNumber.format(timings.warm_query_to_paint.p95_ms)} ${label('milliseconds')}`,date:after.date},
   {key:'corrections',value:closed.length ? localNumber.format(closed.length) : null,date:closed.map(row=>row.closedAt).sort().at(-1)},

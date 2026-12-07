@@ -25,7 +25,8 @@ def load_data(root):
     terms = [{"query": term, "expected_hs6": row["hs6"], "lang": lang, "source": "synonym"}
              for row in aliases for lang in ("en", "ar") for term in row[lang]]
     with (root / "eval/queries.csv").open(newline="", encoding="utf-8-sig") as stream:
-        reviewed = [row for row in csv.DictReader(stream) if row["label_status"] == "reviewed"]
+        reviewed = [row for row in csv.DictReader(stream)
+                    if row["label_status"] == "reviewed" and row.get("expected_outcome", "ranked") == "ranked"]
     return terms, reviewed
 
 

@@ -31,7 +31,7 @@ const browse = url(`${lang}/browse/`);
       <ul role="listbox" id="product-search-results" aria-label={t(lang,'search.count')} hidden></ul>
       <div class="search-message" data-loading hidden>{t(lang,'search.loading')}</div>
       <div class="search-message" data-empty hidden>
-        <p>{t(lang,'search.empty')}</p>
+        <p data-empty-message data-clarify={t(lang,'search.clarifyActuator')} data-out-of-scope={t(lang,'search.mechanicalSeal')}>{t(lang,'search.empty')}</p>
         <a class="touch-link" href={`${browse}?family=pumps`}>{t(lang,'common.pumps')}</a>
         <a class="touch-link" href={`${browse}?family=valves`}>{t(lang,'common.valves')}</a>
         <a class="touch-link" href={url(`${lang}/about/#contact`)}>{t(lang,'common.request')}</a>
@@ -57,7 +57,7 @@ const browse = url(`${lang}/browse/`);
   </form>
 </origin-search>
 <script>
-  import { createSearch, prepareSearchQuery, type SearchEntry } from '../lib/search-rank';
+  import { createSearch, prepareSearchQuery, searchOutcome, type SearchEntry } from '../lib/search-rank';
   import { prefilledFeedbackUrl } from '../lib/feedback';
   import { countEvent } from '../lib/analytics';
   class OriginSearch extends HTMLElement {
@@ -68,6 +68,8 @@ const browse = url(`${lang}/browse/`);
       const panel = this.querySelector<HTMLElement>('[data-panel]')!;
       const loading = this.querySelector<HTMLElement>('[data-loading]')!;
       const empty = this.querySelector<HTMLElement>('[data-empty]')!;
+      const emptyMessage = empty.querySelector<HTMLElement>('[data-empty-message]')!;
+      const defaultMessage = emptyMessage.textContent;
       const error = this.querySelector<HTMLElement>('[data-error]')!;
       const announcement = this.querySelector<HTMLElement>('[data-announcement]')!;
       const lang = this.dataset.lang === 'ar' ? 'ar' : 'en';
@@ -177,9 +179,14 @@ const browse = url(`${lang}/browse/`);
           }
           list.hidden = links.length === 0;
           empty.hidden = links.length > 0;
+          if (!empty.hidden) {
+            const outcome = searchOutcome(prepared, matches);
+            emptyMessage.textContent = outcome === 'clarify' ? emptyMessage.dataset.clarify!
+              : outcome === 'out_of_scope' ? emptyMessage.dataset.outOfScope! : defaultMessage;
+          }
           if (searchFeedback) searchFeedback.hidden = links.length > 0;
           input.setAttribute('aria-expanded', String(links.length > 0));
-          announcement.textContent = links.length ? `${this.dataset.count}: ${links.length}` : empty.querySelector('p')!.textContent;
+          announcement.textContent = links.length ? `${this.dataset.count}: ${links.length}` : emptyMessage.textContent;
         } catch {
           if (request !== current) return;
           loading.hidden = true;

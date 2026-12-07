@@ -1,5 +1,5 @@
 import Fuse from 'fuse.js';
-import { isGenericWaterPump, normalizeSearchQuery } from './search-normalize';
+import { isGenericWaterPump, normalize, normalizeSearchQuery } from './search-normalize';
 
 type Localized = {en: string; ar: string};
 type SearchTerm = {
@@ -29,6 +29,21 @@ export const prepareSearchQuery = (value: string) => {
   const words = tokens(query);
   return {query, words, ambiguous: isGenericWaterPump(query)};
 };
+
+const actuatorQueries = new Set([
+  'actuator', 'actuators', 'مشغّل', 'المشغّل', 'مشغّلات', 'المشغّلات',
+].map(normalize));
+const mechanicalSealQueries = new Set([
+  'mechanical seal', 'mechanical seals', 'مانع تسرّب ميكانيكي',
+  'مانع التسرب الميكانيكي', 'ختم ميكانيكي', 'الختم الميكانيكي', 'ميكانيكال سيل',
+].map(normalize));
+
+export function searchOutcome(prepared: ReturnType<typeof prepareSearchQuery>, matches: SearchEntry[]) {
+  if (matches.length) return 'ranked';
+  if (actuatorQueries.has(prepared.query)) return 'clarify';
+  if (mechanicalSealQueries.has(prepared.query)) return 'out_of_scope';
+  return 'no_match';
+}
 
 function productGroups(matches: ProductEntry[]) {
   const used = new Set<string>();

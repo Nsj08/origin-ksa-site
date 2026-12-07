@@ -17,6 +17,7 @@ import WorkedExample from '../../components/WorkedExample.astro';
 import ImpactStats from '../../components/ImpactStats.astro';
 import searchBaseline from '../../../eval/results/2026-12-07-01-baseline.json';
 import searchUpdate from '../../../eval/results/2026-12-07-02-ranking.json';
+import ownerReview from '../../../eval/results/2026-12-08-03-owner-review.json';
 
 
 type Lang = 'en' | 'ar';
@@ -222,7 +223,7 @@ function splitEquation(paragraph: string) {
         <h2 id="search-quality">{label('searchQuality')}</h2>
         <p>{label('searchQualitySet')
           .replace('{count}',String(searchUpdate.metrics.overall.queries))
-          .replace('{reviewed}',String(searchUpdate.metrics.reviewed.queries))}</p>
+          .replace('{date}',searchUpdate.date)}</p>
         <table aria-labelledby="search-quality">
           <thead><tr><td></td><th scope="col">{label('searchQualityBefore')}</th><th scope="col">{label('searchQualityAfter')}</th></tr></thead>
           <tbody>{searchMeasures.map(([title,key])=><tr>
@@ -231,6 +232,10 @@ function splitEquation(paragraph: string) {
             <td><bdi>{(key === 'mrr' ? searchScore : searchStats).format(searchUpdate.metrics.overall[key])}</bdi></td>
           </tr>)}</tbody>
         </table>
+        <p>{label('searchGuidanceReview')
+          .replace('{count}',String(ownerReview.metrics.guidance.queries))
+          .replace('{pending}',String(ownerReview.rows.filter(row => row.label_status === 'unreviewed').length))
+          .replace('{date}',ownerReview.date)}</p>
         <p class="small">{label('searchQualityLimit')}</p>
       </section>
 

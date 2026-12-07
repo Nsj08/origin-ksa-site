@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+import en from '../../src/i18n/en.json' with {type:'json'};
+import ar from '../../src/i18n/ar.json' with {type:'json'};
+
 for (const lang of ['en', 'ar']) {
   test(`${lang} water search offers a likely group and keeps the mechanism guidance`, async ({page}) => {
     await page.goto(`/${lang}/`);
@@ -31,6 +34,30 @@ for (const lang of ['en', 'ar']) {
     await input.fill('Unknowncounterbrand926 valve');
     await expect(page.locator('[data-empty]')).toBeVisible();
     await expect(page.locator('[data-empty] a').last()).toHaveAttribute('href',`/${lang}/about/#contact`);
+  });
+
+  test(`${lang} explains ambiguous and out-of-catalogue purchases without ranking a product`, async ({page}) => {
+    const copy = lang === 'ar' ? ar : en;
+    await page.goto(`/${lang}/`);
+    const input = page.getByRole('combobox');
+    const empty = page.locator('[data-empty]');
+    for (const [term, message] of [
+      ['actuator', copy['search.clarifyActuator']],
+      ['المشغّل', copy['search.clarifyActuator']],
+      ['mechanical seal', copy['search.mechanicalSeal']],
+      ['مانع تسرّب ميكانيكي', copy['search.mechanicalSeal']],
+      ['Unknowncounterbrand926', copy['search.empty']],
+    ]) {
+      await input.fill(term);
+      await expect(empty.locator('[data-empty-message]')).toHaveText(message);
+      await expect(empty).toBeVisible();
+      await expect(page.getByRole('option')).toHaveCount(0);
+      await expect(page.locator('[data-announcement]')).toHaveText(message);
+      await expect(empty.getByRole('link', {name:copy['common.request']})).toHaveAttribute('href',`/${lang}/about/#contact`);
+    }
+    await input.fill('valve body');
+    await expect(page.getByRole('option').first()).toHaveAttribute('href',`/${lang}/product/848190/`);
+    await expect(empty).toBeHidden();
   });
 
   test(`${lang} maker search and valve filter use only approved coverage`,async ({page})=>{

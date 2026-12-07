@@ -34,11 +34,57 @@ def split_by(rows, key):
     return {value: summarize(groups[value]) for value in sorted(groups)}
 
 
+def correct_guidance(row):
+    return row["actual_outcome"] == row["expected_outcome"] and not row["ranked"]
+
+
+def search_metrics(rows, historical=False):
+    ranked = [row for row in rows if row.get("expected_outcome", "ranked") == "ranked"]
+    scores = {
+        "overall": summarize(ranked),
+        "by_language": split_by(ranked, "lang"),
+        "by_source": split_by(ranked, "source"),
+        "reviewed": summarize([row for row in ranked if row["label_status"] == "reviewed"]),
+    }
+    if historical:
+        return scores
+    reviewed = [row for row in rows if row["label_status"] == "reviewed"]
+    guidance = [row for row in reviewed if row["expected_outcome"] != "ranked"]
+    correct = sum(correct_guidance(row) for row in guidance)
+    scores.update(
+        total_queries=len(rows),
+        reviewed_labels=len(reviewed),
+        guidance={
+            "queries": len(guidance), "correct": correct,
+            "accuracy": round(correct / len(guidance), 6) if guidance else None,
+        },
+    )
+    return scores
+
+
+def check_reviewed_reference(previous, rows):
+    def identity(row):
+        return row["query"], row["lang"], row["source"], row["expected_hs6"], row.get("expected_outcome", "ranked")
+
+    current = {identity(row): row for row in rows if row["label_status"] == "reviewed"}
+    reference = [row for row in previous["rows"] if row["label_status"] == "reviewed"]
+    for row in reference:
+        if identity(row) not in current:
+            raise ValueError(f"Reviewed judgment changed or was removed: {row['query']}")
+    products = [row for row in reference if row.get("expected_outcome", "ranked") == "ranked"]
+    score = summarize([current[identity(row)] for row in products])["top1_correct"]
+    if score < previous["metrics"]["reviewed"]["top1_correct"]:
+        raise ValueError(f"Reviewed top-1 fell to {score}/{len(products)}.")
+    guidance = [row for row in reference if row.get("expected_outcome", "ranked") != "ranked"]
+    for row in guidance:
+        if correct_guidance(row) and not correct_guidance(current[identity(row)]):
+            raise ValueError(f"Reviewed guidance regressed for {row['query']} (expected {row['expected_outcome']}).")
+    return f"Checked {len(products)} reviewed product labels and {len(guidance)} reviewed guidance labels."
+
+
 if __name__ == "__main__":
-    rows = json.load(sys.stdin)
-    print(json.dumps({
-        "overall": summarize(rows),
-        "by_language": split_by(rows, "lang"),
-        "by_source": split_by(rows, "source"),
-        "reviewed": summarize([row for row in rows if row["label_status"] == "reviewed"]),
-    }))
+    data = json.load(sys.stdin)
+    if "--check" in sys.argv:
+        print(check_reviewed_reference(data["previous"], data["rows"]))
+    else:
+        print(json.dumps(search_metrics(data, historical="--historical" in sys.argv)))

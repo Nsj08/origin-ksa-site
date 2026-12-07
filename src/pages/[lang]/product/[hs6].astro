@@ -48,7 +48,7 @@ const MakerTableWrapper = filterMakers ? MakerTypeFilter : Fragment;
 const list = product.lcgpa;
 const listStatus = listLabel(product);
 const listReviewed = listStatus !== 'product.inProgress';
-const lcgpa = 'https://lcgpa.gov.sa/#/' + (lang === 'ar' ? 'ar_SA' : 'en_US') + '/MandatoryListNationalProducts/Documents';
+const lcgpa = 'https://lcgpa.gov.sa/p/' + (lang === 'ar' ? 'ar_SA' : 'en_US') + '/MandatoryListNationalProducts/Documents';
 const madeInSaudi = 'https://saudimade.sa/';
 const report = feedbackUrl(product.hs6);
 const reportLabel = privateMailUrl ? p('reportByEmail') : common('publicFeedbackLink');
@@ -117,7 +117,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
               {list.items?.map(item=><div>
                 <p>{p('officialItem')} <q lang={item.item_lang} dir="auto" cite={item.source}>{item.item_wording}</q></p>
                 <p><a href={item.source} rel="noopener noreferrer">{item.document}</a> · {p('documentPage')} <bdi>{item.page}</bdi> · <time datetime={item.document_date}>{item.document_date}</time></p>
-                {item.effective_date && item.notice_wording && <p>{p('effective')} <time datetime={item.effective_date}>{item.effective_date}</time> · <q lang={item.item_lang} dir="auto" cite={item.source}>{item.notice_wording}</q></p>}
+                {item.effective_date && item.notice_wording && <p>{p('effective')} <time datetime={item.effective_date}>{item.effective_date}</time> · <q lang={item.item_lang} dir="auto" cite={item.notice_source || item.source}>{item.notice_wording}</q> {item.notice_source && <><a href={item.notice_source} rel="noopener noreferrer">{item.notice_document}</a> · {p('documentPage')} <bdi>{item.notice_page}</bdi></>}</p>}
               </div>)}
               {!list.items && list.source && <p><a href={list.source} rel="noopener noreferrer">{list.document || p('lcgpaLink')}</a></p>}
               <p>{list.document_date && <>{p('documentDate')}{' '}<bdi dir="ltr">{list.document_date}</bdi> · </>}{list.page && <>{p('documentPage')}{' '}<bdi>{list.page}</bdi> · </>}{list.checked && <>{common('checked')}{' '}<bdi dir="ltr">{list.checked}</bdi></>}</p>

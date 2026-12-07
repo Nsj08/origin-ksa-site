@@ -3,6 +3,8 @@ import products from '../../src/data/products.json' with { type: 'json' };
 import en from '../../src/i18n/en.json' with { type: 'json' };
 import ar from '../../src/i18n/ar.json' with { type: 'json' };
 
+test.use({viewport:{width:375,height:812}});
+
 const code = '848180';
 const product = products.find(entry => entry.hs6 === code)!;
 const latest = product.years.at(-1)!;
@@ -34,7 +36,6 @@ for (const lang of ['en', 'ar'] as const) {
     await expect(imports.locator('tbody tr').first().locator('td').last()).toHaveText(`${riyals} ${copy['product.sar']}`);
 
     await page.getByRole('link', { name: copy['sheet.title'] }).click();
-    await page.setViewportSize({ width: 375, height: 812 });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy['sheet.title']);
     await expect(page.locator('main ol li')).toHaveCount(4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);

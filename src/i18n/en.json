@@ -404,5 +404,6 @@
   "dataset.indicatorsDescription": "Calculated indicators by product group and year, with supplier shares, concentration, scenario results and source dates.",
   "dataset.makersName": "Saudi pump and valve maker records",
   "dataset.makersDescription": "Approved manufacturer records with product groups, locations, source links and review dates.",
-  "article.presentation": "Website navigation"
+  "article.presentation": "Website navigation",
+  "article.documentation": "Project documentation"
 }

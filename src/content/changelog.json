@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-07",
+    "type": "documentation",
+    "text": {
+      "en": "Recorded how the site uses evidence and trade data, and who reviews each change.",
+      "ar": "وثّقنا مسار أدلة التصنيع وبيانات التجارة ودور كل طرف في مراجعة التغييرات."
+    }
+  },
+  {
+    "date": "2026-12-07",
     "type": "presentation",
     "text": {
       "en": "Updated bilingual page titles, mobile navigation and descriptions of the data downloads.",

@@ -29,4 +29,13 @@ npx --yes pnpm@10.34.9 audit --audit-level low
 npm audit --prefix scripts/qa --audit-level low
 ```
 
+## Reviewing the upgrade
+
+Start with [the owner checklist](OWNER-TODO.md). The [architecture note](docs/ARCHITECTURE.md), [decision record](docs/DECISIONS.md) and [contributions](docs/CONTRIBUTIONS.md) explain how the packages fit together. To reproduce the search comparison locally after installing the locked dependencies, run the historical replay and then the current evaluator.
+
+```sh
+npm run eval:search -- --baseline --no-write
+npm run eval:search -- --no-write
+```
+
 © 2026 Nawaf Aljasser. AI tools helped draft the site, code, explanations and translations. The owner controls publication and approval. The [code licence](LICENSE), [content and dataset terms](LICENSE-CONTENT.md) and [third-party notices](docs/THIRD_PARTY_LICENSES.md) describe their respective scopes.

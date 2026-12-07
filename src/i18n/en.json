@@ -369,5 +369,6 @@
   "impact.feedbackReceivedMethod": "Feedback submissions counted by the owner.",
   "impact.changesFromFeedback": "Changes made from feedback",
   "impact.changesFromFeedbackMethod": "Completed changes traced to feedback by the owner.",
-  "article.measurement": "Project results"
+  "article.measurement": "Project results",
+  "product.reviewedItems": "Reviewed list items in this group: {n}"
 }

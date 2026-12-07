@@ -369,5 +369,6 @@
   "impact.feedbackReceivedMethod": "الملاحظات التي أحصاها صاحب المشروع.",
   "impact.changesFromFeedback": "التعديلات الناتجة عن الملاحظات",
   "impact.changesFromFeedbackMethod": "التعديلات المكتملة التي ربطها صاحب المشروع بالملاحظات الواردة.",
-  "article.measurement": "نتائج المشروع"
+  "article.measurement": "نتائج المشروع",
+  "product.reviewedItems": "عدد بنود القائمة التي تحقّقنا منها ضمن هذه الفئة: {n}"
 }

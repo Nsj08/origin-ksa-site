@@ -2,8 +2,9 @@
 import {createHash} from 'node:crypto';
 import {indicatorCsv} from '../../lib/indicators';
 import Layout from '../../components/Layout.astro';
-import { absolute, config, url, counterOrigin, privateMailUrl, publicIssuesUrl } from '../../lib/site';
+import { absolute, config, feedbackForm, url, counterOrigin, privateMailUrl, publicIssuesUrl } from '../../lib/site';
 import about from '../../content/about.json';
+import changelog from '../../content/changelog.json';
 import glossary from '../../content/glossary.json';
 import methods from '../../content/methods.json';
 import questions from '../../content/questions.json';
@@ -12,6 +13,9 @@ import privacy from '../../content/privacy.json';
 import terms from '../../content/terms.json';
 import { t } from '../../lib/ui';
 import WorkedExample from '../../components/WorkedExample.astro';
+import searchBaseline from '../../../eval/results/2026-12-07-01-baseline.json';
+import searchUpdate from '../../../eval/results/2026-12-07-02-ranking.json';
+
 
 type Lang = 'en' | 'ar';
 type Section = 'methods' | 'questions' | 'glossary' | 'about' | 'impact' | 'changelog' | 'privacy' | 'terms';
@@ -43,7 +47,19 @@ const current = {
 }[section];
 
 const label = (key: string) => t(lang, `article.${key}`);
+const changes = [...changelog].sort((a, b) => b.date.localeCompare(a.date));
 const method = methods[lang];
+const searchStats = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en', {
+  style:'percent',maximumFractionDigits:1,
+});
+const searchScore = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en', {maximumFractionDigits:3});
+const searchMeasures = [
+  ['searchQualityTop1','top1_accuracy'],
+  ['searchQualityTop3','top3_accuracy'],
+  ['searchQualityMrr','mrr'],
+  ['searchQualityNoResult','no_result_rate'],
+] as const;
+
 const lcgpa = 'https://lcgpa.gov.sa/p/en_US/MandatoryListNationalProducts/Documents';
 const guideline = 'https://www.justice.gov/sites/default/files/atr/legacy/2010/08/19/hmg-2010.pdf';
 const tradeFiles = import.meta.glob<Product[]>('../../data/products.json', { eager: true, import: 'default' });
@@ -91,14 +107,13 @@ function splitEquation(paragraph: string) {
       </ul>
       <section id="contact">
         <h2>{label('contact')}</h2>
+        <p>{privateMailUrl
+          ? <a href={privateMailUrl} rel="noopener noreferrer"><bdi>{config.email}</bdi></a>
+          : t(lang,'common.privateContactUnavailable')}</p>
         {publicIssuesUrl && <>
           <p>{t(lang,'common.publicFeedbackNotice')}</p>
           <p><a href={publicIssuesUrl} rel="noopener noreferrer">{t(lang,'common.publicFeedbackLink')}</a></p>
         </>}
-        {config.feedbackFormUrl && <p><a href={config.feedbackFormUrl} rel="noopener noreferrer">{t(lang,'product.correctionForm')}</a></p>}
-        <p>{privateMailUrl
-          ? <a href={privateMailUrl} rel="noopener noreferrer"><bdi>{config.email}</bdi></a>
-          : t(lang,'common.privateContactUnavailable')}</p>
       </section>
     </>}
 
@@ -121,9 +136,16 @@ function splitEquation(paragraph: string) {
       ? <p class="lede">{pages[lang].impact.launched} <time datetime={launchDate}><bdi>{launchDate}</bdi></time>. {pages[lang].impact.published}</p>
       : <p class="lede">{current.intro}</p>)}
 
-    {section === 'changelog' && <section><h2>{label('release')}</h2><p>{pages[lang].changelog.initial}</p></section>}
+    {section === 'changelog' && changes.map(change => <section>
+      <h2>{label(change.type)} · <bdi><time datetime={change.date}>{change.date}</time></bdi></h2>
+      <p>{change.text[lang]}</p>
+    </section>)}
 
     {legal && <>
+      {section === 'privacy' && privateMailUrl && <section>
+        <h2>{label('emailPrivacyTitle')}</h2>
+        <p>{label('emailPrivacyBody')}</p>
+      </section>}
       {legal.sections.map(item => <section>
         <h2>{item.title}</h2>
         {item.body.map(paragraph => <p>{paragraph}</p>)}
@@ -144,11 +166,20 @@ function splitEquation(paragraph: string) {
           <li><a href={url('licenses/fuse-js-notice.txt')}>{label('fuseNotice')}</a></li>
         </ul>
       </section>}
-      {section === 'privacy' && <section>
-        <h2>{label('analyticsTitle')}</h2>
-        <p>{label(counterOrigin ? 'analyticsOn' : 'analyticsOff')}</p>
-        {config.feedbackFormUrl && <p>{label('externalForm')} <bdi>{new URL(config.feedbackFormUrl).hostname}</bdi></p>}
-      </section>}
+      {section === 'privacy' && <>
+        <section>
+          <h2>{label('sharePrivacyTitle')}</h2>
+          <p>{label('sharePrivacy')}</p>
+        </section>
+        {feedbackForm && <section>
+          <h2>{t(lang,'footer.feedback')}</h2>
+          <p>{label('externalForm')} <bdi>{feedbackForm.hostname}</bdi></p>
+        </section>}
+        <section>
+          <h2>{label('analyticsTitle')}</h2>
+          <p>{label(counterOrigin ? 'analyticsOn' : 'analyticsOff')}</p>
+        </section>
+      </>}
       {section === 'privacy' && <ul>
         <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">{label('githubPrivacy')}</a></li>
         <li><a href="https://dgp.sdaia.gov.sa/wps/portal/pdp/services/ReportsComplaints/" rel="noopener noreferrer">{label('complaint')}</a></li>
@@ -158,6 +189,10 @@ function splitEquation(paragraph: string) {
     </>}
 
     {section === 'methods' && <>
+      <section>
+        <h2>{label('sarTitle')}</h2>
+        <p>{label('sarPeg')} <a href="https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx" rel="noopener noreferrer">{label('sarSource')}</a></p>
+      </section>
       {method.sections.map(item => <section>
         <p class="eyebrow">{label(item.type)}</p>
         <h2>{item.title}</h2>
@@ -176,6 +211,22 @@ function splitEquation(paragraph: string) {
         {item.source === 'guidelines' && <p class="source-note">{label('guidelinesDate')} <bdi><time datetime="2026-11-18">2026-11-18</time></bdi> · <a href={guideline} rel="noopener noreferrer">{label('guidelinesSource')}</a></p>}
       </section>)}
       <WorkedExample lang={lang} />
+      <section aria-labelledby="search-quality">
+        <h2 id="search-quality">{label('searchQuality')}</h2>
+        <p>{label('searchQualitySet')
+          .replace('{count}',String(searchUpdate.metrics.overall.queries))
+          .replace('{reviewed}',String(searchUpdate.metrics.reviewed.queries))}</p>
+        <table aria-labelledby="search-quality">
+          <thead><tr><td></td><th scope="col">{label('searchQualityBefore')}</th><th scope="col">{label('searchQualityAfter')}</th></tr></thead>
+          <tbody>{searchMeasures.map(([title,key])=><tr>
+            <th scope="row">{label(title)}</th>
+            <td><bdi>{(key === 'mrr' ? searchScore : searchStats).format(searchBaseline.metrics.overall[key])}</bdi></td>
+            <td><bdi>{(key === 'mrr' ? searchScore : searchStats).format(searchUpdate.metrics.overall[key])}</bdi></td>
+          </tr>)}</tbody>
+        </table>
+        <p class="small">{label('searchQualityLimit')}</p>
+      </section>
+
       <a class="touch-link" href={url('indicators.csv')} download>{t(lang,'browse.download')}</a>
       <p>{label('versionNote')} <a href={url('source-fingerprints.csv')} download>{label('fingerprints')}</a></p>
       <p class="source-note">{label('snapshot')} · <code dir="ltr">{checksum}</code></p>

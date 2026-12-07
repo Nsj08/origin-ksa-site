@@ -264,5 +264,6 @@
   "article.maintenance": "صيانة",
   "article.emailPrivacyTitle": "التصحيحات عبر البريد الإلكتروني",
   "article.emailPrivacyBody": "إذا راسلتنا، يصلنا عنوان بريدك ورسالتك وأي مرفقات تختار إرسالها. نستخدمها لمراجعة طلبك والرد عليه. تعالج خدمة Gmail هذه الرسائل وفق سياسة خصوصية Google. أرسل فقط ما نحتاج إليه لمراجعة طلبك.",
-  "product.reportByEmail": "إرسال تصحيح بالبريد الإلكتروني"
+  "product.reportByEmail": "إرسال تصحيح بالبريد الإلكتروني",
+  "article.evaluation": "تقييم البحث"
 }

@@ -1,4 +1,5 @@
 import settings from '../../site.config.json';
+import { validateFeedbackForm } from './feedback';
 export const config = settings;
 const target = new URL(import.meta.env.SITE_URL || settings.url);
 export function url(path: string = ''): string {
@@ -18,9 +19,7 @@ if (counter.provider === 'goatcounter' && counter.id && !/^[a-z0-9](?:[a-z0-9-]{
 }
 export const counterOrigin = counter.provider === 'goatcounter' && counter.id
   ? 'https://' + counter.id + '.goatcounter.com' : '';
-if (settings.feedbackFormUrl && new URL(settings.feedbackFormUrl).protocol !== 'https:') {
-  throw new Error('The external feedback form must use HTTPS.');
-}
+export const feedbackForm = validateFeedbackForm(settings.feedbackFormUrl, settings.feedbackQueryParameter);
 if (settings.publicRepositoryUrl && !/^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/?$/.test(settings.publicRepositoryUrl)) {
   throw new Error('Use the HTTPS GitHub URL of the public release repository.');
 }
@@ -32,11 +31,10 @@ if (settings.mailProviderPrivacyUrl) {
 }
 
 export const privateMailUrl = settings.mailboxEnabled && settings.email ? `mailto:${settings.email}` : '';
-export const publicIssuesUrl = !settings.feedbackFormUrl && !privateMailUrl && settings.publicRepositoryUrl
+export const publicIssuesUrl = settings.publicRepositoryUrl
   ? settings.publicRepositoryUrl.replace(/\/$/, '') + '/issues' : '';
 
 export function feedbackUrl(hs6 = ''): string {
-  if (settings.feedbackFormUrl) return settings.feedbackFormUrl;
   if (privateMailUrl && hs6) return privateMailUrl + '?subject=' + encodeURIComponent('Origin KSA ' + hs6);
   return privateMailUrl || publicIssuesUrl;
 }

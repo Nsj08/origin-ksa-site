@@ -1,0 +1,13 @@
+---
+import { t, type Language } from '../lib/ui';
+
+interface Props {
+  lang: Language;
+  title: string;
+  target: string;
+}
+const { lang, title, target } = Astro.props;
+const share = new URL('https://wa.me/');
+share.searchParams.set('text', title + '\n' + target);
+---
+<a class="touch-link screen-only" href={share.href} rel="noopener noreferrer">{t(lang,'common.whatsAppShare')}</a>

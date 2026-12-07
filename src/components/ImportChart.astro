@@ -1,6 +1,6 @@
 ---
 import TradeSource from './TradeSource.astro';
-import {money, namedPartners, percent, tableShare, wholeDollars, t, type Language, type Product } from '../lib/ui';
+import {money, namedPartners, percent, tableShare, wholeDollars, wholeRiyals, t, type Language, type Product } from '../lib/ui';
 interface Props { lang: Language; product: Product }
 const { lang, product } = Astro.props;
 const available = product.years.slice(-5);
@@ -28,7 +28,7 @@ const p = (key: string) => t(lang,`product.${key}`);
       return <div data-chart-year={selected} hidden={selected !== latest}>
         {year ? <>
           <p>{first ? <>{p('topSupplier')} · <strong><bdi>{first.name[lang]}</bdi> · <bdi>{percent(first.share,lang)}</bdi></strong> · <bdi>{year.year}</bdi></> : p('noNamed')}</p>
-          <p>{p('tradeTotal')} · <strong><bdi>{money(year.total,lang)}</bdi></strong></p>
+          <p>{p('tradeTotal')} · <strong><bdi>{money(year.total,lang)}</bdi> · <bdi>{money(year.total,lang,'SAR')}</bdi></strong></p>
           <figure aria-label={p('share')}>
             <ul class="chart-list">
               {year.partners.map((partner) => <li class="bar-row">
@@ -46,10 +46,10 @@ const p = (key: string) => t(lang,`product.${key}`);
             <div class="table-scroll" role="region" tabindex="0" aria-label={p('imports')}>
               <table>
                 <caption>{p('imports')} · <bdi>{year.year}</bdi></caption>
-                <thead><tr><th scope="col">{p('country')}</th><th scope="col">{p('value')}</th><th scope="col">{p('share')}</th></tr></thead>
+                <thead><tr><th scope="col">{p('country')}</th><th scope="col">{p('value')}</th><th scope="col">{p('share')}</th><th scope="col">{p('sarValue')}</th></tr></thead>
                 <tbody>{year.partners.map((partner) => <tr>
                   <th scope="row"><bdi>{partner.name[lang]}</bdi></th>
-                  <td><bdi>{wholeDollars(partner.value,lang)}</bdi></td><td><bdi>{tableShare(partner.share,lang)}</bdi></td>
+                  <td><bdi>{wholeDollars(partner.value,lang)}</bdi></td><td><bdi>{tableShare(partner.share,lang)}</bdi></td><td><bdi>{wholeRiyals(partner.value,lang)}</bdi></td>
                 </tr>)}</tbody>
               </table>
             </div>

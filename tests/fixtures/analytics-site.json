@@ -1,0 +1,11 @@
+{
+  "owner": "Origin KSA",
+  "email": "",
+  "mailboxEnabled": false,
+  "url": "https://analytics.example.invalid",
+  "publicRepositoryUrl": "",
+  "mailProviderPrivacyUrl": "",
+  "analytics": {"provider": "goatcounter", "id": "origin-analytics-fixture"},
+  "feedbackFormUrl": "",
+  "launchDate": null
+}

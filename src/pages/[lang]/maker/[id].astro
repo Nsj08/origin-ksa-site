@@ -1,0 +1,28 @@
+---
+import WhatsAppShare from '../../../components/WhatsAppShare.astro';
+import Layout from '../../../components/Layout.astro';
+import { makers } from '../../../lib/makers';
+import { languages, t, type Language } from '../../../lib/ui';
+import { url, absolute } from '../../../lib/site';
+export function getStaticPaths() {
+  return languages.flatMap(lang=>makers.map(maker=>({params:{lang,id:maker.id},props:{maker}})));
+}
+const lang=Astro.params.lang as Language;
+const {maker}=Astro.props;
+const label=(key:string)=>t(lang,'makers.'+key);
+---
+<Layout lang={lang} path={'maker/'+maker.id+'/'} title={maker.name[lang]} description={maker.claim[lang]}>
+  <article class="wrap reading-page directory">
+    <a class="touch-link" href={url(lang+'/makers/')}>{label('title')}</a>
+    <h1><bdi>{maker.name[lang]}</bdi></h1><p class="lede">{maker.claim[lang]}</p>
+    <dl>
+      <dt>{label('city')}</dt><dd>{maker.city[lang]}{maker.zone && <> · {maker.zone[lang]}</>}</dd>
+      <dt>{label('activity')}</dt><dd>{label(maker.activity)}</dd>
+      <dt>{label('types')}</dt><dd>{maker.productTypes.map(type=>type[lang]).join(lang==='ar'?'، ':', ')}</dd>
+      <dt>{label('groups')}</dt><dd>{maker.groups.map(code=><a class="touch-link" href={url(lang+'/product/'+code+'/')}><bdi>{code}</bdi></a>)}</dd>
+    </dl>
+    <p><a class="touch-link" href={maker.source} data-origin-count="maker-source" rel="noopener noreferrer">{t(lang,'common.source')}</a> · {t(lang,'common.checked')} <time datetime={maker.checked}><bdi>{maker.checked}</bdi></time></p>
+    <p>{label('scope')}</p>
+    <WhatsAppShare lang={lang} title={maker.name[lang]} target={absolute(lang+'/maker/'+maker.id+'/')} />
+  </article>
+</Layout>

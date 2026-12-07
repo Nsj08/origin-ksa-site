@@ -37,3 +37,16 @@ def test_duplicate_approval_fails_closed():
     approved=dict(case['match'],approved='yes')
     with pytest.raises(ValueError,match='Multiple'):
         project(case['products'],[],[approved,approved])
+
+
+def test_exact_list_items_are_individually_gated():
+    case = json.loads(DATA.read_text())
+    item = dict(case['match'], item_lang='ar', item_wording='ORIGINKSA_TEST_ONLY_ITEM')
+    assert project(copy.deepcopy(case['products']), [], [item]) == case['products']
+    first = dict(item, approved='yes')
+    second = dict(first, item_wording='ORIGINKSA_TEST_ONLY_SECOND')
+    result = project(copy.deepcopy(case['products']), [], [first, second])[0]['lcgpa']
+    assert [row['item_wording'] for row in result['items']] == [first['item_wording'], second['item_wording']]
+    assert all('evidence' not in row for row in result['items'])
+    with pytest.raises(ValueError, match='Multiple'):
+        project(copy.deepcopy(case['products']), [], [first, first])

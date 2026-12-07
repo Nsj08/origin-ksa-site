@@ -305,5 +305,8 @@
   "makers.scope": "للتأكد من منشأ طراز بعينه، اطلب وثائق المنشأ من المورّد.",
   "makers.homeHeading": "مصنّعون سعوديون تحقّقنا من منتجاتهم",
   "makers.coverage": "تحقّقنا من وجود مصنّعين في {n} من أصل {total} فئة من المنتجات.",
-  "article.directory": "دليل المصنّعين"
+  "article.directory": "دليل المصنّعين",
+  "product.officialItem": "نص البند كما ورد في وثيقة الهيئة",
+  "article.procurement": "المشتريات",
+  "product.effective": "تاريخ بدء التطبيق"
 }

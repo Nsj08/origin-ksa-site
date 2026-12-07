@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-07",
+    "type": "procurement",
+    "text": {
+      "en": "Documented how to check a tender item against the Saudi Mandatory List.",
+      "ar": "وثّقنا طريقة التحقق من مطابقة بند المنافسة للقائمة الإلزامية السعودية."
+    }
+  },
+  {
+    "date": "2026-12-07",
     "type": "directory",
     "text": {
       "en": "Added a searchable directory of approved Saudi makers, with sources and downloads.",

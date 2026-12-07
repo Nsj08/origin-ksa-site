@@ -305,5 +305,8 @@
   "makers.scope": "For an individual model, ask the supplier for its origin documents.",
   "makers.homeHeading": "Saudi makers we have verified",
   "makers.coverage": "We have verified makers for {n} of {total} product groups.",
-  "article.directory": "Manufacturer directory"
+  "article.directory": "Manufacturer directory",
+  "product.officialItem": "Exact item wording in the official document",
+  "article.procurement": "Procurement",
+  "product.effective": "Effective date"
 }

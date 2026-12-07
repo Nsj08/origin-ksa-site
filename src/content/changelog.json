@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-07",
+    "type": "directory",
+    "text": {
+      "en": "Added a searchable directory of approved Saudi makers, with sources and downloads.",
+      "ar": "أضفنا دليلًا للمصنّعين السعوديين المعتمد نشرهم، مع المصادر وإمكانية تنزيل السجلات."
+    }
+  },
+  {
+    "date": "2026-12-07",
     "type": "research",
     "text": {
       "en": "Added a local experiment for comparing product search with a query classifier.",

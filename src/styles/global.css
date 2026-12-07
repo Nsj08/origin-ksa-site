@@ -275,3 +275,13 @@ details[open] > summary { margin-block-end: 4px; }
 }
 
 .methods-table { min-inline-size: 30rem; }
+
+.directory { max-width: 76rem; }
+.directory select { min-height: 44px; width: 100%; font: inherit; }
+.directory-filters { display: flex; flex-wrap: wrap; gap: 1rem; }
+.directory-filters label { display: grid; gap: .35rem; min-width: min(15rem,100%); }
+.directory-filters[hidden], .maker-list [hidden] { display: none; }
+.maker-list { padding: 0; list-style: none; }
+.maker-list li { padding-block: .7rem; border-block-end: 1px solid currentColor; }
+.directory dt { font-weight: 600; }
+.directory dd { margin-inline-start: 0; margin-block-end: 1rem; }

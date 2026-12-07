@@ -39,8 +39,9 @@ async function shareCard(lang, product) {
 }
 await shareCard('en');
 for (const lang of ['en','ar']) for (const p of products) await shareCard(lang,p);
-const staticSections = ['','browse/','methods/','questions/','glossary/','about/','impact/','changelog/','privacy/','terms/'];
-const routes = ['/', ...['en','ar'].flatMap(lang=>[...staticSections,...products.map(p=>'product/'+p.hs6+'/')].map(route=>'/'+lang+'/'+route))];
+const makerDirectory = await read('src/data/makers.json');
+const staticSections = ['','makers/','browse/','methods/','questions/','glossary/','about/','impact/','changelog/','privacy/','terms/'];
+const routes = ['/', ...['en','ar'].flatMap(lang=>[...staticSections,...makerDirectory.map(m=>'maker/'+m.id+'/'),...products.map(p=>'product/'+p.hs6+'/')].map(route=>'/'+lang+'/'+route))];
 const escape = (v)=>v.replaceAll('&','&amp;').replaceAll('<','&lt;');
 await writeFile('public/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+escape(root+r)+'</loc></url>').join('\n')+'</urlset>\n');
 await writeFile('public/robots.txt','User-agent: *\nAllow: /\nSitemap: '+root+'/sitemap.xml\n');

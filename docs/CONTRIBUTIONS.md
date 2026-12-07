@@ -8,5 +8,6 @@ Nawaf Aljasser owns Origin KSA and decides what it publishes. He supplied the br
 | Package 1 (evaluation) | Supplied preliminary seed queries; label review outstanding. | Built the shared ranking evaluation, reference results, timing harness and regression check. |
 | Package 2 (search) | Supplied buyer phrasing and the benchmark goals. | Implemented search matching, type filters, provenance and measured the new ranking. |
 | Package 3 (research) | Reserved vocabulary, TF-IDF, classifier training and prediction for his own implementation. | Built the experiment loader, leakage checks, comparison report and owner exercises. |
+| Package 4 (directory) | Previously approved the exact AVK claim; supplied leads for investigation. | Built the directory and export, researched company sources and prepared private evidence. |
 
 For each change, record what the owner supplied or approved and what the tools produced. A pending owner decision belongs in `OWNER-TODO.md`.

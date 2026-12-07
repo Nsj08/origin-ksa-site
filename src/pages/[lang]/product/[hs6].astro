@@ -3,6 +3,8 @@ import Layout from '../../../components/Layout.astro';
 import Answer from '../../../components/Answer.astro';
 import ImportChart from '../../../components/ImportChart.astro';
 import Trend from '../../../components/Trend.astro';
+import {makers as directory} from '../../../lib/makers';
+const directoryByName = new Map(directory.map(m=>[m.name.en,m.id]));
 import MakerTypeFilter from '../../../components/MakerTypeFilter.astro';
 import { searchMakers } from '../../../lib/search-makers';
 import { matchingValveTypes } from '../../../lib/valve-types';
@@ -124,6 +126,22 @@ const hasDataset = Boolean(latest && product.source.accessed);
     </section>
     {latest && new Date().getUTCFullYear() - latest.year > 2 && <p class="notice">{p('dataAge')}</p>}
     <div class="product-body">
+      <section class="panel screen-only" id="makers">
+        <h2>{p('makers')}</h2>
+        <p class="small">{p('makerNote')}</p>
+        {approvedMakers.length ? <MakerTableWrapper lang={lang}><div class="table-scroll" role="region" tabindex="0" aria-label={p('makers')}>
+          <table>
+            <thead><tr><th scope="col">{p('makerName')}</th><th scope="col">{p('makerClaim')}</th><th scope="col">{common('source')}</th><th scope="col">{common('checked')}</th></tr></thead>
+            <tbody>{approvedMakers.map((maker) => <tr data-maker-hs={product.hs6} data-maker-name={maker.name} data-maker-types={makerTypes.get(maker.name) ?? ''}>
+              <th scope="row">{directoryByName.has(maker.name)
+                  ? <a class="touch-link" href={href('maker/'+directoryByName.get(maker.name)+'/')}><bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi></a>
+                  : <bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi>}</th>
+              <td>{lang === 'ar' && maker.claim_ar ? maker.claim_ar : maker.claim}</td>
+              <td><a class="touch-link" href={maker.source} rel="noopener noreferrer">{common('source')}</a></td><td><bdi dir="ltr">{maker.checked}</bdi></td>
+            </tr>)}</tbody>
+          </table>
+        </div></MakerTableWrapper> : <p>{p('makerPending')}</p>}
+      </section>
       <section class="panel guide-panel">
         <p class="eyebrow">{p('general')}</p>
         <h2>{p('guidance')}</h2>
@@ -149,20 +167,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
         </> : <p>{pending}</p>}
         <a class="touch-link screen-only" href={href('methods/')}>{p('methods')}</a>
       </section>
-      <section class="panel screen-only" id="makers">
-        <h2>{p('makers')}</h2>
-        <p class="small">{p('makerNote')}</p>
-        {approvedMakers.length ? <MakerTableWrapper lang={lang}><div class="table-scroll" role="region" tabindex="0" aria-label={p('makers')}>
-          <table>
-            <thead><tr><th scope="col">{p('makerName')}</th><th scope="col">{p('makerClaim')}</th><th scope="col">{common('source')}</th><th scope="col">{common('checked')}</th></tr></thead>
-            <tbody>{approvedMakers.map((maker) => <tr data-maker-hs={product.hs6} data-maker-name={maker.name} data-maker-types={makerTypes.get(maker.name) ?? ''}>
-              <th scope="row"><bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi></th>
-              <td>{lang === 'ar' && maker.claim_ar ? maker.claim_ar : maker.claim}</td>
-              <td><a class="touch-link" href={maker.source} rel="noopener noreferrer">{common('source')}</a></td><td><bdi dir="ltr">{maker.checked}</bdi></td>
-            </tr>)}</tbody>
-          </table>
-        </div></MakerTableWrapper> : <p>{p('makerPending')}</p>}
-      </section>
+
       <section class="panel screen-only">
         <h2>{p('links')}</h2>
         <ul>

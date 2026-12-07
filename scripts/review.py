@@ -102,6 +102,8 @@ def main():
     path = ROOT / "src/data/products.json"
     original = json.loads(path.read_text())
     result = project(json.loads(path.read_text()), makers, matches)
+    from maker_directory import write_directory
+    write_directory(ROOT, makers)
     if original != result:
         with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False, encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2)

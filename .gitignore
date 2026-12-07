@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 .astro/
 .taste-skill/
@@ -7,7 +7,7 @@ dist/
 *.pyc
 __pycache__/
 .pytest_cache/
-.venv/
+.venv
 pipeline/cache/
 playwright-report/
 test-results/
@@ -24,3 +24,6 @@ reports/browser-results.json
 src/data/products.json
 src/data/sensitivity.json
 docs/TRADE_RECONCILIATION.json
+
+src/data/makers.json
+review/leads.csv

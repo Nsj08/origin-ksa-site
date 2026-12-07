@@ -78,13 +78,19 @@ test('enabled counters send only fixed paths or allowlisted events',async ({page
 
 const reportedInputs = JSON.parse(readFileSync(new URL('../../impact/reported.json',import.meta.url),'utf8'));
 const correctionRows = JSON.parse(readFileSync(new URL('../../impact/corrections.json',import.meta.url),'utf8'));
+const ownerReview = JSON.parse(readFileSync(new URL('../../eval/results/2026-12-08-03-owner-review.json',import.meta.url),'utf8'));
 for (const lang of ['en','ar']) {
   test(`${lang} impact shows computed measures and leaves missing figures unavailable`,async ({page})=>{
     await page.goto(`/${lang}/impact/`);
     const reported=page.locator('section[aria-labelledby="impact-reported"]');
     await expect(reported.locator('dd:first-of-type')).toHaveCount(5);
     await expect(reported.locator('time')).toHaveCount(Object.values(reportedInputs).filter(value=>value!=null).length);
-    await expect(page.locator('section[aria-labelledby="impact-computed"] time')).toHaveCount(7 + Number(correctionRows.length>0));
+    const computed=page.locator('section[aria-labelledby="impact-computed"]');
+    const strings=JSON.parse(readFileSync(new URL(`../../src/i18n/${lang}.json`,import.meta.url),'utf8'));
+    const guidance=computed.locator('dl > div').filter({has:page.getByText(strings['impact.guidance'],{exact:true})});
+    await expect(guidance.locator('strong')).toHaveText(`${ownerReview.metrics.guidance.correct} / ${ownerReview.metrics.guidance.queries}`);
+    await expect(guidance.locator('time')).toHaveAttribute('datetime',ownerReview.date);
+    await expect(computed.locator('time')).toHaveCount(7 + Number(ownerReview.metrics.guidance.queries>0) + Number(correctionRows.length>0));
     await expect(page.locator('section[aria-labelledby="impact-computed"]')).toContainText(lang==='ar'?'97٪':'97%');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(await page.evaluate(()=>innerWidth));
   });

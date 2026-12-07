@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-07",
+    "type": "research",
+    "text": {
+      "en": "Added a local experiment for comparing product search with a query classifier.",
+      "ar": "أضفنا تجربة محلية لمقارنة بحث المنتجات بمصنّف لعبارات البحث."
+    }
+  },
+  {
+    "date": "2026-12-07",
     "type": "search",
     "text": {
       "en": "Search now handles more trade terms, sizes and product names. Methods reports its results on the seed queries.",

@@ -283,5 +283,6 @@
   "article.searchQualityLimit": "The starter queries helped shape the changes. Their labels are provisional, and these results do not measure accuracy for real buyers. Search suggestions help locate a customs group. Check the exact model and tariff description.",
   "article.searchQualityMrr": "Mean reciprocal rank",
   "article.evaluation": "Search evaluation",
-  "article.search": "Product search"
+  "article.search": "Product search",
+  "article.research": "Search experiment"
 }

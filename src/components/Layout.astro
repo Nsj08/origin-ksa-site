@@ -11,7 +11,7 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
 import '../styles/global.css';
 import Brand from './Brand.astro';
-import { url, absolute, counterOrigin } from '../lib/site';
+import { url, absolute, counterOrigin, feedbackForm } from '../lib/site';
 import { t, type Language } from '../lib/ui';
 
 interface Props {
@@ -92,6 +92,7 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
             <p>{t(locale, 'footer.affiliation')}</p>
             <p>{t(locale, 'footer.accuracy')} {t(locale, 'footer.advice')}</p>
             <p><bdi>{t(locale, 'footer.copyright')}</bdi>. {t(locale, 'footer.free')}</p>
+            {feedbackForm && <p><a class="touch-link" href={feedbackForm.href} rel="noopener noreferrer">{t(locale, 'footer.feedback')}</a></p>}
           </div>)}
         </div>
       </div>

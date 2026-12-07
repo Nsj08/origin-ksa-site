@@ -1,8 +1,9 @@
 ---
+import WhatsAppShare from '../../../components/WhatsAppShare.astro';
 import Layout from '../../../components/Layout.astro';
 import { makers } from '../../../lib/makers';
 import { languages, t, type Language } from '../../../lib/ui';
-import { url } from '../../../lib/site';
+import { url, absolute } from '../../../lib/site';
 export function getStaticPaths() {
   return languages.flatMap(lang=>makers.map(maker=>({params:{lang,id:maker.id},props:{maker}})));
 }
@@ -22,5 +23,6 @@ const label=(key:string)=>t(lang,'makers.'+key);
     </dl>
     <p><a class="touch-link" href={maker.source} data-origin-count="maker-source" rel="noopener noreferrer">{t(lang,'common.source')}</a> · {t(lang,'common.checked')} <time datetime={maker.checked}><bdi>{maker.checked}</bdi></time></p>
     <p>{label('scope')}</p>
+    <WhatsAppShare lang={lang} title={maker.name[lang]} target={absolute(lang+'/maker/'+maker.id+'/')} />
   </article>
 </Layout>

@@ -1,6 +1,6 @@
 ---
 import { t, type Language } from '../lib/ui';
-import {url} from '../lib/site';
+import {config, feedbackForm, url} from '../lib/site';
 import '../styles/search.css';
 interface Props { lang: Language; examples?: boolean }
 const {lang, examples} = Astro.props;
@@ -17,6 +17,8 @@ const browse = url(`${lang}/browse/`);
   data-maker={t(lang,'search.maker')}
   data-count={t(lang,'search.count')}
   data-browse={browse}
+  data-feedback-form={feedbackForm && config.feedbackQueryParameter ? feedbackForm.href : undefined}
+  data-feedback-field={feedbackForm && config.feedbackQueryParameter ? config.feedbackQueryParameter : undefined}
 >
   <form class="search" role="search" action={browse} method="get">
     <label for="product-search">{t(lang,'search.label')}</label>
@@ -33,6 +35,10 @@ const browse = url(`${lang}/browse/`);
         <a class="touch-link" href={`${browse}?family=pumps`}>{t(lang,'common.pumps')}</a>
         <a class="touch-link" href={`${browse}?family=valves`}>{t(lang,'common.valves')}</a>
         <a class="touch-link" href={url(`${lang}/about/#contact`)}>{t(lang,'common.request')}</a>
+        {feedbackForm && (config.feedbackQueryParameter ? <div data-search-feedback hidden>
+          <p>{t(lang,'search.feedbackDisclosure')}</p>
+          <button type="button" data-open-prefilled-feedback>{t(lang,'search.feedbackWithQuery')}</button>
+        </div> : <a class="touch-link" href={feedbackForm.href} rel="noopener noreferrer" data-blank-feedback>{t(lang,'footer.feedback')}</a>)}
       </div>
       <div class="search-message" data-error hidden>
         <p>{t(lang,'search.error')}</p><a class="touch-link" href={browse}>{t(lang,'common.browse')}</a>
@@ -52,6 +58,7 @@ const browse = url(`${lang}/browse/`);
 </origin-search>
 <script>
   import { createSearch, prepareSearchQuery, type SearchEntry } from '../lib/search-rank';
+  import { prefilledFeedbackUrl } from '../lib/feedback';
   class OriginSearch extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector('form')!;
@@ -63,6 +70,15 @@ const browse = url(`${lang}/browse/`);
       const error = this.querySelector<HTMLElement>('[data-error]')!;
       const announcement = this.querySelector<HTMLElement>('[data-announcement]')!;
       const lang = this.dataset.lang === 'ar' ? 'ar' : 'en';
+      const searchFeedback = this.querySelector<HTMLElement>('[data-search-feedback]');
+      const feedbackButton = this.querySelector<HTMLButtonElement>('[data-open-prefilled-feedback]');
+      const formUrl = this.dataset.feedbackForm;
+      const formField = this.dataset.feedbackField;
+      feedbackButton?.addEventListener('click', () => {
+        if (formUrl && formField && !panel.hidden && !empty.hidden && !searchFeedback?.hidden && input.value.trim()) {
+          location.assign(prefilledFeedbackUrl(formUrl, formField, input.value));
+        }
+      });
       let selected = -1;
       let current = 0;
       let links: HTMLAnchorElement[] = [];
@@ -98,6 +114,7 @@ const browse = url(`${lang}/browse/`);
         links = [];
         select(-1);
         list.hidden = loading.hidden = empty.hidden = error.hidden = true;
+        if (searchFeedback) searchFeedback.hidden = true;
         input.setAttribute('aria-expanded', 'false');
       }
 
@@ -159,6 +176,7 @@ const browse = url(`${lang}/browse/`);
           }
           list.hidden = links.length === 0;
           empty.hidden = links.length > 0;
+          if (searchFeedback) searchFeedback.hidden = links.length > 0;
           input.setAttribute('aria-expanded', String(links.length > 0));
           announcement.textContent = links.length ? `${this.dataset.count}: ${links.length}` : empty.querySelector('p')!.textContent;
         } catch {

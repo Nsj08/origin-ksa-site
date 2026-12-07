@@ -101,9 +101,7 @@ for (const lang of ['en','ar']) {
       await expect(correction).toContainText(targetCopy['common.publicFeedbackNotice']);
       await expect(correction.getByRole('link', {name:targetCopy['common.publicFeedbackLink']})).toHaveAttribute('href',issuesUrl);
     }
-    if (settings.feedbackFormUrl) {
-      await expect(correction.locator('a').first()).toHaveAttribute('href',settings.feedbackFormUrl);
-    } else if (settings.mailboxEnabled) {
+    if (settings.mailboxEnabled) {
       await expect(correction.locator('a').first()).toHaveAttribute('href','mailto:' + settings.email + '?subject=Origin%20KSA%20848180');
     } else if (!issuesUrl) {
       await expect(correction.locator('a')).toHaveCount(0);

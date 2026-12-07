@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-07",
+    "type": "buyer-tools",
+    "text": {
+      "en": "Added supplier question sheets, sharing, optional feedback and values in Saudi riyals.",
+      "ar": "أضفنا ورقة أسئلة للمورّد وخيارات المشاركة والملاحظات وقيم الواردات بالريال السعودي."
+    }
+  },
+  {
+    "date": "2026-12-07",
     "type": "procurement",
     "text": {
       "en": "Documented how to check a tender item against the Saudi Mandatory List.",

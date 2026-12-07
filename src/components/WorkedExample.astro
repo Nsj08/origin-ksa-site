@@ -2,7 +2,7 @@
 import {tradeQuery} from '../lib/trade';
 import methods from '../content/methods.json';
 import { url } from '../lib/site';
-import { t, namedPartners, tableShare, wholeDollars, type Product } from '../lib/ui';
+import { t, namedPartners, tableShare, wholeDollars, wholeRiyals, money, type Product } from '../lib/ui';
 
 interface Props { lang: 'en' | 'ar'; }
 const { lang } = Astro.props;
@@ -35,12 +35,12 @@ const growthRates = {low: 0.1, central: 0.25, high: 0.5};
     <p><a href={url(`${lang}/product/${product.hs6}/`)}>{product.name[lang]} (<bdi>{product.hs6}</bdi>)</a> · {label('sourceYear')} <bdi>{latest.year}</bdi></p>
     <p>{method.exampleIntro}</p>
     <p class="eyebrow">{label('observed')}</p>
-    <p>{label('total')} <strong><bdi>{millions(latest.total)}</bdi> {label('million')}</strong></p>
+    <p>{label('total')} <strong><bdi>{millions(latest.total)}</bdi> {label('million')} · <bdi>{money(latest.total,lang,'SAR')}</bdi></strong></p>
     <p>{label('hhiExplain')} {label('exampleRounding')}</p>
     <div class="table-scroll" role="region" tabindex="0" aria-label={label('hhi')}>
       <table class="methods-table" aria-label={method.example}>
         <thead>
-          <tr><th scope="col">{label('partner')}</th><th scope="col">{t(lang,'product.value')}</th><th scope="col">{label('share')}</th><th scope="col">{label('sourceContribution')}</th></tr>
+          <tr><th scope="col">{label('partner')}</th><th scope="col">{t(lang,'product.value')}</th><th scope="col">{label('share')}</th><th scope="col">{label('sourceContribution')}</th><th scope="col">{t(lang,'product.sarValue')}</th></tr>
         </thead>
         <tbody>
           {partners.map(partner => <tr>
@@ -48,10 +48,11 @@ const growthRates = {low: 0.1, central: 0.25, high: 0.5};
             <td><bdi>{wholeDollars(partner.value,lang)}</bdi></td>
             <td><bdi>{tableShare(partner.share,lang)}</bdi></td>
             <td><bdi>{indices.format(contribution(partner.share))}</bdi></td>
+            <td><bdi>{wholeRiyals(partner.value,lang)}</bdi></td>
           </tr>)}
           <tr>
             <th scope="row" colspan="3">{label('rest')}</th>
-            <td><bdi>{indices.format(Math.max(0, latest.hhi - knownContribution))}</bdi></td>
+            <td><bdi>{indices.format(Math.max(0, latest.hhi - knownContribution))}</bdi></td><td></td>
           </tr>
         </tbody>
       </table>

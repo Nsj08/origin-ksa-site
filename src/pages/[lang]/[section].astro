@@ -2,7 +2,7 @@
 import {createHash} from 'node:crypto';
 import {indicatorCsv} from '../../lib/indicators';
 import Layout from '../../components/Layout.astro';
-import { absolute, config, url, counterOrigin, privateMailUrl, publicIssuesUrl } from '../../lib/site';
+import { absolute, config, feedbackForm, url, counterOrigin, privateMailUrl, publicIssuesUrl } from '../../lib/site';
 import about from '../../content/about.json';
 import changelog from '../../content/changelog.json';
 import glossary from '../../content/glossary.json';
@@ -114,7 +114,6 @@ function splitEquation(paragraph: string) {
           <p>{t(lang,'common.publicFeedbackNotice')}</p>
           <p><a href={publicIssuesUrl} rel="noopener noreferrer">{t(lang,'common.publicFeedbackLink')}</a></p>
         </>}
-        {config.feedbackFormUrl && <p><a href={config.feedbackFormUrl} rel="noopener noreferrer">{t(lang,'product.correctionForm')}</a></p>}
       </section>
     </>}
 
@@ -167,11 +166,20 @@ function splitEquation(paragraph: string) {
           <li><a href={url('licenses/fuse-js-notice.txt')}>{label('fuseNotice')}</a></li>
         </ul>
       </section>}
-      {section === 'privacy' && <section>
-        <h2>{label('analyticsTitle')}</h2>
-        <p>{label(counterOrigin ? 'analyticsOn' : 'analyticsOff')}</p>
-        {config.feedbackFormUrl && <p>{label('externalForm')} <bdi>{new URL(config.feedbackFormUrl).hostname}</bdi></p>}
-      </section>}
+      {section === 'privacy' && <>
+        <section>
+          <h2>{label('sharePrivacyTitle')}</h2>
+          <p>{label('sharePrivacy')}</p>
+        </section>
+        {feedbackForm && <section>
+          <h2>{t(lang,'footer.feedback')}</h2>
+          <p>{label('externalForm')} <bdi>{feedbackForm.hostname}</bdi></p>
+        </section>}
+        <section>
+          <h2>{label('analyticsTitle')}</h2>
+          <p>{label(counterOrigin ? 'analyticsOn' : 'analyticsOff')}</p>
+        </section>
+      </>}
       {section === 'privacy' && <ul>
         <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">{label('githubPrivacy')}</a></li>
         <li><a href="https://dgp.sdaia.gov.sa/wps/portal/pdp/services/ReportsComplaints/" rel="noopener noreferrer">{label('complaint')}</a></li>
@@ -181,6 +189,10 @@ function splitEquation(paragraph: string) {
     </>}
 
     {section === 'methods' && <>
+      <section>
+        <h2>{label('sarTitle')}</h2>
+        <p>{label('sarPeg')} <a href="https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx" rel="noopener noreferrer">{label('sarSource')}</a></p>
+      </section>
       {method.sections.map(item => <section>
         <p class="eyebrow">{label(item.type)}</p>
         <h2>{item.title}</h2>

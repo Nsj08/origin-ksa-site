@@ -2,6 +2,7 @@
 import Layout from '../../../components/Layout.astro';
 import Answer from '../../../components/Answer.astro';
 import ImportChart from '../../../components/ImportChart.astro';
+import WhatsAppShare from '../../../components/WhatsAppShare.astro';
 import Trend from '../../../components/Trend.astro';
 import {makers as directory} from '../../../lib/makers';
 const directoryByName = new Map(directory.map(m=>[m.name.en,m.id]));
@@ -12,7 +13,7 @@ import TradeSource from '../../../components/TradeSource.astro';
 import data from '../../../data/products.json';
 import descriptions from '../../../content/products.json';
 import guide from '../../../content/guidance.json';
-import { absolute, config, feedbackUrl, privateMailUrl, publicIssuesUrl, url } from '../../../lib/site';
+import { absolute, feedbackUrl, privateMailUrl, publicIssuesUrl, url } from '../../../lib/site';
 import { languages, listLabel, money, namedPartners, number, percent, t, type Language, type Product } from '../../../lib/ui';
 
 export function getStaticPaths() {
@@ -50,9 +51,8 @@ const listReviewed = listStatus !== 'product.inProgress';
 const lcgpa = 'https://lcgpa.gov.sa/#/' + (lang === 'ar' ? 'ar_SA' : 'en_US') + '/MandatoryListNationalProducts/Documents';
 const madeInSaudi = 'https://saudimade.sa/';
 const report = feedbackUrl(product.hs6);
-const directReport = config.feedbackFormUrl || privateMailUrl;
-const reportLabel = config.feedbackFormUrl ? p('correctionForm') : privateMailUrl ? p('reportByEmail') : common('publicFeedbackLink');
-const reportNote = directReport ? p('correctionDetails') : publicIssuesUrl ? common('publicFeedbackNotice') : common('privateContactUnavailable');
+const reportLabel = privateMailUrl ? p('reportByEmail') : common('publicFeedbackLink');
+const reportNote = privateMailUrl ? p('correctionDetails') : publicIssuesUrl ? common('publicFeedbackNotice') : common('privateContactUnavailable');
 const hasDataset = Boolean(latest && product.source.accessed);
 ---
 <Layout lang={lang} path={path} title={name} description={description} image={`og/${lang}-${product.hs6}.png`}>
@@ -73,9 +73,8 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <a class="touch-link" href={href(`browse/#${product.family}`)}>{common(product.family)}</a>
       <details class="correction-link">
         <summary>{p('report')}</summary>
-        {directReport && <p>{p('correctionDetails')}</p>}
-        {directReport && <a class="touch-link" href={report} rel="noopener noreferrer">{reportLabel}</a>}
-        {privateMailUrl && config.feedbackFormUrl && <a class="touch-link" href={privateMailUrl} rel="noopener noreferrer"><bdi>{config.email}</bdi></a>}
+        {privateMailUrl && <p>{p('correctionDetails')}</p>}
+        {privateMailUrl && <a class="touch-link" href={report} rel="noopener noreferrer">{reportLabel}</a>}
         {publicIssuesUrl && <>
           <p>{common('publicFeedbackNotice')}</p>
           <a class="touch-link" href={publicIssuesUrl} rel="noopener noreferrer">{common('publicFeedbackLink')}</a>
@@ -150,6 +149,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
         <p class="eyebrow">{p('general')}</p>
         <h2>{p('guidance')}</h2>
         <p>{guide[approvedMakers.length ? 'makerConfirmed' : 'makerPending'][lang]} {guide[latest?.risk === 'high' ? 'risk' : 'imports'][lang]} {guide[listReviewed ? 'listConfirmed' : 'listPending'][lang]}</p>
+        <a class="touch-link screen-only" href={href(`supplier-questions/${product.hs6}/`)}>{t(lang,'sheet.title')}</a>
       </section>
       {latest && <div class="print-only"><TradeSource hs6={product.hs6} lang={lang} source={product.source} year={latest.year} accessed={latest.accessed} calculated /></div>}
       <ImportChart lang={lang} product={product} />
@@ -166,7 +166,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
             </div>)}
           </dl>
           <p class="small">{guide.scenario[lang]}</p>
-          {product.headroom && <p><strong>{p('headroom')}</strong> · <bdi>{money(product.headroom.value,lang)} · {percent(product.headroom.ratio,lang)}</bdi>. {p('period')} <bdi>{product.years[0].year}–{latest.year}</bdi>. {p('headroomNote')} {p('headroomCap')}</p>}
+          {product.headroom && <p><strong>{p('headroom')}</strong> · <bdi>{money(product.headroom.value,lang)}</bdi> · <bdi>{money(product.headroom.value,lang,'SAR')}</bdi> · <bdi>{percent(product.headroom.ratio,lang)}</bdi>. {p('period')} <bdi>{product.years[0].year}–{latest.year}</bdi>. {p('headroomNote')} {p('headroomCap')}</p>}
           <TradeSource hs6={product.hs6} lang={lang} source={product.source} year={latest.year} accessed={latest.accessed} calculated />
         </> : <p>{pending}</p>}
         <a class="touch-link screen-only" href={href('methods/')}>{p('methods')}</a>
@@ -189,6 +189,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
         <p class="small print-only">{common('corrections')} · <a href={href('about/#contact')}><bdi>{absolute(`${lang}/about/#contact`)}</bdi></a></p>
         <div class="product-actions">
           {report && <a class="touch-link" href={report} rel="noopener noreferrer">{reportLabel}</a>}
+          <WhatsAppShare lang={lang} title={name} target={canonical} />
           <button class="action secondary" type="button" data-copy={canonical} data-success={p('copySuccess')} data-error={p('copyError')} hidden>{p('copy')}</button>
           <button class="action secondary" type="button" data-print hidden>{p('print')}</button>
         </div>

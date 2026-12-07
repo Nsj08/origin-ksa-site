@@ -2,12 +2,18 @@
 import Layout from '../../../components/Layout.astro';
 import Answer from '../../../components/Answer.astro';
 import ImportChart from '../../../components/ImportChart.astro';
+import WhatsAppShare from '../../../components/WhatsAppShare.astro';
 import Trend from '../../../components/Trend.astro';
+import {makers as directory} from '../../../lib/makers';
+const directoryByName = new Map(directory.map(m=>[m.name.en,m.id]));
+import MakerTypeFilter from '../../../components/MakerTypeFilter.astro';
+import { searchMakers } from '../../../lib/search-makers';
+import { matchingValveTypes } from '../../../lib/valve-types';
 import TradeSource from '../../../components/TradeSource.astro';
 import data from '../../../data/products.json';
 import descriptions from '../../../content/products.json';
 import guide from '../../../content/guidance.json';
-import { absolute, config, feedbackUrl, privateMailUrl, publicIssuesUrl, url } from '../../../lib/site';
+import { absolute, feedbackUrl, privateMailUrl, publicIssuesUrl, url } from '../../../lib/site';
 import { languages, listLabel, money, namedPartners, number, percent, t, type Language, type Product } from '../../../lib/ui';
 
 export function getStaticPaths() {
@@ -30,18 +36,26 @@ const scenario = rawScenario && rawScenario.low !== null && rawScenario.central 
 const partners = latest ? namedPartners(latest).slice(0,3) : [];
 const name = product.name[lang];
 const description = (descriptions as Record<string,Record<Language,string>>)[product.hs6]?.[lang] ?? product.notes[lang];
+const notes = product.notes[lang] || guide.notes[lang];
+const displayedNotes = lang === 'ar' && notes.startsWith(description + ' ')
+  ? notes.slice(description.length).trim() || guide.notes.ar : notes;
 const path = `product/${product.hs6}/`;
 const href = (segment = '') => url(`${lang}/${segment}`);
 const canonical = absolute(`${lang}/${path}`);
 const approvedMakers = product.makers;
+const makerTypes = new Map(searchMakers([product]).filter(maker=>maker.groups.includes(product.hs6))
+  .map(maker=>[maker.name.en,matchingValveTypes(maker.productTypes).join(' ')]));
+const filterMakers = product.hs6 === '848180' && approvedMakers.length > 0;
+const MakerTableWrapper = filterMakers ? MakerTypeFilter : Fragment;
+
 const list = product.lcgpa;
 const listStatus = listLabel(product);
 const listReviewed = listStatus !== 'product.inProgress';
-const lcgpa = 'https://lcgpa.gov.sa/p/en_US/MandatoryListNationalProducts/Documents';
+const lcgpa = 'https://lcgpa.gov.sa/p/' + (lang === 'ar' ? 'ar_SA' : 'en_US') + '/MandatoryListNationalProducts/Documents';
 const madeInSaudi = 'https://saudimade.sa/';
 const report = feedbackUrl(product.hs6);
-const reportLabel = publicIssuesUrl ? common('publicFeedbackLink') : config.feedbackFormUrl ? p('correctionForm') : p('report');
-const reportNote = publicIssuesUrl ? common('publicFeedbackNotice') : report ? p('correctionDetails') : common('privateContactUnavailable');
+const reportLabel = privateMailUrl ? p('reportByEmail') : common('publicFeedbackLink');
+const reportNote = privateMailUrl ? p('correctionDetails') : publicIssuesUrl ? common('publicFeedbackNotice') : common('privateContactUnavailable');
 const hasDataset = Boolean(latest && product.source.accessed);
 ---
 <Layout lang={lang} path={path} title={name} description={description} image={`og/${lang}-${product.hs6}.png`}>
@@ -62,15 +76,20 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <a class="touch-link" href={href(`browse/#${product.family}`)}>{common(product.family)}</a>
       <details class="correction-link">
         <summary>{p('report')}</summary>
-        <p>{reportNote}</p>
-        {report && <a class="touch-link" href={report} rel="noopener noreferrer">{reportLabel}</a>}
-        {privateMailUrl && config.feedbackFormUrl && <a class="touch-link" href={privateMailUrl} rel="noopener noreferrer"><bdi>{config.email}</bdi></a>}
+        {privateMailUrl && <p>{p('correctionDetails')}</p>}
+        {privateMailUrl && <a class="touch-link" href={report} rel="noopener noreferrer">{reportLabel}</a>}
+        {publicIssuesUrl && <>
+          <p>{common('publicFeedbackNotice')}</p>
+          <a class="touch-link" href={publicIssuesUrl} rel="noopener noreferrer">{common('publicFeedbackLink')}</a>
+        </>}
+        {!report && <p>{common('privateContactUnavailable')}</p>}
       </details>
     </nav>
     <header class="product-heading">
       <h1 itemprop={hasDataset ? 'name' : undefined}>{name}</h1>
       <p itemprop={hasDataset ? 'description' : undefined}>{description}</p>
       <p class="source-note">{p('code')}{' '}<bdi>{product.hs6}</bdi> · {p('codeHelp')}</p>
+      <a class="touch-link screen-only" href={href(`supplier-questions/${product.hs6}/`)}>{t(lang,'sheet.title')}</a>
     </header>
     <section aria-labelledby="answer-strip">
       <h2 class="visually-hidden" id="answer-strip">{p('answers')}</h2>
@@ -95,21 +114,42 @@ const hasDataset = Boolean(latest && product.source.accessed);
         </Answer>
         <Answer lang={lang} question={p('listQ')} status={t(lang,listStatus)} kind={listReviewed ? list.status === 'listed' ? 'confirmed' : 'recorded' : 'pending'}>
           {listReviewed
-            ? <p data-list-hs={product.hs6} data-list-status={list.status}>{lang === 'ar' ? list.claim_ar || list.claim : list.claim} · {p('listScope')}{list.document_date && <> · <bdi dir="ltr">{list.document_date}</bdi></>}</p>
+            ? <p data-list-hs={product.hs6} data-list-status={list.status}>{list.items?.length ? p('reviewedItems').replace('{n}', String(list.items.length)) : lang === 'ar' ? list.claim_ar || list.claim : list.claim} · {p('listScope')}{list.document_date && <> · <bdi dir="ltr">{list.document_date}</bdi></>}</p>
             : <p>{p('listPendingAnswer')}</p>}
           <div slot="evidence">
             {listReviewed ? <>
-              {list.claim && <p>{lang === 'ar' && list.claim_ar ? list.claim_ar : list.claim}</p>}
-              {list.source && <p><a href={list.source} rel="noopener noreferrer">{list.document || p('lcgpaLink')}</a></p>}
+              {list.items?.map(item=><div>
+                <p>{lang === 'ar' ? item.claim_ar : item.claim}</p>
+                <p>{p('officialItem')} <q lang={item.item_lang} dir="auto" cite={item.source}>{item.item_wording}</q></p>
+                <p><a href={item.source} rel="noopener noreferrer">{item.document}</a> · {p('documentPage')} <bdi>{item.page}</bdi> · <time datetime={item.document_date}>{item.document_date}</time></p>
+                {item.effective_date && item.notice_wording && <p>{p('effective')} <time datetime={item.effective_date}>{item.effective_date}</time> · <q lang={item.item_lang} dir="auto" cite={item.notice_source || item.source}>{item.notice_wording}</q> {item.notice_source && <><a href={item.notice_source} rel="noopener noreferrer">{item.notice_document}</a> · {p('documentPage')} <bdi>{item.notice_page}</bdi></>}</p>}
+              </div>)}
+              {!list.items && list.source && <p><a href={list.source} rel="noopener noreferrer">{list.document || p('lcgpaLink')}</a></p>}
               <p>{list.document_date && <>{p('documentDate')}{' '}<bdi dir="ltr">{list.document_date}</bdi> · </>}{list.page && <>{p('documentPage')}{' '}<bdi>{list.page}</bdi> · </>}{list.checked && <>{common('checked')}{' '}<bdi dir="ltr">{list.checked}</bdi></>}</p>
             </> : <p>{p('listEvidence')}</p>}
-            <a class="touch-link" href={lcgpa} rel="noopener noreferrer">{p('lcgpaLink')}</a>
+            <a class="touch-link" href={lcgpa} rel="noopener noreferrer" data-origin-count="official-link">{p('lcgpaLink')}</a>
           </div>
         </Answer>
       </div>
     </section>
     {latest && new Date().getUTCFullYear() - latest.year > 2 && <p class="notice">{p('dataAge')}</p>}
     <div class="product-body">
+      <section class="panel screen-only" id="makers">
+        <h2>{p('makers')}</h2>
+        <p class="small">{p('makerNote')}</p>
+        {approvedMakers.length ? <MakerTableWrapper lang={lang}><div class="table-scroll" role="region" tabindex="0" aria-label={p('makers')}>
+          <table>
+            <thead><tr><th scope="col">{p('makerName')}</th><th scope="col">{p('makerClaim')}</th><th scope="col">{common('source')}</th><th scope="col">{common('checked')}</th></tr></thead>
+            <tbody>{approvedMakers.map((maker) => <tr data-maker-hs={product.hs6} data-maker-name={maker.name} data-maker-types={makerTypes.get(maker.name) ?? ''}>
+              <th scope="row">{directoryByName.has(maker.name)
+                  ? <a class="touch-link" href={href('maker/'+directoryByName.get(maker.name)+'/')}><bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi></a>
+                  : <bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi>}</th>
+              <td>{lang === 'ar' && maker.claim_ar ? maker.claim_ar : maker.claim}</td>
+              <td><a class="touch-link" href={maker.source} data-origin-count="maker-source" rel="noopener noreferrer">{common('source')}</a></td><td><bdi dir="ltr">{maker.checked}</bdi></td>
+            </tr>)}</tbody>
+          </table>
+        </div></MakerTableWrapper> : <p>{p('makerPending')}</p>}
+      </section>
       <section class="panel guide-panel">
         <p class="eyebrow">{p('general')}</p>
         <h2>{p('guidance')}</h2>
@@ -130,49 +170,37 @@ const hasDataset = Boolean(latest && product.source.accessed);
             </div>)}
           </dl>
           <p class="small">{guide.scenario[lang]}</p>
-          {product.headroom && <p><strong>{p('headroom')}</strong> · <bdi>{money(product.headroom.value,lang)} · {percent(product.headroom.ratio,lang)}</bdi>. {p('period')} <bdi>{product.years[0].year}–{latest.year}</bdi>. {p('headroomNote')} {p('headroomCap')}</p>}
+          {product.headroom && <p><strong>{p('headroom')}</strong> · <bdi>{money(product.headroom.value,lang)}</bdi> · <bdi>{money(product.headroom.value,lang,'SAR')}</bdi> · <bdi>{percent(product.headroom.ratio,lang)}</bdi>. {p('period')} <bdi>{product.years[0].year}–{latest.year}</bdi>. {p('headroomNote')} {p('headroomCap')}</p>}
           <TradeSource hs6={product.hs6} lang={lang} source={product.source} year={latest.year} accessed={latest.accessed} calculated />
         </> : <p>{pending}</p>}
         <a class="touch-link screen-only" href={href('methods/')}>{p('methods')}</a>
       </section>
-      <section class="panel screen-only" id="makers">
-        <h2>{p('makers')}</h2>
-        <p class="small">{p('makerNote')}</p>
-        {approvedMakers.length ? <div class="table-scroll" role="region" tabindex="0" aria-label={p('makers')}>
-          <table>
-            <thead><tr><th scope="col">{p('makerName')}</th><th scope="col">{p('makerClaim')}</th><th scope="col">{common('source')}</th><th scope="col">{common('checked')}</th></tr></thead>
-            <tbody>{approvedMakers.map((maker) => <tr data-maker-hs={product.hs6} data-maker-name={maker.name}>
-              <th scope="row"><bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi></th>
-              <td>{lang === 'ar' && maker.claim_ar ? maker.claim_ar : maker.claim}</td>
-              <td><a class="touch-link" href={maker.source} rel="noopener noreferrer">{common('source')}</a></td><td><bdi dir="ltr">{maker.checked}</bdi></td>
-            </tr>)}</tbody>
-          </table>
-        </div> : <p>{p('makerPending')}</p>}
-      </section>
+
       <section class="panel screen-only">
         <h2>{p('links')}</h2>
         <ul>
-          <li><a class="touch-link" href={lcgpa} rel="noopener noreferrer">{p('lcgpaLink')}</a><span class="small"> · {p('lcgpaInfo')}</span></li>
-          <li><a class="touch-link" href={`https://zatca.gov.sa/${lang}/RulesRegulations/Taxes/Pages/Integrated-Tarrifs.aspx`} rel="noopener noreferrer">{t(lang,'article.tariff')}</a><span class="small"> · {p('tariffHelp')}</span></li>
-          <li><a class="touch-link" href={madeInSaudi} rel="noopener noreferrer">{p('madeLink')}</a><span class="small"> · {p('madeInfo')}</span></li>
-          <li><a class="touch-link" href={product.source.url} rel="noopener noreferrer">{p('comtrade')}</a><span class="small"> · {p('comtradeInfo')}</span></li>
+          <li><a class="touch-link" href={lcgpa} rel="noopener noreferrer" data-origin-count="official-link">{p('lcgpaLink')}</a><span class="small"> · {p('lcgpaInfo')}</span></li>
+          <li><a class="touch-link" href={`https://zatca.gov.sa/${lang}/RulesRegulations/Taxes/Pages/Integrated-Tarrifs.aspx`} rel="noopener noreferrer" data-origin-count="official-link">{t(lang,'article.tariff')}</a><span class="small"> · {p('tariffHelp')}</span></li>
+          <li><a class="touch-link" href={madeInSaudi} rel="noopener noreferrer" data-origin-count="official-link">{p('madeLink')}</a><span class="small"> · {p('madeInfo')}</span></li>
+          <li><a class="touch-link" href={product.source.url} rel="noopener noreferrer" data-origin-count="official-link">{p('comtrade')}</a><span class="small"> · {p('comtradeInfo')}</span></li>
         </ul>
       </section>
       <section class="panel">
         <h2>{p('notes')}</h2>
-        <p>{product.notes[lang] || guide.notes[lang]}</p>
+        <p>{displayedNotes}</p>
         <p class="source-note">{p('update')} · {product.source.accessed ? <bdi dir="ltr">{product.source.accessed}</bdi> : pending}</p>
         <p class="small screen-only">{reportNote}</p>
         <p class="small print-only">{common('corrections')} · <a href={href('about/#contact')}><bdi>{absolute(`${lang}/about/#contact`)}</bdi></a></p>
         <div class="product-actions">
           {report && <a class="touch-link" href={report} rel="noopener noreferrer">{reportLabel}</a>}
+          <WhatsAppShare lang={lang} title={name} target={canonical} />
           <button class="action secondary" type="button" data-copy={canonical} data-success={p('copySuccess')} data-error={p('copyError')} hidden>{p('copy')}</button>
           <button class="action secondary" type="button" data-print hidden>{p('print')}</button>
         </div>
         <p class="small" data-copy-result aria-live="polite" hidden></p>
         <details class="screen-only">
           <summary>{p('cite')}</summary>
-          <p>Origin KSA. {name} (<bdi>{product.hs6}</bdi>). {product.source.accessed && <>{p('update')}{' '}<bdi dir="ltr">{product.source.accessed}</bdi>. </>}<a href={canonical}><bdi>{canonical}</bdi></a></p>
+          <p>{t(lang,'seo.brand')}. {name} (<bdi>{product.hs6}</bdi>). {product.source.accessed && <>{p('update')}{' '}<bdi dir="ltr">{product.source.accessed}</bdi>. </>}<a href={canonical}><bdi>{canonical}</bdi></a></p>
         </details>
       </section>
     </div>

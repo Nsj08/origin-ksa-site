@@ -1,19 +1,19 @@
 {
   "841311": {
     "en": "Pumps used to dispense fuel or lubricants at filling stations or garages.",
-    "ar": "مضخات لتوزيع الوقود أو زيوت التشحيم في محطات الوقود أو ورش الصيانة."
+    "ar": "مضخات تُستخدم في محطات الوقود وورش السيارات لتوزيع الوقود أو مواد التشحيم."
   },
   "841319": {
     "en": "Other liquid pumps fitted with a measuring device or designed to take one.",
-    "ar": "مضخات سوائل أخرى مزوّدة بجهاز قياس أو مصممة لتركيبه."
+    "ar": "مضخات سوائل أخرى مزوّدة بجهاز قياس أو مصمّمة بحيث يمكن تركيب جهاز قياس عليها."
   },
   "841320": {
     "en": "Hand-operated liquid pumps outside the metering pump categories.",
-    "ar": "مضخات سوائل تعمل يدويًا وتندرج خارج فئات المضخات المزوّدة بأجهزة قياس."
+    "ar": "مضخات تُشغّل باليد لضخ السوائل. أما المضخات المزوّدة بجهاز قياس أو المصمّمة لتركيبه، فتندرج ضمن فئات أخرى."
   },
   "841330": {
     "en": "Fuel, lubricant or coolant pumps for internal combustion piston engines.",
-    "ar": "مضخات وقود أو زيوت تشحيم أو سوائل تبريد لمحركات الاحتراق الداخلي المكبسية."
+    "ar": "مضخات تضخ الوقود أو مواد التشحيم أو سائل التبريد في محركات الاحتراق الداخلي ذات المكابس."
   },
   "841340": {
     "en": "Pumps used to move concrete.",
@@ -21,19 +21,19 @@
   },
   "841350": {
     "en": "Other pumps that move liquid using a back-and-forth motion.",
-    "ar": "مضخات أخرى تنقل السوائل بحركة ترددية."
+    "ar": "مضخات أخرى تدفع السائل بحركة تتكرر ذهابًا وإيابًا."
   },
   "841360": {
     "en": "Other pumps that move liquid by trapping and moving fixed amounts as they rotate.",
-    "ar": "مضخات دوّارة أخرى تنقل السوائل بإزاحة كميات محددة منها."
+    "ar": "مضخات أخرى تحبس كمية محددة من السائل وتنقلها مع كل دورة."
   },
   "841370": {
     "en": "For fire or submersible pumps, use this group when the manufacturer’s datasheet identifies the model as centrifugal.",
-    "ar": "إذا كنت تبحث عن مضخة حريق أو مضخة غاطسة، فتحقّق من ورقة مواصفات المصنّع أن الطراز يعمل بالطرد المركزي."
+    "ar": "إذا كنت تبحث عن مضخة حريق أو مضخة غاطسة، فاختر هذه الفئة إذا ذكرت الشركة المصنّعة في مواصفات الطراز أنه يعمل بالطرد المركزي."
   },
   "841381": {
     "en": "Liquid pumps that fall outside the separately named pump groups.",
-    "ar": "مضخات سوائل تندرج خارج فئات المضخات المحددة بأسمائها."
+    "ar": "مضخات سوائل لا تندرج ضمن فئة أخرى من فئات المضخات المذكورة هنا."
   },
   "841382": {
     "en": "Equipment for lifting liquids.",
@@ -49,23 +49,23 @@
   },
   "848110": {
     "en": "Valves that lower downstream pressure.",
-    "ar": "صمامات تخفّض الضغط في الجهة التي يتجه إليها التدفق."
+    "ar": "صمامات تخفّض الضغط عند المخرج."
   },
   "848120": {
     "en": "Valves used in hydraulic or pneumatic power transmission.",
-    "ar": "صمامات تُستخدم في أنظمة نقل القدرة بالسوائل أو الهواء المضغوط."
+    "ar": "صمامات تُستخدم في الأنظمة التي تنقل القدرة بضغط السوائل أو الهواء."
   },
   "848130": {
     "en": "Check valves allow flow in one direction and help prevent it from reversing.",
-    "ar": "تسمح صمامات عدم الرجوع بالتدفق في اتجاه واحد وتساعد على منع انعكاسه."
+    "ar": "تسمح هذه الصمامات بالتدفق في اتجاه واحد وتساعد على منع رجوع السائل أو الغاز."
   },
   "848140": {
     "en": "Safety or relief valves can open to release pressure.",
-    "ar": "يمكن أن تفتح صمامات الأمان أو تنفيس الضغط لتخفيف الضغط."
+    "ar": "صمامات أمان أو تنفيس تفتح لتخفيف الضغط عندما يبلغ حدًا معيّنًا."
   },
   "848180": {
     "en": "Other taps and valves, a broad group that includes many common designs such as ball and gate valves.",
-    "ar": "صنابير وصمامات أخرى، وهي فئة واسعة تشمل تصاميم شائعة مثل الصمامات الكروية والبوابية."
+    "ar": "تشمل هذه الفئة أنواعًا متعددة من الصنابير والصمامات، منها الصمامات الكروية والبوابية."
   },
   "848190": {
     "en": "Parts for taps, valves and similar fittings.",

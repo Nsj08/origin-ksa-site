@@ -1,0 +1,153 @@
+---
+import Layout from '../../../components/Layout.astro';
+import guidance from '../../../content/guidance.json';
+import products from '../../../data/products.json';
+import { url, absolute } from '../../../lib/site';
+import { languages, t, type Language, type Product } from '../../../lib/ui';
+
+export function getStaticPaths() {
+  return languages.flatMap(lang => (products as Product[]).map(product => ({
+    params: { lang, hs6: product.hs6 }, props: { product },
+  })));
+}
+
+const lang = Astro.params.lang as Language;
+const { product } = Astro.props as { product: Product };
+const sheet = (key: string) => t(lang, 'sheet.' + key);
+const productPath = `${lang}/product/${product.hs6}/`;
+const path = `supplier-questions/${product.hs6}/`;
+const parts = ['841391', '841392', '848190'];
+const specKey = parts.includes(product.hs6) ? 'askPart' : product.hs6 === '841382' ? 'askElevator'
+  : product.family === 'valves' ? 'askValve' : 'askPump';
+const messageLead = sheet('messageLead').replace('{group}', product.name[lang]).replace('{code}', product.hs6);
+const requestBody = [sheet(specKey), sheet('askOrigin')].join('\n');
+const baseMessage = messageLead + '\n\n' + requestBody;
+const maker = product.makers[0];
+---
+<Layout lang={lang} path={path} title={sheet('title') + ' · ' + product.name[lang]} description={sheet('exactModel')}>
+  <article class="wrap reading-page supplier-sheet" data-question-sheet>
+    <a class="touch-link screen-only" href={url(productPath)}>{sheet('back')}</a>
+    <header>
+      <h1>{sheet('title')}</h1>
+      <p class="lede">{product.name[lang]} · <bdi>{product.hs6}</bdi></p>
+      <p>{sheet('exactModel')}</p>
+    </header>
+    <section class="request" aria-labelledby="supplier-request-title">
+      <h2 id="supplier-request-title">{sheet('messageLabel')}</h2>
+      <div class="reference-controls screen-only" data-sheet-controls hidden>
+        <label for="model-reference">{sheet('modelLabel')}</label>
+        <input type="text" id="model-reference" maxlength="96" autocomplete="off" dir="auto" aria-describedby="reference-privacy">
+        <p class="small" id="reference-privacy">{sheet('localOnly')}</p>
+        <label class="tender-choice"><input type="checkbox" id="tender-enquiry">{sheet('forTender')}</label>
+      </div>
+      <textarea class="screen-only" aria-labelledby="supplier-request-title" id="supplier-message" rows="6" readonly
+        data-lead={messageLead} data-body={requestBody} data-reference={sheet('referenceLine')} data-tender={sheet('askTender')}>{baseMessage}</textarea>
+      <p class="print-only print-message" data-print-message>{baseMessage}</p>
+      <div class="product-actions screen-only">
+        <button type="button" class="action" data-question-sheet-copy data-success={sheet('copied')} data-error={sheet('copyError')} hidden>{sheet('copy')}</button>
+        <button type="button" class="action secondary" data-question-sheet-print hidden>{sheet('print')}</button>
+      </div>
+      <p class="small screen-only" aria-live="polite" data-sheet-result></p>
+    </section>
+    <section class="source-summary" aria-labelledby="sheet-evidence">
+      <h2 id="sheet-evidence">{sheet('evidenceTitle')}</h2>
+      {maker ? <>
+        <p><strong><bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi></strong></p>
+        <p>{lang === 'ar' && maker.claim_ar ? maker.claim_ar : maker.claim}</p>
+        <p class="source-note"><a href={maker.source} rel="noopener noreferrer" data-origin-count="maker-source">{sheet('makerSource')}</a>
+          {' · '}{t(lang,'common.checked')}{' '}<time datetime={maker.checked}><bdi>{maker.checked}</bdi></time></p>
+        <p>{sheet(product.hs6 === '848180' ? 'broadValveLimit' : 'evidenceLimit')}</p>
+        {product.makers.length > 1 && <a class="touch-link" href={url(productPath) + '#makers'}>{sheet('moreEvidence')}</a>}
+      </> : <p>{sheet('noEvidence')}</p>}
+    </section>
+    <section aria-labelledby="sheet-checklist">
+      <h2 id="sheet-checklist">{sheet('checklist')}</h2>
+      <ol>{['matchDatasheet','matchFactory','matchLicence','matchTender'].map(key => <li>{sheet(key)}</li>)}</ol>
+      <p class="small">{guidance.listPending[lang]}</p>
+    </section>
+    <p class="print-only source-note">{t(lang,'seo.brand')} · <a href={absolute(productPath)}><bdi>{absolute(productPath)}</bdi></a></p>
+  </article>
+</Layout>
+<style>
+  .request {
+    margin-block: 1.7rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--rule);
+    border-block-start: 3px solid var(--accent);
+    background: var(--white);
+  }
+  .request h2 { margin-block-start: 0; }
+  .request label { font-weight: 600; }
+  .reference-controls input[type="text"], .request textarea {
+    display: block;
+    inline-size: 100%;
+    border: 1px solid var(--control);
+    border-radius: 4px;
+    padding: 0.6rem 0.75rem;
+    color: var(--ink);
+    background: var(--white);
+    font: inherit;
+  }
+  .reference-controls input[type="text"] { margin-block: 0.25rem; }
+  .tender-choice { display: flex; align-items: center; gap: 0.6rem; min-block-size: 44px; cursor: pointer; }
+  .tender-choice input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--accent); }
+  .request textarea { resize: vertical; margin-block: 0.5rem 1rem; background: var(--paper); }
+  [data-sheet-result]:empty { margin: 0; }
+  .source-summary p { margin-block-end: 0.5rem; }
+  .supplier-sheet li { margin-block-end: 0.5rem; }
+  @media print {
+    .supplier-sheet { padding-block: 0; }
+    .supplier-sheet h1 { font-size: 23pt; }
+    .supplier-sheet h2 { margin-block: 8pt 4pt; font-size: 13pt; }
+    .request { margin-block: 8pt; padding: 6pt 9pt; }
+    .request h2 { margin-block-start: 0; }
+    .print-message { white-space: pre-line; overflow-wrap: anywhere; }
+    .supplier-sheet li { margin-block-end: 2pt; break-inside: avoid; }
+    .source-summary p { margin-block-end: 3pt; }
+  }
+</style>
+<script>
+  const tools = document.querySelector<HTMLElement>('[data-question-sheet]');
+  if (tools) {
+    const copy = tools.querySelector<HTMLButtonElement>('[data-question-sheet-copy]')!;
+    const print = tools.querySelector<HTMLButtonElement>('[data-question-sheet-print]')!;
+    const message = tools.querySelector<HTMLTextAreaElement>('#supplier-message')!;
+    const model = tools.querySelector<HTMLInputElement>('#model-reference')!;
+    const tender = tools.querySelector<HTMLInputElement>('#tender-enquiry')!;
+    const printMessage = tools.querySelector<HTMLElement>('[data-print-message]')!;
+    const status = tools.querySelector<HTMLElement>('[data-sheet-result]')!;
+    const sendAction = (detail: 'question-sheet-copy' | 'question-sheet-print') => {
+      tools.dispatchEvent(new CustomEvent('origin:buyer-action', { detail, bubbles: true }));
+    };
+    function updateRequest() {
+      const reference = model.value.trim();
+      const lines = [message.dataset.lead];
+      if (reference) lines.push(message.dataset.reference + ' — ' + reference);
+      lines.push('', message.dataset.body);
+      if (tender.checked) lines.push(message.dataset.tender);
+      message.value = lines.join('\n');
+      printMessage.textContent = message.value;
+      status.textContent = '';
+    }
+    model.addEventListener('input', updateRequest);
+    tender.addEventListener('change', updateRequest);
+    updateRequest();
+    tools.querySelector<HTMLElement>('[data-sheet-controls]')!.hidden = false;
+    copy.hidden = print.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(message.value);
+        status.textContent = copy.dataset.success ?? '';
+        sendAction('question-sheet-copy');
+      } catch {
+        message.focus();
+        message.select();
+        status.textContent = copy.dataset.error ?? '';
+      }
+    });
+    print.addEventListener('click', () => {
+      sendAction('question-sheet-print');
+      window.print();
+    });
+  }
+</script>

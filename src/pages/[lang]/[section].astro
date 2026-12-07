@@ -2,8 +2,11 @@
 import {createHash} from 'node:crypto';
 import {indicatorCsv} from '../../lib/indicators';
 import Layout from '../../components/Layout.astro';
-import { absolute, config, url, counterOrigin, privateMailUrl, publicIssuesUrl } from '../../lib/site';
+import DatasetDownloads from '../../components/DatasetDownloads.astro';
+import { absolute, config, feedbackForm, url, counterOrigin, privateMailUrl, publicIssuesUrl } from '../../lib/site';
 import about from '../../content/about.json';
+import { makers } from '../../lib/makers';
+import changelog from '../../content/changelog.json';
 import glossary from '../../content/glossary.json';
 import methods from '../../content/methods.json';
 import questions from '../../content/questions.json';
@@ -12,6 +15,11 @@ import privacy from '../../content/privacy.json';
 import terms from '../../content/terms.json';
 import { t } from '../../lib/ui';
 import WorkedExample from '../../components/WorkedExample.astro';
+import ImpactStats from '../../components/ImpactStats.astro';
+import searchBaseline from '../../../eval/results/2026-12-07-01-baseline.json';
+import searchUpdate from '../../../eval/results/2026-12-07-02-ranking.json';
+import ownerReview from '../../../eval/results/2026-12-08-03-owner-review.json';
+
 
 type Lang = 'en' | 'ar';
 type Section = 'methods' | 'questions' | 'glossary' | 'about' | 'impact' | 'changelog' | 'privacy' | 'terms';
@@ -43,7 +51,20 @@ const current = {
 }[section];
 
 const label = (key: string) => t(lang, `article.${key}`);
+const avk = makers.find(maker => maker.id === 'avk-saudi');
+const changes = [...changelog].sort((a, b) => b.date.localeCompare(a.date));
 const method = methods[lang];
+const searchStats = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en', {
+  style:'percent',maximumFractionDigits:1,
+});
+const searchScore = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en', {maximumFractionDigits:3});
+const searchMeasures = [
+  ['searchQualityTop1','top1_accuracy'],
+  ['searchQualityTop3','top3_accuracy'],
+  ['searchQualityMrr','mrr'],
+  ['searchQualityNoResult','no_result_rate'],
+] as const;
+
 const lcgpa = 'https://lcgpa.gov.sa/p/en_US/MandatoryListNationalProducts/Documents';
 const guideline = 'https://www.justice.gov/sites/default/files/atr/legacy/2010/08/19/hmg-2010.pdf';
 const tradeFiles = import.meta.glob<Product[]>('../../data/products.json', { eager: true, import: 'default' });
@@ -54,14 +75,13 @@ const sourceDates = [...new Set(products.map(product => product.source.accessed)
 const checksum = createHash('sha256').update(indicatorCsv).digest('hex');
 const tradeUrl = 'https://comtradeplus.un.org/';
 const classification = 'https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf';
-const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
+const listSeparator = lang === 'ar' ? '، ' : ', ';
 function ranking(key: string) {
   const series = sensitivity?.series.find(item => item.key === key);
   if (series?.year != null) return `${label('rankingYear')} ${series.year}`;
-  if (series?.growth != null) return `${label('rankingAssumption')} ${percent.format(series.growth)}`;
+  if (series?.growth != null) return `${label('rankingAssumption')} ${searchStats.format(series.growth)}`;
   return key;
 }
-const launchDate = config.launchDate;
 const tariff = `https://zatca.gov.sa/${lang}/RulesRegulations/Taxes/Pages/Integrated-Tarrifs.aspx`;
 const contactPage = url(`${lang}/about/#contact`);
 const questionLinks = { list: lcgpa, contact: contactPage, tariff };
@@ -76,13 +96,35 @@ function splitEquation(paragraph: string) {
     {section !== 'impact' && <p class="lede">{current.intro}</p>}
 
     {section === 'about' && <>
-      <p>{about[lang].story}</p>
-      <p>{about[lang].independence}</p>
-      <p>{about[lang].ai}</p>
-      <section>
-        <h2>{label('cite')}</h2>
-        <p>{about[lang].cite}</p>
-        <p><a href={absolute(`${lang}/about/`)} rel="noopener noreferrer"><bdi>{absolute(`${lang}/about/`)}</bdi></a></p>
+      <section id="project-decisions" aria-labelledby="project-decisions-title">
+        <h2 id="project-decisions-title">{label('projectDecisionsTitle')}</h2>
+        <p>{label('projectProblem')}</p>
+        <h3>{label('projectFactoryTitle')}</h3>
+        <p>{label('projectFactoryRule')}</p>
+        {avk && <p>{avk.claim[lang]} <a href={url(`${lang}/maker/${avk.id}/`)}>{label('projectFactoryEvidence')}</a></p>}
+        <h3>{label('projectSearchTitle')}</h3>
+        <p>{label('projectSearchComparison')
+          .replace('{before}',String(searchBaseline.metrics.overall.top1_correct))
+          .replace('{after}',String(searchUpdate.metrics.overall.top1_correct))
+          .replace('{total}',String(searchBaseline.metrics.overall.queries))}</p>
+        <p>{label('projectSearchDecision')} <a href={url(`${lang}/methods/#search-quality`)}>{label('projectSearchEvidence')}</a></p>
+        <p class="small">{label('projectBuyerTest')} <a href={url(`${lang}/impact/`)}>{t(lang,'common.impact')}</a></p>
+      </section>
+      <section id="why-origin">
+        <h2>{label('whyOrigin')}</h2>
+        <p>{label('whyOwnerPlaceholder')}</p>
+      </section>
+      <section id="contributions">
+        <h2>{label('contributionsTitle')}</h2>
+        <p>{about[lang].story}</p>
+        <p>{about[lang].ai}</p>
+        <p>{label('ownerResponsibilities')}</p>
+        <p>{about[lang].independence}</p>
+        <details>
+          <summary>{label('cite')}</summary>
+          <p>{about[lang].cite}</p>
+          <p><a href={absolute(`${lang}/about/`)} rel="noopener noreferrer"><bdi>{absolute(`${lang}/about/`)}</bdi></a></p>
+        </details>
       </section>
       <ul>
         <li>{config.publicRepositoryUrl
@@ -91,14 +133,13 @@ function splitEquation(paragraph: string) {
       </ul>
       <section id="contact">
         <h2>{label('contact')}</h2>
+        <p>{privateMailUrl
+          ? <a href={privateMailUrl} rel="noopener noreferrer"><bdi>{config.email}</bdi></a>
+          : t(lang,'common.privateContactUnavailable')}</p>
         {publicIssuesUrl && <>
           <p>{t(lang,'common.publicFeedbackNotice')}</p>
           <p><a href={publicIssuesUrl} rel="noopener noreferrer">{t(lang,'common.publicFeedbackLink')}</a></p>
         </>}
-        {config.feedbackFormUrl && <p><a href={config.feedbackFormUrl} rel="noopener noreferrer">{t(lang,'product.correctionForm')}</a></p>}
-        <p>{privateMailUrl
-          ? <a href={privateMailUrl} rel="noopener noreferrer"><bdi>{config.email}</bdi></a>
-          : t(lang,'common.privateContactUnavailable')}</p>
       </section>
     </>}
 
@@ -117,13 +158,18 @@ function splitEquation(paragraph: string) {
       </>)}
     </dl>}
 
-    {section === 'impact' && (launchDate
-      ? <p class="lede">{pages[lang].impact.launched} <time datetime={launchDate}><bdi>{launchDate}</bdi></time>. {pages[lang].impact.published}</p>
-      : <p class="lede">{current.intro}</p>)}
+    {section === 'impact' && <ImpactStats lang={lang} />}
 
-    {section === 'changelog' && <section><h2>{label('release')}</h2><p>{pages[lang].changelog.initial}</p></section>}
+    {section === 'changelog' && changes.map(change => <section>
+      <h2>{label(change.type)} · <bdi><time datetime={change.date}>{change.date}</time></bdi></h2>
+      <p>{change.text[lang]}</p>
+    </section>)}
 
     {legal && <>
+      {section === 'privacy' && privateMailUrl && <section>
+        <h2>{label('emailPrivacyTitle')}</h2>
+        <p>{label('emailPrivacyBody')}</p>
+      </section>}
       {legal.sections.map(item => <section>
         <h2>{item.title}</h2>
         {item.body.map(paragraph => <p>{paragraph}</p>)}
@@ -144,11 +190,20 @@ function splitEquation(paragraph: string) {
           <li><a href={url('licenses/fuse-js-notice.txt')}>{label('fuseNotice')}</a></li>
         </ul>
       </section>}
-      {section === 'privacy' && <section>
-        <h2>{label('analyticsTitle')}</h2>
-        <p>{label(counterOrigin ? 'analyticsOn' : 'analyticsOff')}</p>
-        {config.feedbackFormUrl && <p>{label('externalForm')} <bdi>{new URL(config.feedbackFormUrl).hostname}</bdi></p>}
-      </section>}
+      {section === 'privacy' && <>
+        <section>
+          <h2>{label('sharePrivacyTitle')}</h2>
+          <p>{label('sharePrivacy')}</p>
+        </section>
+        {feedbackForm && <section>
+          <h2>{t(lang,'footer.feedback')}</h2>
+          <p>{label('externalForm')} <bdi>{feedbackForm.hostname}</bdi></p>
+        </section>}
+        <section>
+          <h2>{label('analyticsTitle')}</h2>
+          <p>{label(counterOrigin ? 'analyticsOn' : 'analyticsOff')}</p>
+        </section>
+      </>}
       {section === 'privacy' && <ul>
         <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">{label('githubPrivacy')}</a></li>
         <li><a href="https://dgp.sdaia.gov.sa/wps/portal/pdp/services/ReportsComplaints/" rel="noopener noreferrer">{label('complaint')}</a></li>
@@ -158,6 +213,10 @@ function splitEquation(paragraph: string) {
     </>}
 
     {section === 'methods' && <>
+      <section>
+        <h2>{label('sarTitle')}</h2>
+        <p>{label('sarPeg')} <a href="https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx" rel="noopener noreferrer">{label('sarSource')}</a></p>
+      </section>
       {method.sections.map(item => <section>
         <p class="eyebrow">{label(item.type)}</p>
         <h2>{item.title}</h2>
@@ -165,7 +224,7 @@ function splitEquation(paragraph: string) {
           return isolate ? <bdi dir="ltr">{chunk}</bdi> : chunk;
         })}</p>)}
         {item.source === 'trade' && <p class="source-note">
-          {sourceDates.length ? <>{label('retrieved')} {sourceDates.map((date, i) => <>{i > 0 && ', '}<bdi><time datetime={date!}>{date}</time></bdi></>)} · </> : <>{label('pending')} · </>}
+          {sourceDates.length ? <>{label('retrieved')} {sourceDates.map((date, i) => <>{i > 0 && listSeparator}<bdi><time datetime={date!}>{date}</time></bdi></>)} · </> : <>{label('pending')} · </>}
           <a href={tradeUrl} rel="noopener noreferrer">{label('dataSource')}</a>
           · <a href={classification} rel="noopener noreferrer">{label('classificationSource')}</a>
         </p>}
@@ -176,8 +235,28 @@ function splitEquation(paragraph: string) {
         {item.source === 'guidelines' && <p class="source-note">{label('guidelinesDate')} <bdi><time datetime="2026-11-18">2026-11-18</time></bdi> · <a href={guideline} rel="noopener noreferrer">{label('guidelinesSource')}</a></p>}
       </section>)}
       <WorkedExample lang={lang} />
-      <a class="touch-link" href={url('indicators.csv')} download>{t(lang,'browse.download')}</a>
-      <p>{label('versionNote')} <a href={url('source-fingerprints.csv')} download>{label('fingerprints')}</a></p>
+      <section aria-labelledby="search-quality">
+        <h2 id="search-quality">{label('searchQuality')}</h2>
+        <p>{label('searchQualitySet')
+          .replace('{count}',String(searchUpdate.metrics.overall.queries))
+          .replace('{date}',searchUpdate.date)}</p>
+        <table aria-labelledby="search-quality">
+          <thead><tr><td></td><th scope="col">{label('searchQualityBefore')}</th><th scope="col">{label('searchQualityAfter')}</th></tr></thead>
+          <tbody>{searchMeasures.map(([title,key])=><tr>
+            <th scope="row">{label(title)}</th>
+            <td><bdi>{(key === 'mrr' ? searchScore : searchStats).format(searchBaseline.metrics.overall[key])}</bdi></td>
+            <td><bdi>{(key === 'mrr' ? searchScore : searchStats).format(searchUpdate.metrics.overall[key])}</bdi></td>
+          </tr>)}</tbody>
+        </table>
+        <p>{label('searchGuidanceReview')
+          .replace('{count}',String(ownerReview.metrics.guidance.queries))
+          .replace('{pending}',String(ownerReview.rows.filter(row => row.label_status === 'unreviewed').length))
+          .replace('{date}',ownerReview.date)}</p>
+        <p class="small">{label('searchQualityLimit')}</p>
+      </section>
+
+      <DatasetDownloads lang={lang} kind="indicators" />
+      <p>{label('versionNote')} <a href={url('source-fingerprints.csv')} download data-origin-count="csv-download">{label('fingerprints')}</a></p>
       <p class="source-note">{label('snapshot')} · <code dir="ltr">{checksum}</code></p>
       <section>
         <p class="eyebrow">{label('calculated')}</p>
@@ -201,11 +280,11 @@ function splitEquation(paragraph: string) {
             return movers.length > 0 && <>
               <h3>{group === 'scenario' ? method.scenarioMovers : method.hhiMovers}</h3>
               <ul>
-                {movers.map(mover => <li><a href={url(`${lang}/product/${mover.hs6}/`)}>{products.find(product => product.hs6 === mover.hs6)?.name[lang] ?? <bdi>{mover.hs6}</bdi>}</a> · <bdi>{mover.change}</bdi> {label('rankPlaces')}</li>)}
+                {movers.map(mover => <li><a href={url(`${lang}/product/${mover.hs6}/`)}>{products.find(product => product.hs6 === mover.hs6)?.name[lang] ?? <bdi>{mover.hs6}</bdi>}</a> · <bdi>{label('rankPlaces').replace('{count}', String(mover.change))}</bdi></li>)}
               </ul>
             </>;
           })}
-          <p class="source-note">{label('retrieved')} <bdi>{sourceDates.join(', ')}</bdi> · <a href={tradeUrl} rel="noopener noreferrer">{label('dataSource')}</a></p>
+          <p class="source-note">{label('retrieved')} <bdi>{sourceDates.join(listSeparator)}</bdi> · <a href={tradeUrl} rel="noopener noreferrer">{label('dataSource')}</a></p>
         </> : <p class="notice">{label('pending')}</p>}
       </section>
       <section>

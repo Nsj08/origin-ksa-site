@@ -1,0 +1,59 @@
+---
+import published from '../../impact/pilot-summary.json';
+import { t, type Language } from '../lib/ui';
+import { url } from '../lib/site';
+
+interface TaskResult {
+  success: number; assisted: number; blocked: number; skipped: number;
+  attempted: number; timed_successes: number; median_seconds: number | null;
+}
+const tasks = ['find_group','check_evidence','prepare_enquiry'] as const;
+interface PilotSummary {
+  version: string; period: {start: string; end: string}; sessions: number; businesses: number;
+  tasks: Record<typeof tasks[number], TaskResult>;
+  follow_up: {responses: number; used: number; through: string} | null;
+}
+
+const { lang } = Astro.props as {lang: Language};
+const result = published as PilotSummary | null;
+const label = (key: string) => t(lang,'pilot.' + key);
+const n = new Intl.NumberFormat(lang==='ar'?'ar-SA-u-nu-latn':'en',{maximumFractionDigits:1});
+function fill(key: string, values: Record<string,number|string>) {
+  return label(key).replace(/\{(\w+)\}/g, (_, name: string) => {
+    const value = values[name];
+    return typeof value === 'number' ? n.format(value) : value;
+  });
+}
+---
+<section aria-labelledby="buyer-pilot" class="pilot-results">
+  <h2 id="buyer-pilot">{label('heading')}</h2>
+  <p>{label('question')}</p>
+  {result ? <>
+    <p class="sample">{fill('sample',{sessions:result.sessions,businesses:result.businesses})}
+      <bdi>{result.version}</bdi> · <time datetime={result.period.start}>{result.period.start}</time> – <time datetime={result.period.end}>{result.period.end}</time>
+    </p>
+    <dl class="tasks">{tasks.map(key => {
+      const row = result.tasks[key];
+      return <div>
+        <dt>{label(key)}</dt>
+        <dd><strong>{row.attempted ? fill('independent',{success:row.success,attempted:row.attempted}) : label('noAttempt')}</strong></dd>
+        <dd>{fill('others',{assisted:row.assisted,blocked:row.blocked,skipped:row.skipped})}</dd>
+        <dd>{row.median_seconds === null ? label('noTiming') : fill('timing',{seconds:row.median_seconds,timed:row.timed_successes})}</dd>
+      </div>;
+    })}</dl>
+    <h3>{label('later')}</h3>
+    <p>{result.follow_up ? <>
+      {fill('use',{used:result.follow_up.used,responses:result.follow_up.responses})}
+      <time datetime={result.follow_up.through}>{result.follow_up.through}</time>.
+    </> : label('noFollowUp')}</p>
+    <p class="small">{label('limit')}</p>
+  </> : <p class="sample">{label('empty')}</p>}
+  <a class="touch-link" href={url(lang+'/supplier-questions/848180/')}>{label('try')}</a>
+</section>
+<style>
+  .pilot-results { padding-block-end: 1rem; border-block-end: 1px solid var(--rule); }
+  .sample { border-inline-start: 3px solid var(--accent); padding: .55rem 1rem; background: var(--wash); }
+  .tasks > div { padding-block: .8rem; border-block-end: 1px solid var(--rule); }
+  .tasks dt { font-weight: 700; }
+  .tasks dd { margin-inline: 0; }
+</style>

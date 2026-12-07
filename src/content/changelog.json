@@ -1,0 +1,106 @@
+[
+  {
+    "date": "2026-12-08",
+    "type": "buyer-tools",
+    "text": {
+      "en": "Buyers can prepare a model-specific supplier enquiry. The project record shows the owner’s evidence and search decisions, and the buyer pilot measures three tasks and later use in actual enquiries.",
+      "ar": "أصبح بإمكان المشتري إعداد استفسار للمورّد عن طراز بعينه. ويعرض سجل المشروع قرارات صاحبه بشأن أدلة التصنيع ونتائج البحث. أما تجربة المشترين فتقيس كيف ينجزون ثلاث مهام، وهل يستخدمون الموقع لاحقًا في استفسار فعلي."
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "type": "search",
+    "text": {
+      "en": "Search asks what an actuator operates and explains why standalone mechanical seals fall outside the catalogue.",
+      "ar": "عند البحث عن «مشغّل»، يسأل الموقع عن نوع المعدّة التي يتحكم فيها. ويوضح أيضًا سبب استبعاد موانع التسرّب الميكانيكية التي تُباع منفصلة."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "documentation",
+    "text": {
+      "en": "Recorded how the site uses evidence and trade data, and who reviews each change.",
+      "ar": "وضحنا كيف نستخدم أدلة التصنيع وبيانات التجارة، ومن يراجع كل تغيير في الموقع."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "presentation",
+    "text": {
+      "en": "Updated bilingual page titles, mobile navigation and descriptions of the data downloads.",
+      "ar": "حدّثنا عناوين الصفحات بالعربية والإنجليزية، وطريقة التنقّل على الجوال، وأوصاف ملفات البيانات المتاحة للتنزيل."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "measurement",
+    "text": {
+      "en": "Impact now separates figures calculated from project files from dated owner reports.",
+      "ar": "تبيّن صفحة الأثر الآن أي الأرقام حُسبت من ملفات المشروع، وأيّها سجّله صاحب المشروع ومتى."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "buyer-tools",
+    "text": {
+      "en": "Added supplier question sheets, sharing, optional feedback and values in Saudi riyals.",
+      "ar": "أضفنا أوراق أسئلة للمورّد، وخيارًا للمشاركة وآخر لإرسال ملاحظات لمن يرغب. وأصبح بالإمكان عرض قيم الواردات بالريال السعودي."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "procurement",
+    "text": {
+      "en": "Documented how to check a tender item against the Saudi Mandatory List.",
+      "ar": "شرحنا كيف تتحقق من أن بندًا في وثائق المنافسة مشمول بالقائمة الإلزامية للمنتجات الوطنية."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "directory",
+    "text": {
+      "en": "Added a searchable directory of approved Saudi makers, with sources and downloads.",
+      "ar": "أضفنا دليلًا يتيح البحث عن المصنّعين في السعودية والاطلاع على مصادر المعلومات عنهم وتنزيل السجلات التي وافق صاحب المشروع على نشرها."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "research",
+    "text": {
+      "en": "Added a local experiment for comparing product search with a query classifier.",
+      "ar": "أضفنا تجربة تُشغّل محليًا لمقارنة نتائج البحث عن المنتجات بنتائج نموذج يصنّف عبارات البحث."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "search",
+    "text": {
+      "en": "Search now handles more trade terms, sizes and product names. Methods reports its results on the seed queries.",
+      "ar": "أصبح البحث يتعرّف على مزيد من الأسماء المتداولة للمنتجات والمقاسات. وتعرض صفحة المنهجية أداء البحث مع العبارات التي بدأ بها الاختبار."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "evaluation",
+    "text": {
+      "en": "Added a reproducible benchmark of 67 English and Arabic searches.",
+      "ar": "أضفنا اختبارًا يمكن تكراره لقياس أداء البحث باستخدام 67 عبارة بالعربية والإنجليزية."
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "type": "maintenance",
+    "text": {
+      "en": "Added email as the main route for product corrections and kept GitHub Issues as a public option. Updated verification dependencies.",
+      "ar": "أصبح البريد الإلكتروني الوسيلة الرئيسية لطلب تصحيح معلومات المنتجات، مع بقاء خيار تقديم الطلب علنًا عبر GitHub Issues. وحدّثنا الحزم البرمجية المستخدمة في فحص الموقع."
+    }
+  },
+  {
+    "date": "2026-11-18",
+    "type": "release",
+    "text": {
+      "en": "This version covers pumps, valves and their parts. It adds bilingual search, reported import origins and values, concentration labels, supplier-stop illustrations and a process for reviewing local evidence.",
+      "ar": "تغطي هذه النسخة المضخات والصمامات وأجزاءها. وتتيح البحث بالعربية والإنجليزية، وتعرض بلدان التوريد وقيم الواردات بحسب البيانات المسجّلة ومدى تركّزها، ومثالًا افتراضيًا لما قد يحدث لو توقفت الشحنات من أكبر بلد مورّد. كما تحدد خطوات مراجعة أدلة التصنيع في السعودية."
+    }
+  }
+]

@@ -75,7 +75,7 @@ const growthRates = {low: 0.1, central: 0.25, high: 0.5};
     </ul>
     <p class="eyebrow">{label('calculated')}</p>
     {product.headroom ? <>
-      <p>{label('headsYears')} <bdi>{product.years.map(year => year.year).join(', ')}</bdi></p>
+      <p>{label('headsYears')} <bdi>{product.years.map(year => year.year).join(lang === 'ar' ? '، ' : ', ')}</bdi></p>
       <p>{label('headroomExplain')}</p>
       {supplier && <>
         <h3>{supplier.name[lang]}</h3>

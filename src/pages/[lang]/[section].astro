@@ -75,11 +75,11 @@ const sourceDates = [...new Set(products.map(product => product.source.accessed)
 const checksum = createHash('sha256').update(indicatorCsv).digest('hex');
 const tradeUrl = 'https://comtradeplus.un.org/';
 const classification = 'https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf';
-const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
+const listSeparator = lang === 'ar' ? '، ' : ', ';
 function ranking(key: string) {
   const series = sensitivity?.series.find(item => item.key === key);
   if (series?.year != null) return `${label('rankingYear')} ${series.year}`;
-  if (series?.growth != null) return `${label('rankingAssumption')} ${percent.format(series.growth)}`;
+  if (series?.growth != null) return `${label('rankingAssumption')} ${searchStats.format(series.growth)}`;
   return key;
 }
 const tariff = `https://zatca.gov.sa/${lang}/RulesRegulations/Taxes/Pages/Integrated-Tarrifs.aspx`;
@@ -224,7 +224,7 @@ function splitEquation(paragraph: string) {
           return isolate ? <bdi dir="ltr">{chunk}</bdi> : chunk;
         })}</p>)}
         {item.source === 'trade' && <p class="source-note">
-          {sourceDates.length ? <>{label('retrieved')} {sourceDates.map((date, i) => <>{i > 0 && ', '}<bdi><time datetime={date!}>{date}</time></bdi></>)} · </> : <>{label('pending')} · </>}
+          {sourceDates.length ? <>{label('retrieved')} {sourceDates.map((date, i) => <>{i > 0 && listSeparator}<bdi><time datetime={date!}>{date}</time></bdi></>)} · </> : <>{label('pending')} · </>}
           <a href={tradeUrl} rel="noopener noreferrer">{label('dataSource')}</a>
           · <a href={classification} rel="noopener noreferrer">{label('classificationSource')}</a>
         </p>}
@@ -280,11 +280,11 @@ function splitEquation(paragraph: string) {
             return movers.length > 0 && <>
               <h3>{group === 'scenario' ? method.scenarioMovers : method.hhiMovers}</h3>
               <ul>
-                {movers.map(mover => <li><a href={url(`${lang}/product/${mover.hs6}/`)}>{products.find(product => product.hs6 === mover.hs6)?.name[lang] ?? <bdi>{mover.hs6}</bdi>}</a> · <bdi>{mover.change}</bdi> {label('rankPlaces')}</li>)}
+                {movers.map(mover => <li><a href={url(`${lang}/product/${mover.hs6}/`)}>{products.find(product => product.hs6 === mover.hs6)?.name[lang] ?? <bdi>{mover.hs6}</bdi>}</a> · <bdi>{label('rankPlaces').replace('{count}', String(mover.change))}</bdi></li>)}
               </ul>
             </>;
           })}
-          <p class="source-note">{label('retrieved')} <bdi>{sourceDates.join(', ')}</bdi> · <a href={tradeUrl} rel="noopener noreferrer">{label('dataSource')}</a></p>
+          <p class="source-note">{label('retrieved')} <bdi>{sourceDates.join(listSeparator)}</bdi> · <a href={tradeUrl} rel="noopener noreferrer">{label('dataSource')}</a></p>
         </> : <p class="notice">{label('pending')}</p>}
       </section>
       <section>

@@ -107,6 +107,8 @@
   "product.share": "Share of imports",
   "product.value": "Import value (US dollars)",
   "product.showTable": "Show data table",
+  "product.otherCountries": "Other suppliers",
+  "product.unspecifiedSource": "Unspecified",
   "product.country": "Supplier country",
   "product.topSupplier": "Largest named supplier country",
   "product.trend": "How imports changed",
@@ -173,7 +175,7 @@
   "article.plexArabicLicense": "IBM Plex Sans Arabic font licence (OFL 1.1)",
   "article.fuseLicense": "Fuse.js search library licence (Apache 2.0)",
   "article.fuseNotice": "Fuse.js copyright notice",
-  "article.rankPlaces": "places",
+  "article.rankPlaces": "{count} places",
   "article.scenarioLow": "Low assumption",
   "article.scenarioCentral": "Central assumption",
   "article.scenarioHigh": "High assumption",
@@ -460,5 +462,6 @@
   "pilot.noFollowUp": "Follow-up results have yet to be published.",
   "pilot.use": "Of {responses} businesses that replied, {used} reported using the sheet or its evidence in a real supplier enquiry. Replies through ",
   "pilot.limit": "Counts cover sessions whose participants agreed to share totals. A returning business can contribute several sessions and one follow-up per version. These observations do not measure time saved.",
-  "pilot.try": "Try the supplier enquiry sheet for valves"
+  "pilot.try": "Try the supplier enquiry sheet for valves",
+  "product.belowDisplayValue": "<{value}"
 }

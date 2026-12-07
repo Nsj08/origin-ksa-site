@@ -27,7 +27,8 @@
     ],
     "ar": [
       "مضخة سوائل مزودة بعداد",
-      "مضخة مزودة بجهاز قياس"
+      "مضخة مزودة بجهاز قياس",
+      "مضخات قياس أخرى"
     ],
     "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
   },
@@ -195,7 +196,8 @@
     "ar": [
       "قطع غيار مضخات",
       "أجزاء مضخات السوائل",
-      "دفاعة مضخة طرد مركزي"
+      "دفاعة مضخة طرد مركزي",
+      "قطع غيار المضخات"
     ],
     "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed. A pump impeller is a pump-part hint. Mechanical seals may be classified separately and are not mapped as generic pump parts.",
     "ownerSeed": {
@@ -215,7 +217,8 @@
     ],
     "ar": [
       "قطع غيار رافعات السوائل",
-      "أجزاء معدات رفع السوائل"
+      "أجزاء معدات رفع السوائل",
+      "قطع غيار معدات رفع السوائل"
     ],
     "source": "HS 2022 WCO Chapter 84, https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en. Editorial English and Arabic wording based on the subheading."
   },
@@ -365,7 +368,8 @@
     "ar": [
       "قطع غيار صمامات",
       "أجزاء الصمامات",
-      "جسم الصمام"
+      "جسم الصمام",
+      "قطع غيار الصنابير والصمامات"
     ],
     "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Dedicated valve-part hints do not classify complete standalone actuators."
   }

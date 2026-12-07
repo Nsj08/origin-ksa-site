@@ -8,6 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PIN = ROOT / "pipeline/release-pin.json"
 
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from pipeline.build import scope_notes
+
 
 def digest(product):
     # Exclude mutable review decisions. Preserve every displayed trade value and its vintage.
@@ -23,13 +27,22 @@ def sensitivity_digest(sensitivity):
 def verify(products, pins):
     if {p["hs6"] for p in products} != set(pins):
         raise ValueError("The reviewed product roster changed")
+    catalogue = {row["hs6"]: row for row in json.loads((ROOT / "pipeline/products.yaml").read_text())}
+    descriptions = json.loads((ROOT / "src/content/products.json").read_text())
     for p in products:
         pin = pins[p["hs6"]]
         # The release retains the original review date after matching the economic content.
         p["source"]["accessed"] = pin["accessed"]
         for y in p["years"]:
             y["accessed"] = pin["years"].get(str(y["year"]))
-        if digest(p) != pin["sha256"]:
+        fingerprint = digest(p)
+        if fingerprint == pin.get("previous_sha256"):
+            # Upgrade only a fingerprinted prior release, then verify the entire result.
+            entry = catalogue[p["hs6"]]
+            p["name"]["ar"] = entry["name"]["ar"]
+            p["notes"]["ar"] = scope_notes(entry, descriptions)["ar"]
+            fingerprint = digest(p)
+        if fingerprint != pin["sha256"]:
             raise ValueError(f"Provider data no longer reproduce reviewed values for {p['hs6']}. Review the revision privately.")
 
 

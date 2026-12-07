@@ -4,7 +4,7 @@
     "type": "buyer-tools",
     "text": {
       "en": "Buyers can prepare a model-specific supplier enquiry. The project record shows the owner’s evidence and search decisions, and the buyer pilot measures three tasks and later use in actual enquiries.",
-      "ar": "يمكن للمشتري تجهيز استفسار للمورّد عن طراز محدد. يوثّق سجل المشروع قرارات صاحبه بشأن الأدلة والبحث، وتقيس تجربة المشترين إنجاز ثلاث مهام واستخدام الموقع لاحقًا في استفسارات فعلية."
+      "ar": "أصبح بإمكان المشتري إعداد استفسار للمورّد عن طراز بعينه. ويعرض سجل المشروع قرارات صاحبه بشأن أدلة التصنيع ونتائج البحث. أما تجربة المشترين فتقيس كيف ينجزون ثلاث مهام، وهل يستخدمون الموقع لاحقًا في استفسار فعلي."
     }
   },
   {
@@ -12,7 +12,7 @@
     "type": "search",
     "text": {
       "en": "Search asks what an actuator operates and explains why standalone mechanical seals fall outside the catalogue.",
-      "ar": "يسأل البحث عن المعدّة التي يشغّلها المشغّل، ويوضّح أن الدليل لا يشمل موانع التسرّب الميكانيكية المُباعة بمفردها."
+      "ar": "عند البحث عن «مشغّل»، يسأل الموقع عن نوع المعدّة التي يتحكم فيها. ويوضح أيضًا سبب استبعاد موانع التسرّب الميكانيكية التي تُباع منفصلة."
     }
   },
   {
@@ -20,7 +20,7 @@
     "type": "documentation",
     "text": {
       "en": "Recorded how the site uses evidence and trade data, and who reviews each change.",
-      "ar": "وثّقنا مسار أدلة التصنيع وبيانات التجارة ودور كل طرف في مراجعة التغييرات."
+      "ar": "وضحنا كيف نستخدم أدلة التصنيع وبيانات التجارة، ومن يراجع كل تغيير في الموقع."
     }
   },
   {
@@ -28,7 +28,7 @@
     "type": "presentation",
     "text": {
       "en": "Updated bilingual page titles, mobile navigation and descriptions of the data downloads.",
-      "ar": "حدّثنا عناوين الصفحات باللغتين والتنقّل على الجوال وأوصاف ملفات البيانات المتاحة للتنزيل."
+      "ar": "حدّثنا عناوين الصفحات بالعربية والإنجليزية، وطريقة التنقّل على الجوال، وأوصاف ملفات البيانات المتاحة للتنزيل."
     }
   },
   {
@@ -36,7 +36,7 @@
     "type": "measurement",
     "text": {
       "en": "Impact now separates figures calculated from project files from dated owner reports.",
-      "ar": "تعرض صفحة الأثر الأرقام المحسوبة من ملفات المشروع والنتائج المؤرخة التي يسجلها المالك."
+      "ar": "تبيّن صفحة الأثر الآن أي الأرقام حُسبت من ملفات المشروع، وأيّها سجّله صاحب المشروع ومتى."
     }
   },
   {
@@ -44,7 +44,7 @@
     "type": "buyer-tools",
     "text": {
       "en": "Added supplier question sheets, sharing, optional feedback and values in Saudi riyals.",
-      "ar": "أضفنا ورقة أسئلة للمورّد وخيارات المشاركة والملاحظات وقيم الواردات بالريال السعودي."
+      "ar": "أضفنا أوراق أسئلة للمورّد، وخيارًا للمشاركة وآخر لإرسال ملاحظات لمن يرغب. وأصبح بالإمكان عرض قيم الواردات بالريال السعودي."
     }
   },
   {
@@ -52,7 +52,7 @@
     "type": "procurement",
     "text": {
       "en": "Documented how to check a tender item against the Saudi Mandatory List.",
-      "ar": "وثّقنا طريقة التحقق من مطابقة بند المنافسة للقائمة الإلزامية السعودية."
+      "ar": "شرحنا كيف تتحقق من أن بندًا في وثائق المنافسة مشمول بالقائمة الإلزامية للمنتجات الوطنية."
     }
   },
   {
@@ -60,7 +60,7 @@
     "type": "directory",
     "text": {
       "en": "Added a searchable directory of approved Saudi makers, with sources and downloads.",
-      "ar": "أضفنا دليلًا للمصنّعين السعوديين المعتمد نشرهم، مع المصادر وإمكانية تنزيل السجلات."
+      "ar": "أضفنا دليلًا يتيح البحث عن المصنّعين في السعودية والاطلاع على مصادر المعلومات عنهم وتنزيل السجلات التي وافق صاحب المشروع على نشرها."
     }
   },
   {
@@ -68,7 +68,7 @@
     "type": "research",
     "text": {
       "en": "Added a local experiment for comparing product search with a query classifier.",
-      "ar": "أضفنا تجربة محلية لمقارنة بحث المنتجات بمصنّف لعبارات البحث."
+      "ar": "أضفنا تجربة تُشغّل محليًا لمقارنة نتائج البحث عن المنتجات بنتائج نموذج يصنّف عبارات البحث."
     }
   },
   {
@@ -76,7 +76,7 @@
     "type": "search",
     "text": {
       "en": "Search now handles more trade terms, sizes and product names. Methods reports its results on the seed queries.",
-      "ar": "يوسّع البحث تغطية مسميات السوق والمقاسات وأسماء المنتجات. وتعرض صفحة المنهجية نتائج الاختبار على العبارات الأولية."
+      "ar": "أصبح البحث يتعرّف على مزيد من الأسماء المتداولة للمنتجات والمقاسات. وتعرض صفحة المنهجية أداء البحث مع العبارات التي بدأ بها الاختبار."
     }
   },
   {
@@ -84,7 +84,7 @@
     "type": "evaluation",
     "text": {
       "en": "Added a reproducible benchmark of 67 English and Arabic searches.",
-      "ar": "أضفنا اختبارًا يمكن تكراره لقياس نتائج 67 عبارة بحث بالعربية والإنجليزية."
+      "ar": "أضفنا اختبارًا يمكن تكراره لقياس أداء البحث باستخدام 67 عبارة بالعربية والإنجليزية."
     }
   },
   {
@@ -92,7 +92,7 @@
     "type": "maintenance",
     "text": {
       "en": "Added email as the main route for product corrections and kept GitHub Issues as a public option. Updated verification dependencies.",
-      "ar": "أضفنا البريد الإلكتروني وسيلةً رئيسية لطلب تصحيح معلومات المنتجات، وأبقينا طلبات GitHub خيارًا علنيًا. وحدّثنا حزم التحقق من الموقع."
+      "ar": "أصبح البريد الإلكتروني الوسيلة الرئيسية لطلب تصحيح معلومات المنتجات، مع بقاء خيار تقديم الطلب علنًا عبر GitHub Issues. وحدّثنا الحزم البرمجية المستخدمة في فحص الموقع."
     }
   },
   {
@@ -100,7 +100,7 @@
     "type": "release",
     "text": {
       "en": "This version covers pumps, valves and their parts. It adds bilingual search, reported import origins and values, concentration labels, supplier-stop illustrations and a process for reviewing local evidence.",
-      "ar": "تشمل هذه النسخة المضخات والصمامات وأجزاءها. وتتيح البحث باللغتين، وتعرض مصادر الواردات وقيمها وتصنيف تركّزها ومثالًا افتراضيًا لتوقف أكبر مورّد. كما تتيح للمالك مراجعة أدلة التصنيع المحلي."
+      "ar": "تغطي هذه النسخة المضخات والصمامات وأجزاءها. وتتيح البحث بالعربية والإنجليزية، وتعرض بلدان التوريد وقيم الواردات بحسب البيانات المسجّلة ومدى تركّزها، ومثالًا افتراضيًا لما قد يحدث لو توقفت الشحنات من أكبر بلد مورّد. كما تحدد خطوات مراجعة أدلة التصنيع في السعودية."
     }
   }
 ]

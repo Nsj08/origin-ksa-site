@@ -4,7 +4,7 @@ Use the same three tasks, in this order, with people who buy these products for 
 
 ## Before the first session
 
-Choose a short version label such as `pilot-1` and write down the corresponding Git commit. Start a new version when the design or task wording changes. Decide what result would cause you to change the design before looking at the data. For example, write down the specific error you expect buyers to make when reading a factory claim and what observation would challenge that expectation.
+Choose a short version label such as `pilot-2` and write down the corresponding Git commit. Start a new version when the design or task wording changes. Decide what result would cause you to change the design before looking at the data. For example, write down the specific error you expect buyers to make when reading a factory claim and what observation would challenge that expectation.
 
 Use an arbitrary business code such as `B01`, reuse it for return visits from that business, and use a new session code such as `T01` each time. Keep the files on your Mac outside the website repository. A session can be run entirely using the locally opened preview and moderator recorder. Save session exports together in a private `sessions` folder. Keep separate `follow-ups` files for later. Use the same codes in your private notebook. Exclude names, addresses, employers, contact details, confidential prices and procurement documents from exports.
 
@@ -55,7 +55,7 @@ From the project folder, run the following against your private files. Substitut
 
 ```sh
 python3 scripts/buyer_pilot.py "$HOME/Origin-KSA-Pilot/sessions" \
-  --version pilot-1 \
+  --version pilot-2 \
   --follow-ups "$HOME/Origin-KSA-Pilot/follow-ups" \
   --output "$HOME/Origin-KSA-Pilot/pilot-candidate.json"
 ```

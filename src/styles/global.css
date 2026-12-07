@@ -284,6 +284,9 @@ details[open] > summary { margin-block-end: 4px; }
 }
 
 .bar-row bdi { white-space:nowrap; }
+.chart-list:lang(ar) { grid-template-columns: minmax(0,1fr) minmax(0,1.8fr) max-content; column-gap: .65rem; }
+.chart-list:lang(ar) .bar-row { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; }
+.chart-list:lang(ar) .bar-row > span:first-child bdi { white-space: normal; }
 
 .table-scroll td bdi { white-space: nowrap; }
 

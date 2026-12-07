@@ -73,7 +73,12 @@ export function listLabel(product: Product): string {
 
 const numberLocale = (lang: Language) => lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en';
 export const number = (value: number, lang: Language) => new Intl.NumberFormat(numberLocale(lang)).format(value);
-export const percent = (value: number, lang: Language) => value > 0 && value < .005 ? '<1%' : new Intl.NumberFormat(numberLocale(lang), { style: 'percent', maximumFractionDigits: 0 }).format(value);
+export function percent(value: number, lang: Language): string {
+  const format = new Intl.NumberFormat(numberLocale(lang), { style: 'percent', maximumFractionDigits: 0 });
+  return value > 0 && value < .005
+    ? t(lang, 'product.belowDisplayValue').replace('{value}', format.format(.01))
+    : format.format(value);
+}
 export const tableShare = (value: number, lang: Language) => new Intl.NumberFormat(numberLocale(lang), {
   style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1,
 }).format(value);
@@ -95,6 +100,8 @@ export function wholeRiyals(dollars: number, lang: Language): string {
 export function money(value: number, lang: Language, currency: 'USD' | 'SAR' = 'USD'): string {
   const fraction = new Intl.NumberFormat(numberLocale(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const millions = (currency === 'SAR' ? value * riyalsPerDollar : value) / 1_000_000;
-  const amount = millions > 0 && millions < .05 ? `<${fraction.format(.1)}` : fraction.format(millions);
+  const amount = millions > 0 && millions < .05
+    ? t(lang, 'product.belowDisplayValue').replace('{value}', fraction.format(.1))
+    : fraction.format(millions);
   return `${amount} ${t(lang,currency === 'SAR' ? 'product.sarMillion' : 'product.usdMillion')}`;
 }

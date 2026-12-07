@@ -1,0 +1,793 @@
+{
+  "format": 1,
+  "date": "2026-12-07",
+  "label": "01-baseline",
+  "metrics": {
+    "overall": {
+      "queries": 67,
+      "top1_correct": 39,
+      "top3_correct": 42,
+      "no_results": 18,
+      "top1_accuracy": 0.58209,
+      "top3_accuracy": 0.626866,
+      "mrr": 0.610341,
+      "no_result_rate": 0.268657
+    },
+    "by_language": {
+      "ar": {
+        "queries": 30,
+        "top1_correct": 14,
+        "top3_correct": 15,
+        "no_results": 10,
+        "top1_accuracy": 0.466667,
+        "top3_accuracy": 0.5,
+        "mrr": 0.496429,
+        "no_result_rate": 0.333333
+      },
+      "en": {
+        "queries": 37,
+        "top1_correct": 25,
+        "top3_correct": 27,
+        "no_results": 8,
+        "top1_accuracy": 0.675676,
+        "top3_accuracy": 0.72973,
+        "mrr": 0.702703,
+        "no_result_rate": 0.216216
+      }
+    },
+    "by_source": {
+      "seed": {
+        "queries": 67,
+        "top1_correct": 39,
+        "top3_correct": 42,
+        "no_results": 18,
+        "top1_accuracy": 0.58209,
+        "top3_accuracy": 0.626866,
+        "mrr": 0.610341,
+        "no_result_rate": 0.268657
+      }
+    },
+    "reviewed": {
+      "queries": 0,
+      "top1_correct": 0,
+      "top3_correct": 0,
+      "no_results": 0,
+      "top1_accuracy": null,
+      "top3_accuracy": null,
+      "mrr": null,
+      "no_result_rate": null
+    }
+  },
+  "rows": [
+    {
+      "query": "gate valve",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "butterfly valve",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "ball valve 2 inch",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "globe valve",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "solenoid valve",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "control valve",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "float valve",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "angle valve",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180",
+        "848110",
+        "848190"
+      ]
+    },
+    {
+      "query": "mixer tap",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "needle valve",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180",
+        "848130",
+        "848190"
+      ]
+    },
+    {
+      "query": "foot valve",
+      "lang": "en",
+      "expected_hs6": "848130",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848140",
+        "848180",
+        "848120"
+      ]
+    },
+    {
+      "query": "swing check valve",
+      "lang": "en",
+      "expected_hs6": "848130",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848130"
+      ]
+    },
+    {
+      "query": "NRV",
+      "lang": "en",
+      "expected_hs6": "848130",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848130",
+        "848120"
+      ]
+    },
+    {
+      "query": "PRV",
+      "lang": "en",
+      "expected_hs6": "848110",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841350",
+        "848110",
+        "848140"
+      ]
+    },
+    {
+      "query": "pressure regulator",
+      "lang": "en",
+      "expected_hs6": "848110",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848110",
+        "848140"
+      ]
+    },
+    {
+      "query": "pressure relief valve",
+      "lang": "en",
+      "expected_hs6": "848140",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848140"
+      ]
+    },
+    {
+      "query": "air release valve",
+      "lang": "en",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848140"
+      ]
+    },
+    {
+      "query": "pneumatic valve",
+      "lang": "en",
+      "expected_hs6": "848120",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848120"
+      ]
+    },
+    {
+      "query": "hydraulic valve",
+      "lang": "en",
+      "expected_hs6": "848120",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848120"
+      ]
+    },
+    {
+      "query": "actuator",
+      "lang": "en",
+      "expected_hs6": "848190",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "submersible pump",
+      "lang": "en",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841370"
+      ]
+    },
+    {
+      "query": "booster pump",
+      "lang": "en",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841370"
+      ]
+    },
+    {
+      "query": "fire pump",
+      "lang": "en",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841370"
+      ]
+    },
+    {
+      "query": "jockey pump",
+      "lang": "en",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "sewage pump",
+      "lang": "en",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "borehole pump",
+      "lang": "en",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "circulation pump",
+      "lang": "en",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "water pump",
+      "lang": "en",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "dosing pump",
+      "lang": "en",
+      "expected_hs6": "841350",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841311",
+        "841350",
+        "841319"
+      ]
+    },
+    {
+      "query": "diaphragm pump",
+      "lang": "en",
+      "expected_hs6": "841350",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841350"
+      ]
+    },
+    {
+      "query": "gear pump",
+      "lang": "en",
+      "expected_hs6": "841360",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841360"
+      ]
+    },
+    {
+      "query": "screw pump",
+      "lang": "en",
+      "expected_hs6": "841360",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841360"
+      ]
+    },
+    {
+      "query": "impeller",
+      "lang": "en",
+      "expected_hs6": "841391",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841391"
+      ]
+    },
+    {
+      "query": "mechanical seal",
+      "lang": "en",
+      "expected_hs6": "841391",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "fuel dispenser",
+      "lang": "en",
+      "expected_hs6": "841311",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841311"
+      ]
+    },
+    {
+      "query": "hand pump",
+      "lang": "en",
+      "expected_hs6": "841320",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841320"
+      ]
+    },
+    {
+      "query": "concrete pump",
+      "lang": "en",
+      "expected_hs6": "841340",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841340"
+      ]
+    },
+    {
+      "query": "محبس",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "بلف",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "بلف كروي",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "محبس سكينة",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "صمام بوابي",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "صمام فراشة",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "محبس زاوية",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "خلاط",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "صمام كهربائي",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848180"
+      ]
+    },
+    {
+      "query": "صمام تحكم",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848140",
+        "848180",
+        "848110",
+        "848130"
+      ]
+    },
+    {
+      "query": "عوامة",
+      "lang": "ar",
+      "expected_hs6": "848180",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "صمام عدم رجوع",
+      "lang": "ar",
+      "expected_hs6": "848130",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848130"
+      ]
+    },
+    {
+      "query": "محبس عدم رجوع",
+      "lang": "ar",
+      "expected_hs6": "848130",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848130"
+      ]
+    },
+    {
+      "query": "رداد",
+      "lang": "ar",
+      "expected_hs6": "848130",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841350",
+        "848180",
+        "841319"
+      ]
+    },
+    {
+      "query": "صمام امان",
+      "lang": "ar",
+      "expected_hs6": "848140",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "848140"
+      ]
+    },
+    {
+      "query": "منظم ضغط",
+      "lang": "ar",
+      "expected_hs6": "848110",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "طرمبة",
+      "lang": "ar",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841370"
+      ]
+    },
+    {
+      "query": "دينمو",
+      "lang": "ar",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "دينمو ماء",
+      "lang": "ar",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "غطاس",
+      "lang": "ar",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841370"
+      ]
+    },
+    {
+      "query": "مضخة غاطسة",
+      "lang": "ar",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841370"
+      ]
+    },
+    {
+      "query": "مضخة حريق",
+      "lang": "ar",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841370"
+      ]
+    },
+    {
+      "query": "مضخة مياه",
+      "lang": "ar",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "مضخة صرف صحي",
+      "lang": "ar",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841360"
+      ]
+    },
+    {
+      "query": "مضخة تقوية",
+      "lang": "ar",
+      "expected_hs6": "841370",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841320",
+        "841350",
+        "841360",
+        "841311",
+        "841330",
+        "841319",
+        "841370"
+      ]
+    },
+    {
+      "query": "مضخة حقن",
+      "lang": "ar",
+      "expected_hs6": "841350",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841370",
+        "841330"
+      ]
+    },
+    {
+      "query": "مضخة ديزل",
+      "lang": "ar",
+      "expected_hs6": "841330",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841320",
+        "841360",
+        "841311",
+        "841330",
+        "841319",
+        "841370"
+      ]
+    },
+    {
+      "query": "مروحة مضخة",
+      "lang": "ar",
+      "expected_hs6": "841391",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    },
+    {
+      "query": "مضخة خرسانة",
+      "lang": "ar",
+      "expected_hs6": "841340",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": [
+        "841340"
+      ]
+    },
+    {
+      "query": "طرمبة بنزين",
+      "lang": "ar",
+      "expected_hs6": "841311",
+      "source": "seed",
+      "label_status": "unreviewed",
+      "notes": "",
+      "ranked": []
+    }
+  ]
+}

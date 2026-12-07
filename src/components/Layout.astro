@@ -33,7 +33,7 @@ const csp = `default-src 'none'; script-src 'self'; script-src-attr 'none'; styl
 const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'changelog', 'privacy', 'terms'];
 ---
 <!doctype html>
-<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} class:list={{'arabic-home':lang === 'ar' && !chooser && path === ''}}>
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content={csp} />
@@ -52,7 +52,7 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
     <link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32x32.png')} />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="preload" as="font" href={lang === 'ar' ? arabic : latin} type="font/woff2" crossorigin="anonymous" />
-    {lang === 'ar' && path === 'browse/' && <>
+    {lang === 'ar' && (path === 'browse/' || (!chooser && path === '')) && <>
       <link rel="preload" as="font" href={arabicSemiBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
       <link rel="preload" as="font" href={arabicBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
     </>}

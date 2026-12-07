@@ -14,7 +14,7 @@ const browse = url(`${lang}/browse/`);
   data-group={t(lang,'search.group')}
   data-note={t(lang,'search.note')}
   data-water={t(lang,'search.water')}
-  data-empty-copy={t(lang,'search.empty')}
+  data-maker={t(lang,'search.maker')}
   data-count={t(lang,'search.count')}
   data-browse={browse}
 >
@@ -113,21 +113,15 @@ const browse = url(`${lang}/browse/`);
       const search = async () => {
         input.dir = input.value ? 'auto' : lang === 'ar' ? 'rtl' : 'ltr';
         const prepared = prepareSearchQuery(input.value);
-        const {query, ambiguous} = prepared;
+        const {words, ambiguous} = prepared;
         const request = ++current;
         reset();
-        if (!query) {
+        if (!words.length) {
           close();
           announcement.textContent = '';
           return;
         }
         panel.hidden = false;
-        empty.querySelector('p')!.textContent = ambiguous ? this.dataset.water! : this.dataset.emptyCopy!;
-        if (ambiguous) {
-          empty.hidden = false;
-          announcement.textContent = this.dataset.water!;
-          return;
-        }
         loading.hidden = false;
         announcement.textContent = loading.textContent;
         try {
@@ -141,14 +135,19 @@ const browse = url(`${lang}/browse/`);
             const primary = document.createElement('strong');
             const secondary = document.createElement('span');
             primary.dir = 'auto';
-            primary.lang = item.isAlias ? item.lang : lang;
-            primary.textContent = item.isAlias ? item.term : item.names[lang];
-            secondary.textContent = item.isAlias
-              ? `${this.dataset.group}: ${item.names[lang]} (${item.hs6}). ${this.dataset.note}`
-              : item.hs6;
-            if (item.hs6 === '841370' && item.isAlias) secondary.textContent += ' ' + this.dataset.fit;
+            primary.lang = item.isAlias && item.kind === 'product' ? item.lang : lang;
+            primary.textContent = item.isAlias && item.kind === 'product' ? item.term : item.names[lang];
+            if (item.kind === 'maker') {
+              secondary.textContent = this.dataset.maker!;
+              anchor.id = `maker-result-${item.id}`;
+            } else {
+              secondary.textContent = ambiguous ? this.dataset.water! : item.isAlias
+                ? `${this.dataset.group}: ${item.names[lang]} (${item.hs6}). ${this.dataset.note}`
+                : item.hs6;
+              if (!ambiguous && item.hs6 === '841370' && item.isAlias) secondary.textContent += ' ' + this.dataset.fit;
+              anchor.id = `product-result-${item.hs6}`;
+            }
             anchor.href = item.hrefs[lang];
-            anchor.id = `product-result-${item.hs6}`;
             anchor.setAttribute('role','option');
             anchor.setAttribute('aria-selected','false');
             anchor.tabIndex = -1;

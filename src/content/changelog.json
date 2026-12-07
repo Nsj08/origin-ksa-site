@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-07",
+    "type": "search",
+    "text": {
+      "en": "Search now handles more trade terms, sizes and product names. Methods reports its results on the seed queries.",
+      "ar": "يوسّع البحث تغطية مسميات السوق والمقاسات وأسماء المنتجات. وتعرض صفحة المنهجية نتائج الاختبار على العبارات الأولية."
+    }
+  },
+  {
+    "date": "2026-12-07",
     "type": "evaluation",
     "text": {
       "en": "Added a reproducible benchmark of 67 English and Arabic searches.",

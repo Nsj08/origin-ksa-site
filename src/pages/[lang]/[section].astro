@@ -13,6 +13,9 @@ import privacy from '../../content/privacy.json';
 import terms from '../../content/terms.json';
 import { t } from '../../lib/ui';
 import WorkedExample from '../../components/WorkedExample.astro';
+import searchBaseline from '../../../eval/results/2026-12-07-01-baseline.json';
+import searchUpdate from '../../../eval/results/2026-12-07-02-ranking.json';
+
 
 type Lang = 'en' | 'ar';
 type Section = 'methods' | 'questions' | 'glossary' | 'about' | 'impact' | 'changelog' | 'privacy' | 'terms';
@@ -46,6 +49,17 @@ const current = {
 const label = (key: string) => t(lang, `article.${key}`);
 const changes = [...changelog].sort((a, b) => b.date.localeCompare(a.date));
 const method = methods[lang];
+const searchStats = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en', {
+  style:'percent',maximumFractionDigits:1,
+});
+const searchScore = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en', {maximumFractionDigits:3});
+const searchMeasures = [
+  ['searchQualityTop1','top1_accuracy'],
+  ['searchQualityTop3','top3_accuracy'],
+  ['searchQualityMrr','mrr'],
+  ['searchQualityNoResult','no_result_rate'],
+] as const;
+
 const lcgpa = 'https://lcgpa.gov.sa/p/en_US/MandatoryListNationalProducts/Documents';
 const guideline = 'https://www.justice.gov/sites/default/files/atr/legacy/2010/08/19/hmg-2010.pdf';
 const tradeFiles = import.meta.glob<Product[]>('../../data/products.json', { eager: true, import: 'default' });
@@ -185,6 +199,22 @@ function splitEquation(paragraph: string) {
         {item.source === 'guidelines' && <p class="source-note">{label('guidelinesDate')} <bdi><time datetime="2026-11-18">2026-11-18</time></bdi> · <a href={guideline} rel="noopener noreferrer">{label('guidelinesSource')}</a></p>}
       </section>)}
       <WorkedExample lang={lang} />
+      <section aria-labelledby="search-quality">
+        <h2 id="search-quality">{label('searchQuality')}</h2>
+        <p>{label('searchQualitySet')
+          .replace('{count}',String(searchUpdate.metrics.overall.queries))
+          .replace('{reviewed}',String(searchUpdate.metrics.reviewed.queries))}</p>
+        <table aria-labelledby="search-quality">
+          <thead><tr><td></td><th scope="col">{label('searchQualityBefore')}</th><th scope="col">{label('searchQualityAfter')}</th></tr></thead>
+          <tbody>{searchMeasures.map(([title,key])=><tr>
+            <th scope="row">{label(title)}</th>
+            <td><bdi>{(key === 'mrr' ? searchScore : searchStats).format(searchBaseline.metrics.overall[key])}</bdi></td>
+            <td><bdi>{(key === 'mrr' ? searchScore : searchStats).format(searchUpdate.metrics.overall[key])}</bdi></td>
+          </tr>)}</tbody>
+        </table>
+        <p class="small">{label('searchQualityLimit')}</p>
+      </section>
+
       <a class="touch-link" href={url('indicators.csv')} download>{t(lang,'browse.download')}</a>
       <p>{label('versionNote')} <a href={url('source-fingerprints.csv')} download>{label('fingerprints')}</a></p>
       <p class="source-note">{label('snapshot')} · <code dir="ltr">{checksum}</code></p>

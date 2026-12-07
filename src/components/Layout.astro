@@ -1,5 +1,7 @@
 ---
 import latin from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import latinSemiBold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
+import latinBold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
 import arabic from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
 import arabicSemiBold from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url';
 import arabicBold from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url';
@@ -34,7 +36,7 @@ const csp = `default-src 'none'; script-src 'self'; script-src-attr 'none'; styl
 const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'changelog', 'privacy', 'terms'];
 ---
 <!doctype html>
-<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} class:list={{'home-page':!chooser && path === ''}}>
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content={csp} />
@@ -53,9 +55,13 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
     <link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32x32.png')} />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="preload" as="font" href={lang === 'ar' ? arabic : latin} type="font/woff2" crossorigin="anonymous" />
-    {lang === 'ar' && path === 'browse/' && <>
+    {lang === 'ar' && (path === 'browse/' || (!chooser && path === '')) && <>
       <link rel="preload" as="font" href={arabicSemiBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
       <link rel="preload" as="font" href={arabicBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
+    </>}
+    {lang === 'en' && !chooser && path === '' && <>
+      <link rel="preload" as="font" href={latinSemiBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
+      <link rel="preload" as="font" href={latinBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
     </>}
     {chooser && <link rel="preload" as="font" href={arabic} type="font/woff2" crossorigin="anonymous" />}
     <meta property="og:type" content="website" />

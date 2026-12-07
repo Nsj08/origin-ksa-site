@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-07",
+    "type": "evaluation",
+    "text": {
+      "en": "Added a reproducible benchmark of 67 English and Arabic searches.",
+      "ar": "أضفنا اختبارًا يمكن تكراره لقياس نتائج 67 عبارة بحث بالعربية والإنجليزية."
+    }
+  },
+  {
+    "date": "2026-12-07",
     "type": "maintenance",
     "text": {
       "en": "Added email as the main route for product corrections and kept GitHub Issues as a public option. Updated verification dependencies.",

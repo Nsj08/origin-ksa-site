@@ -5,5 +5,6 @@ Nawaf Aljasser owns Origin KSA and decides what it publishes. He supplied the br
 | Change | Owner input | AI-assisted work |
 | --- | --- | --- |
 | Housekeeping, December 2026 | Changelog and correction-route requirements, project email address, review and merge decisions | Reviewed dependency updates, updated the workflow and lockfiles, drafted and implemented bilingual changelog and contact copy, and added verification checks. |
+| Package 1 (evaluation) | Supplied preliminary seed queries; label review outstanding. | Built the shared ranking evaluation, reference results, timing harness and regression check. |
 
 For each change, record what the owner supplied or approved and what the tools produced. A pending owner decision belongs in `OWNER-TODO.md`.

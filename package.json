@@ -17,7 +17,8 @@
     "test": "node scripts/python.mjs -m pytest -q && playwright test",
     "test:browser": "playwright test",
     "check": "node scripts/python.mjs scripts/restore_snapshot.py && node scripts/astro.mjs check",
-    "audit:site": "node scripts/python.mjs scripts/check_site.py"
+    "audit:site": "node scripts/python.mjs scripts/check_site.py",
+    "eval:search": "node eval/search.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "5.3.0",

@@ -1,0 +1,11 @@
+# Reviewing a manufacturer
+
+The private working ledger is `review/leads.csv`. Keep one stable ID per maker, both names, facility city and zone (blank if unknown), activity, buyer product types and proposed six-digit groups, original and archived URLs, a quotation of at most 14 words, check and recheck dates, source status and the owner’s approval. A group code alone does not identify a model. Distinguish manufacturing from machining and assembly, assembly and testing, and a service-only workshop.
+
+Keep leads, source excerpts and reviewer notes in the private authoring checkout. The review directory of this public repository contains only the release projection, schemas and descriptive fields supported by an existing approval. The build ignores the private lead sheet. A checked source with insufficient detail stays pending. Record a missing archive capture explicitly. A capture can document what was seen on an earlier date; visit the original before approving.
+
+Only the owner promotes a claim through the existing review process. A published profile binds its stable ID, city and type labels to the fingerprint of the owner-approved name, exact bilingual claim and source. A changed or revoked approval removes the profile on the next build. Types and new details require owner review before a profile update. A missing Arabic legal name displays the approved original name in both editions.
+
+The weekly check reads public source links and review dates. An unavailable source or due date generates one issue for the owner to investigate. The check cannot write code or change a listing. Downloads contain only approved public fields, licensed as described on Terms.
+
+After the owner has recorded both decisions, run `python3 scripts/prepare_maker_profiles.py /path/to/private/leads.csv /path/to/private/makers.csv` locally. Review its output and add the appropriate metadata to `review/maker-profiles.json`. The command prints only allowlisted public fields and verifies a matching approval for every group. Before approving, complete the Arabic city, optional industrial zone and buyer product types in the same order as the English labels. The existing AVK decision is preserved by its release fingerprint. To revoke or narrow any public entry, update the owner decision in the private checkout and regenerate the release through the existing exporter.

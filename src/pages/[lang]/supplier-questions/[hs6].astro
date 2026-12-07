@@ -1,0 +1,85 @@
+---
+import Layout from '../../../components/Layout.astro';
+import guidance from '../../../content/guidance.json';
+import products from '../../../data/products.json';
+import { url, absolute } from '../../../lib/site';
+import { languages, t, type Language, type Product } from '../../../lib/ui';
+
+export function getStaticPaths() {
+  return languages.flatMap(lang => (products as Product[]).map(product => ({
+    params: { lang, hs6: product.hs6 }, props: { product },
+  })));
+}
+
+const lang = Astro.params.lang as Language;
+const { product } = Astro.props as { product: Product };
+const sheet = (key: string) => t(lang, 'sheet.' + key);
+const productPath = `${lang}/product/${product.hs6}/`;
+const path = `supplier-questions/${product.hs6}/`;
+const message = sheet('message').replace('{group}', product.name[lang]).replace('{code}', product.hs6);
+---
+<Layout lang={lang} path={path} title={sheet('title') + ' · ' + product.name[lang]} description={sheet('exactModel')}>
+  <article class="wrap reading-page supplier-sheet">
+    <a class="touch-link screen-only" href={url(productPath)}>{sheet('back')}</a>
+    <h1>{sheet('title')}</h1>
+    <p class="lede">{product.name[lang]} · <bdi>{product.hs6}</bdi></p>
+    <p>{sheet('exactModel')}</p>
+    <ol>
+      {['datasheet','factory','licence','tender'].map(key => <li>{sheet(key)}</li>)}
+    </ol>
+    <p>{guidance.listPending[lang]}</p>
+    <p class="print-only">{'Origin KSA'} · <a href={absolute(productPath)}><bdi>{absolute(productPath)}</bdi></a></p>
+    <div class="screen-only sheet-tools" data-question-sheet>
+      <div class="product-actions">
+        <button type="button" class="action secondary" data-question-sheet-copy data-success={sheet('copied')} data-error={sheet('copyError')} hidden>{sheet('copy')}</button>
+        <button type="button" class="action secondary" data-question-sheet-print hidden>{sheet('print')}</button>
+      </div>
+      <p aria-live="polite" data-sheet-result hidden></p>
+      <label for="supplier-message">{sheet('messageLabel')}</label>
+      <textarea id="supplier-message" rows="5" readonly>{message}</textarea>
+    </div>
+  </article>
+</Layout>
+<style>
+  .supplier-sheet li { margin-block-end: 0.6rem; }
+  .sheet-tools textarea {
+    display: block;
+    inline-size: 100%;
+    margin-block: 0.4rem;
+    padding: 0.75rem;
+    resize: vertical;
+    font: inherit;
+  }
+  @media print {
+    .supplier-sheet li { break-inside: avoid; }
+  }
+</style>
+<script>
+  const tools = document.querySelector<HTMLElement>('[data-question-sheet]');
+  if (tools) {
+    const copy = tools.querySelector<HTMLButtonElement>('[data-question-sheet-copy]')!;
+    const print = tools.querySelector<HTMLButtonElement>('[data-question-sheet-print]')!;
+    const message = tools.querySelector<HTMLTextAreaElement>('textarea')!;
+    const status = tools.querySelector<HTMLElement>('[data-sheet-result]')!;
+    const sendAction = (detail: 'question-sheet-copy' | 'question-sheet-print') => {
+      tools.dispatchEvent(new CustomEvent('origin:buyer-action', { detail, bubbles: true }));
+    };
+    copy.hidden = print.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(message.value);
+        status.textContent = copy.dataset.success ?? '';
+        sendAction('question-sheet-copy');
+      } catch {
+        message.focus();
+        message.select();
+        status.textContent = copy.dataset.error ?? '';
+      }
+      status.hidden = false;
+    });
+    print.addEventListener('click', () => {
+      sendAction('question-sheet-print');
+      window.print();
+    });
+  }
+</script>

@@ -11,7 +11,13 @@
       "مضخة محطة الوقود",
       "موزع الوقود"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed.",
+    "ownerSeed": {
+      "en": [],
+      "ar": [
+        "طرمبة بنزين"
+      ]
+    }
   },
   {
     "hs6": "841319",
@@ -49,7 +55,13 @@
       "مضخة تبريد المحرك",
       "مضخة وقود لمحرك مكبسي"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed. A diesel pump match here is only a suggestion for a pump for a piston engine.",
+    "ownerSeed": {
+      "en": [],
+      "ar": [
+        "مضخة ديزل"
+      ]
+    }
   },
   {
     "hs6": "841340",
@@ -76,7 +88,15 @@
       "مضخة مكبس",
       "مضخة غشائية"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed. Dosing or injection duty alone does not determine the mechanism; check that it is reciprocating.",
+    "ownerSeed": {
+      "en": [
+        "dosing pump"
+      ],
+      "ar": [
+        "مضخة حقن"
+      ]
+    }
   },
   {
     "hs6": "841360",
@@ -120,7 +140,50 @@
       "مضخة غطاس",
       "طرمبة غاطسة"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en The unqualified phrases submersible pump and fire pump are search hints for centrifugal models only, not universal classifications."
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en The unqualified phrases submersible pump and fire pump are search hints for centrifugal models only, not universal classifications. Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed. Booster, fire, borehole, submersible, sewage, circulation and other use-based terms are suggestions for centrifugal models only.",
+    "ownerSeed": {
+      "en": [
+        "booster pump",
+        "jockey pump",
+        "sewage pump",
+        "borehole pump",
+        "circulation pump"
+      ],
+      "ar": [
+        "طرمبة",
+        "دينمو",
+        "دينمو ماء",
+        "مضخة صرف صحي",
+        "مضخة تقوية"
+      ]
+    }
+  },
+  {
+    "hs6": "841381",
+    "en": [
+      "other liquid pump",
+      "pump for liquids not elsewhere specified",
+      "other pump for liquids"
+    ],
+    "ar": [
+      "مضخة سوائل أخرى",
+      "مضخة سوائل غير مصنفة في فئة أخرى"
+    ],
+    "source": "HS 2022 WCO Chapter 84, https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en. Editorial English and Arabic wording based on the subheading."
+  },
+  {
+    "hs6": "841382",
+    "en": [
+      "liquid elevator",
+      "liquid lifting equipment",
+      "liquid-lifting machine"
+    ],
+    "ar": [
+      "رافعة سوائل",
+      "معدات رفع السوائل",
+      "آلة رفع السوائل"
+    ],
+    "source": "HS 2022 WCO Chapter 84, https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en. Editorial English and Arabic wording based on the subheading."
   },
   {
     "hs6": "841391",
@@ -134,7 +197,27 @@
       "أجزاء مضخات السوائل",
       "دفاعة مضخة طرد مركزي"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed. A pump impeller is a pump-part hint. Mechanical seals may be classified separately and are not mapped as generic pump parts.",
+    "ownerSeed": {
+      "en": [
+        "impeller"
+      ],
+      "ar": [
+        "مروحة مضخة"
+      ]
+    }
+  },
+  {
+    "hs6": "841392",
+    "en": [
+      "liquid elevator parts",
+      "parts for liquid lifting equipment"
+    ],
+    "ar": [
+      "قطع غيار رافعات السوائل",
+      "أجزاء معدات رفع السوائل"
+    ],
+    "source": "HS 2022 WCO Chapter 84, https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en. Editorial English and Arabic wording based on the subheading."
   },
   {
     "hs6": "848110",
@@ -146,7 +229,16 @@
       "صمام تخفيض الضغط",
       "صمام خفض الضغط"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed. PRV can also mean pressure relief valve; inspect the function before using the reducing-valve group.",
+    "ownerSeed": {
+      "en": [
+        "PRV",
+        "pressure regulator"
+      ],
+      "ar": [
+        "منظم ضغط"
+      ]
+    }
   },
   {
     "hs6": "848120",
@@ -158,7 +250,14 @@
       "صمام نقل حركة هيدروليكي",
       "صمام نقل حركة هوائي"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed.",
+    "ownerSeed": {
+      "en": [
+        "pneumatic valve",
+        "hydraulic valve"
+      ],
+      "ar": []
+    }
   },
   {
     "hs6": "848130",
@@ -173,7 +272,18 @@
       "صمام لا رجعي",
       "صمام اتجاه واحد"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed.",
+    "ownerSeed": {
+      "en": [
+        "foot valve",
+        "swing check valve",
+        "NRV"
+      ],
+      "ar": [
+        "محبس عدم رجوع",
+        "رداد"
+      ]
+    }
   },
   {
     "hs6": "848140",
@@ -187,7 +297,13 @@
       "صمام تنفيس",
       "صمام تنفيس الضغط"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed.",
+    "ownerSeed": {
+      "en": [],
+      "ar": [
+        "صمام امان"
+      ]
+    }
   },
   {
     "hs6": "848180",
@@ -215,7 +331,30 @@
       "حنفية",
       "صنبور"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Additional terms in ownerSeed come from Nawaf’s provisional seed queries. Labels are unreviewed. Generic valve terms lead to a broad browse group, and control and air valves may classify differently according to their function.",
+    "ownerSeed": {
+      "en": [
+        "ball valve 2 inch",
+        "solenoid valve",
+        "control valve",
+        "float valve",
+        "angle valve",
+        "mixer tap",
+        "needle valve",
+        "air release valve"
+      ],
+      "ar": [
+        "بلف",
+        "بلف كروي",
+        "محبس سكينة",
+        "صمام بوابي",
+        "محبس زاوية",
+        "خلاط",
+        "صمام كهربائي",
+        "صمام تحكم",
+        "عوامة"
+      ]
+    }
   },
   {
     "hs6": "848190",
@@ -228,6 +367,6 @@
       "أجزاء الصمامات",
       "جسم الصمام"
     ],
-    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en"
+    "source": "HS 2022 headings and subheadings, WCO Chapter 84; search hints follow the described operating principle or function. Confirm the precise customs classification from the product specification. https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en Dedicated valve-part hints do not classify complete standalone actuators."
   }
 ]

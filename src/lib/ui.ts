@@ -48,6 +48,11 @@ export type Product = {
     source?: string;
     document?: string;
     document_date?: string;
+    item_wording?: string;
+    item_lang?: 'ar' | 'en';
+    items?: {claim:string; claim_ar:string; item_wording:string; item_lang:'ar'|'en'; source:string; page:string; document:string;
+      document_date:string; checked:string; effective_date?:string; notice_wording?:string;
+      notice_source?:string; notice_document?:string; notice_page?:string}[];
     page?: string;
     checked?: string;
   };
@@ -81,9 +86,15 @@ export function wholeDollars(value: number, lang: Language): string {
     style: 'currency', currency: 'USD', maximumFractionDigits: 0,
   }).format(value);
 }
-export function money(value: number, lang: Language): string {
+const riyalsPerDollar = 3.75;
+export function wholeRiyals(dollars: number, lang: Language): string {
+  const amount = new Intl.NumberFormat(numberLocale(lang), { maximumFractionDigits: 0 }).format(dollars * riyalsPerDollar);
+  return `${amount} ${t(lang,'product.sar')}`;
+}
+
+export function money(value: number, lang: Language, currency: 'USD' | 'SAR' = 'USD'): string {
   const fraction = new Intl.NumberFormat(numberLocale(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const millions = value / 1_000_000;
+  const millions = (currency === 'SAR' ? value * riyalsPerDollar : value) / 1_000_000;
   const amount = millions > 0 && millions < .05 ? `<${fraction.format(.1)}` : fraction.format(millions);
-  return `${amount} ${t(lang,'product.usdMillion')}`;
+  return `${amount} ${t(lang,currency === 'SAR' ? 'product.sarMillion' : 'product.usdMillion')}`;
 }

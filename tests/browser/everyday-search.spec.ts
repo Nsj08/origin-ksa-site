@@ -1,28 +1,59 @@
 import { expect, test } from '@playwright/test';
 
 for (const lang of ['en', 'ar']) {
-  test(`${lang} search asks for the pump type when water is the only use given`, async ({ page }) => {
+  test(`${lang} water search offers a likely group and keeps the mechanism guidance`, async ({page}) => {
     await page.goto(`/${lang}/`);
     const input = page.getByRole('combobox');
-    const message = page.locator('[data-empty] p');
     const refinement = await page.locator('origin-search').getAttribute('data-water');
-
     for (const term of ['مضخات ماء', 'مضخة موية', 'طرمبة للموية', '٢ بوصة طرمبات المويه', 'water pump 2"', '2 inch water pumps']) {
-      await input.fill(term);
-      await expect(message).toBeVisible();
-      await expect(message).toHaveText(refinement!);
-      await expect(page.getByRole('option')).toHaveCount(0);
-    }
-    await input.press('Enter');
-    await expect(page).toHaveURL(`/${lang}/`);
-    await expect(message).toHaveText(refinement!);
-
-    for (const term of ['fire pumps', 'مضخات الحريق']) {
       await input.fill(term);
       const result = page.getByRole('option');
       await expect(result).toHaveCount(1);
-      await expect(result).toHaveAttribute('href', `/${lang}/product/841370/`);
+      await expect(result).toContainText(refinement!);
+      await expect(result).toHaveAttribute('href',`/${lang}/product/841370/`);
     }
+    await input.press('Enter');
+    await expect(page).toHaveURL(`/${lang}/product/841370/`);
+  });
+
+  test(`${lang} search matches token order, a middle size, and transliterated trade words`,async ({page})=>{
+    await page.goto(`/${lang}/`);
+    const input = page.getByRole('combobox');
+    const result = page.getByRole('option').first();
+    for(const [term,code] of [
+      ['pump for sewage','841370'], ['محبس عدم رجوع ٢ بوصة','848130'],
+      ['ball 2 inches valve','848180'], ['balf','848180'], ['raddad','848130'],
+      ['liquid elevator','841382'], ['parts for liquid lifting equipment','841392'],
+    ]) {
+      await input.fill(term);
+      await expect(result).toHaveAttribute('href',`/${lang}/product/${code}/`);
+    }
+    await input.fill('Unknowncounterbrand926 valve');
+    await expect(page.locator('[data-empty]')).toBeVisible();
+    await expect(page.locator('[data-empty] a').last()).toHaveAttribute('href',`/${lang}/about/#contact`);
+  });
+
+  test(`${lang} maker search and valve filter use only approved coverage`,async ({page})=>{
+    await page.goto(`/${lang}/`);
+    const input = page.getByRole('combobox');
+    await input.fill('AVK');
+    const result = page.getByRole('option').first();
+    await expect(result).toContainText('AVK Saudi');
+    await expect(result).toHaveAttribute('href',new RegExp(`^/${lang}/(?:product/848180/#makers|maker/[a-z0-9-]+/)$`));
+    await page.goto(`/${lang}/product/848180/#makers`);
+    const makers = page.locator('#makers');
+    const filter = makers.getByRole('combobox');
+    const avk=makers.getByRole('row').filter({hasText:'AVK Saudi'});
+    await expect(avk).toBeVisible();
+    await filter.selectOption('gate');
+    await expect(avk).toBeVisible();
+    await filter.selectOption('butterfly');
+    await expect(avk).toBeVisible();
+    await filter.selectOption('ball');
+    await expect(makers.getByRole('status')).toBeVisible();
+    await expect(avk).toBeHidden();
+    await filter.selectOption('');
+    await expect(avk).toBeVisible();
   });
 
   test(`${lang} ball valve plurals and sizes resolve to 848180 with keyboard navigation`, async ({ page }) => {

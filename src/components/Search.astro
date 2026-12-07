@@ -14,7 +14,7 @@ const browse = url(`${lang}/browse/`);
   data-group={t(lang,'search.group')}
   data-note={t(lang,'search.note')}
   data-water={t(lang,'search.water')}
-  data-empty-copy={t(lang,'search.empty')}
+  data-maker={t(lang,'search.maker')}
   data-count={t(lang,'search.count')}
   data-browse={browse}
 >
@@ -51,9 +51,7 @@ const browse = url(`${lang}/browse/`);
   </form>
 </origin-search>
 <script>
-  import Fuse from 'fuse.js';
-  import { isGenericWaterPump, normalizeSearchQuery } from '../lib/search-normalize';
-  type Entry = { term: string; normalized: string; lang: string; hs6: string; names: { en: string; ar: string }; hrefs: { en: string; ar: string }; isAlias: boolean };
+  import { createSearch, prepareSearchQuery, type SearchEntry } from '../lib/search-rank';
   class OriginSearch extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector('form')!;
@@ -68,7 +66,7 @@ const browse = url(`${lang}/browse/`);
       let selected = -1;
       let current = 0;
       let links: HTMLAnchorElement[] = [];
-      let index: Promise<Fuse<Entry>> | undefined;
+      let index: Promise<ReturnType<typeof createSearch>> | undefined;
 
       input.dir = input.value ? 'auto' : lang === 'ar' ? 'rtl' : 'ltr';
       input.setAttribute('role', 'combobox');
@@ -105,8 +103,8 @@ const browse = url(`${lang}/browse/`);
 
       const getIndex = () => index ??= fetch(this.dataset.index!).then(async (response) => {
         if (!response.ok) throw new Error('Search index unavailable');
-        const entries: Entry[] = await response.json();
-        return new Fuse(entries, { keys: ['normalized'], threshold: .36, ignoreLocation: true });
+        const entries: SearchEntry[] = await response.json();
+        return createSearch(entries);
       }).catch((cause) => {
         index = undefined;
         throw cause;
@@ -114,53 +112,42 @@ const browse = url(`${lang}/browse/`);
 
       const search = async () => {
         input.dir = input.value ? 'auto' : lang === 'ar' ? 'rtl' : 'ltr';
-        const query = normalizeSearchQuery(input.value);
+        const prepared = prepareSearchQuery(input.value);
+        const {words, ambiguous} = prepared;
         const request = ++current;
         reset();
-        if (!query) {
+        if (!words.length) {
           close();
           announcement.textContent = '';
           return;
         }
         panel.hidden = false;
-        const ambiguous = isGenericWaterPump(query);
-        empty.querySelector('p')!.textContent = ambiguous ? this.dataset.water! : this.dataset.emptyCopy!;
-        if (ambiguous) {
-          empty.hidden = false;
-          announcement.textContent = this.dataset.water!;
-          return;
-        }
         loading.hidden = false;
         announcement.textContent = loading.textContent;
         try {
-          const fuse = await getIndex();
+          const rank = await getIndex();
           if (request !== current) return;
           loading.hidden = true;
-          const raw = fuse.search(query);
-          const exact = raw.filter(({item}) => item.normalized === query);
-          const used = new Set<string>();
-          const matches = [];
-          for (const {item} of exact.length ? exact : raw) {
-            if (!used.has(item.hs6)) {
-              matches.push(item);
-              used.add(item.hs6);
-            }
-            if (matches.length === 8) break;
-          }
+          const matches = rank(prepared);
           for (const item of matches) {
             const li = document.createElement('li');
             const anchor = document.createElement('a');
             const primary = document.createElement('strong');
             const secondary = document.createElement('span');
             primary.dir = 'auto';
-            primary.lang = item.isAlias ? item.lang : lang;
-            primary.textContent = item.isAlias ? item.term : item.names[lang];
-            secondary.textContent = item.isAlias
-              ? `${this.dataset.group}: ${item.names[lang]} (${item.hs6}). ${this.dataset.note}`
-              : item.hs6;
-            if (item.hs6 === '841370' && item.isAlias) secondary.textContent += ' ' + this.dataset.fit;
+            primary.lang = item.isAlias && item.kind === 'product' ? item.lang : lang;
+            primary.textContent = item.isAlias && item.kind === 'product' ? item.term : item.names[lang];
+            if (item.kind === 'maker') {
+              secondary.textContent = this.dataset.maker!;
+              anchor.id = `maker-result-${item.id}`;
+            } else {
+              secondary.textContent = ambiguous ? this.dataset.water! : item.isAlias
+                ? `${this.dataset.group}: ${item.names[lang]} (${item.hs6}). ${this.dataset.note}`
+                : item.hs6;
+              if (!ambiguous && item.hs6 === '841370' && item.isAlias) secondary.textContent += ' ' + this.dataset.fit;
+              anchor.id = `product-result-${item.hs6}`;
+            }
             anchor.href = item.hrefs[lang];
-            anchor.id = `product-result-${item.hs6}`;
             anchor.setAttribute('role','option');
             anchor.setAttribute('aria-selected','false');
             anchor.tabIndex = -1;

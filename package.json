@@ -17,17 +17,18 @@
     "test": "node scripts/python.mjs -m pytest -q && playwright test",
     "test:browser": "playwright test",
     "check": "node scripts/python.mjs scripts/restore_snapshot.py && node scripts/astro.mjs check",
-    "audit:site": "node scripts/python.mjs scripts/check_site.py"
+    "audit:site": "node scripts/python.mjs scripts/check_site.py",
+    "eval:search": "node eval/search.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "5.3.0",
     "@fontsource/ibm-plex-sans-arabic": "5.3.0",
-    "astro": "7.4.12",
+    "astro": "7.4.13",
     "fuse.js": "7.5.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@napi-rs/canvas": "0.1.100",
+    "@napi-rs/canvas": "1.2.1",
     "@playwright/test": "1.65.1",
     "@types/node": "24.19.2",
     "esbuild": "0.28.2",

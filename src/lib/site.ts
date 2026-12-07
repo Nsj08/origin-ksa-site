@@ -32,7 +32,7 @@ if (settings.mailProviderPrivacyUrl) {
 }
 
 export const privateMailUrl = settings.mailboxEnabled && settings.email ? `mailto:${settings.email}` : '';
-export const publicIssuesUrl = !settings.feedbackFormUrl && !privateMailUrl && settings.publicRepositoryUrl
+export const publicIssuesUrl = settings.publicRepositoryUrl
   ? settings.publicRepositoryUrl.replace(/\/$/, '') + '/issues' : '';
 
 export function feedbackUrl(hs6 = ''): string {

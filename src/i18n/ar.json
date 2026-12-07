@@ -308,5 +308,6 @@
   "article.directory": "دليل المصنّعين",
   "product.officialItem": "نص البند كما ورد في وثيقة الهيئة",
   "article.procurement": "المشتريات",
-  "product.effective": "تاريخ بدء التطبيق"
+  "product.effective": "تاريخ بدء التطبيق",
+  "product.reviewedItems": "عدد بنود القائمة التي تحقّقنا منها ضمن هذه الفئة: {n}"
 }

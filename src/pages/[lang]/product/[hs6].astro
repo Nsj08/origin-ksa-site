@@ -111,11 +111,12 @@ const hasDataset = Boolean(latest && product.source.accessed);
         </Answer>
         <Answer lang={lang} question={p('listQ')} status={t(lang,listStatus)} kind={listReviewed ? list.status === 'listed' ? 'confirmed' : 'recorded' : 'pending'}>
           {listReviewed
-            ? <p data-list-hs={product.hs6} data-list-status={list.status}>{lang === 'ar' ? list.claim_ar || list.claim : list.claim} · {p('listScope')}{list.document_date && <> · <bdi dir="ltr">{list.document_date}</bdi></>}</p>
+            ? <p data-list-hs={product.hs6} data-list-status={list.status}>{list.items?.length ? p('reviewedItems').replace('{n}', String(list.items.length)) : lang === 'ar' ? list.claim_ar || list.claim : list.claim} · {p('listScope')}{list.document_date && <> · <bdi dir="ltr">{list.document_date}</bdi></>}</p>
             : <p>{p('listPendingAnswer')}</p>}
           <div slot="evidence">
             {listReviewed ? <>
               {list.items?.map(item=><div>
+                <p>{lang === 'ar' ? item.claim_ar : item.claim}</p>
                 <p>{p('officialItem')} <q lang={item.item_lang} dir="auto" cite={item.source}>{item.item_wording}</q></p>
                 <p><a href={item.source} rel="noopener noreferrer">{item.document}</a> · {p('documentPage')} <bdi>{item.page}</bdi> · <time datetime={item.document_date}>{item.document_date}</time></p>
                 {item.effective_date && item.notice_wording && <p>{p('effective')} <time datetime={item.effective_date}>{item.effective_date}</time> · <q lang={item.item_lang} dir="auto" cite={item.notice_source || item.source}>{item.notice_wording}</q> {item.notice_source && <><a href={item.notice_source} rel="noopener noreferrer">{item.notice_document}</a> · {p('documentPage')} <bdi>{item.notice_page}</bdi></>}</p>}

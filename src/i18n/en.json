@@ -308,5 +308,6 @@
   "article.directory": "Manufacturer directory",
   "product.officialItem": "Exact item wording in the official document",
   "article.procurement": "Procurement",
-  "product.effective": "Effective date"
+  "product.effective": "Effective date",
+  "product.reviewedItems": "Reviewed list items in this group: {n}"
 }

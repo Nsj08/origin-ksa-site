@@ -11,6 +11,13 @@
         ]
       },
       {
+        "title": "Supplier enquiries and buyer sessions",
+        "body": [
+          "If you enter a model or quotation reference, your browser puts it in your draft enquiry. Origin KSA receives no copy. Copying places the draft on your device’s clipboard. Printing passes it to the printer or PDF destination you choose.",
+          "During a moderated buyer test, the moderator asks permission to record outcomes and times and asks separately about sharing anonymous totals. The Impact page can publish reviewed totals. Session codes, individual answers and notes stay with the moderator."
+        ]
+      },
+      {
         "title": "Public product corrections",
         "body": [
           "If you choose to request a correction or removal through GitHub Issues, you must sign in to GitHub. Anyone can read your GitHub username, the request and any replies. We use the details you post to review the product entry.",
@@ -35,6 +42,13 @@
         "body": [
           "يمكنك تصفح الموقع دون حساب. لا يضع منشأ ملفات تعريف ارتباط. يجري البحث عن المنتجات داخل متصفحك، وتبقى فيه الكلمات التي تدخلها.",
           "تستضيف خدمة GitHub Pages الموقع. تسجّل GitHub عناوين بروتوكول الإنترنت للزوار لأغراض أمنية، وتحدد مدة الاحتفاظ بهذه السجلات. وقد تعالج البيانات خارج المملكة العربية السعودية. تجد رابط بيان الخصوصية لدى GitHub أدناه."
+        ]
+      },
+      {
+        "title": "استفسارات المورّدين وجلسات تجربة الموقع",
+        "body": [
+          "إذا أدخلت رقم طراز أو مرجع عرض سعر، يضيفه المتصفح إلى مسودة استفسارك. لا تصل نسخة إلى منشأ. عند النسخ، تُحفظ المسودة في حافظة جهازك. وعند الطباعة، تُرسل إلى الطابعة أو ملف PDF الذي تختاره.",
+          "في جلسات تجربة الموقع، يستأذنك مدير الجلسة في تسجيل النتائج والأوقات، ثم يسألك بشكل مستقل عن مشاركة الأرقام الإجمالية دون اسمك. يمكن نشر الإجماليات بعد مراجعتها في صفحة الأثر، وتبقى رموز الجلسات والإجابات الفردية والملاحظات لدى مدير الجلسة."
         ]
       },
       {

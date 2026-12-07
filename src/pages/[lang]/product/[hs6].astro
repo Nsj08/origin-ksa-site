@@ -86,6 +86,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <h1 itemprop={hasDataset ? 'name' : undefined}>{name}</h1>
       <p itemprop={hasDataset ? 'description' : undefined}>{description}</p>
       <p class="source-note">{p('code')}{' '}<bdi>{product.hs6}</bdi> · {p('codeHelp')}</p>
+      <a class="touch-link screen-only" href={href(`supplier-questions/${product.hs6}/`)}>{t(lang,'sheet.title')}</a>
     </header>
     <section aria-labelledby="answer-strip">
       <h2 class="visually-hidden" id="answer-strip">{p('answers')}</h2>
@@ -150,7 +151,6 @@ const hasDataset = Boolean(latest && product.source.accessed);
         <p class="eyebrow">{p('general')}</p>
         <h2>{p('guidance')}</h2>
         <p>{guide[approvedMakers.length ? 'makerConfirmed' : 'makerPending'][lang]} {guide[latest?.risk === 'high' ? 'risk' : 'imports'][lang]} {guide[listReviewed ? 'listConfirmed' : 'listPending'][lang]}</p>
-        <a class="touch-link screen-only" href={href(`supplier-questions/${product.hs6}/`)}>{t(lang,'sheet.title')}</a>
       </section>
       {latest && <div class="print-only"><TradeSource hs6={product.hs6} lang={lang} source={product.source} year={latest.year} accessed={latest.accessed} calculated /></div>}
       <ImportChart lang={lang} product={product} />

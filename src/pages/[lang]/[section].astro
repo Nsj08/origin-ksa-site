@@ -5,6 +5,7 @@ import Layout from '../../components/Layout.astro';
 import DatasetDownloads from '../../components/DatasetDownloads.astro';
 import { absolute, config, feedbackForm, url, counterOrigin, privateMailUrl, publicIssuesUrl } from '../../lib/site';
 import about from '../../content/about.json';
+import { makers } from '../../lib/makers';
 import changelog from '../../content/changelog.json';
 import glossary from '../../content/glossary.json';
 import methods from '../../content/methods.json';
@@ -50,6 +51,7 @@ const current = {
 }[section];
 
 const label = (key: string) => t(lang, `article.${key}`);
+const avk = makers.find(maker => maker.id === 'avk-saudi');
 const changes = [...changelog].sort((a, b) => b.date.localeCompare(a.date));
 const method = methods[lang];
 const searchStats = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en', {
@@ -94,6 +96,20 @@ function splitEquation(paragraph: string) {
     {section !== 'impact' && <p class="lede">{current.intro}</p>}
 
     {section === 'about' && <>
+      <section id="project-decisions" aria-labelledby="project-decisions-title">
+        <h2 id="project-decisions-title">{label('projectDecisionsTitle')}</h2>
+        <p>{label('projectProblem')}</p>
+        <h3>{label('projectFactoryTitle')}</h3>
+        <p>{label('projectFactoryRule')}</p>
+        {avk && <p>{avk.claim[lang]} <a href={url(`${lang}/maker/${avk.id}/`)}>{label('projectFactoryEvidence')}</a></p>}
+        <h3>{label('projectSearchTitle')}</h3>
+        <p>{label('projectSearchComparison')
+          .replace('{before}',String(searchBaseline.metrics.overall.top1_correct))
+          .replace('{after}',String(searchUpdate.metrics.overall.top1_correct))
+          .replace('{total}',String(searchBaseline.metrics.overall.queries))}</p>
+        <p>{label('projectSearchDecision')} <a href={url(`${lang}/methods/#search-quality`)}>{label('projectSearchEvidence')}</a></p>
+        <p class="small">{label('projectBuyerTest')} <a href={url(`${lang}/impact/`)}>{t(lang,'common.impact')}</a></p>
+      </section>
       <section id="why-origin">
         <h2>{label('whyOrigin')}</h2>
         <p>{label('whyOwnerPlaceholder')}</p>

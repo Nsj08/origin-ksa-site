@@ -1,1 +1,1 @@
-session_id,date,locale,device,task1,task1_seconds,task2,task2_seconds,task3,task3_seconds,notes
+session_id,business_id,date,version,locale,device,consent,share_aggregate,task1,task1_seconds,task2,task2_seconds,task3,task3_seconds,notes

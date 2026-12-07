@@ -57,6 +57,17 @@ test('real product UI handles missing, stale and single-country fixture data', a
       expect(request.headers().referer).toBeUndefined();
     }
     expect(feedbackRequests).toBe(2);
+    for (const lang of ['en','ar']) {
+      await page.goto(`https://example.invalid/${lang}/impact/`);
+      const pilot = page.locator('section[aria-labelledby="buyer-pilot"]');
+      const tasks = pilot.locator('dl > div');
+      await expect(pilot).toContainText('synthetic-ui-test');
+      await expect(tasks).toHaveCount(3);
+      await expect(tasks.nth(0)).toContainText('70.5');
+      await expect(tasks.nth(1)).toContainText(lang === 'en' ? 'No recorded attempts' : 'لم تُسجّل أي محاولة');
+      await expect(tasks.nth(2)).toContainText(lang === 'en' ? 'No timed independent completions' : 'لم يُسجّل وقت');
+      await expect(pilot.locator('time').last()).toHaveAttribute('datetime','2026-12-05');
+    }
   } finally {
     rmSync(out,{recursive:true,force:true});
   }

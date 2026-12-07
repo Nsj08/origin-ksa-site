@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-08",
+    "type": "buyer-tools",
+    "text": {
+      "en": "Buyers can prepare a model-specific supplier enquiry. The project record shows the owner’s evidence and search decisions, and the buyer pilot measures three tasks and later use in actual enquiries.",
+      "ar": "يمكن للمشتري تجهيز استفسار للمورّد عن طراز محدد. يوثّق سجل المشروع قرارات صاحبه بشأن الأدلة والبحث، وتقيس تجربة المشترين إنجاز ثلاث مهام واستخدام الموقع لاحقًا في استفسارات فعلية."
+    }
+  },
+  {
+    "date": "2026-12-08",
     "type": "search",
     "text": {
       "en": "Search asks what an actuator operates and explains why standalone mechanical seals fall outside the catalogue.",

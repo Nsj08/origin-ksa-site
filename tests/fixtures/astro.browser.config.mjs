@@ -17,6 +17,7 @@ export default defineConfig({
       enforce: 'pre',
       resolveId(id) {
         if (/(?:^|\/)data\/products\.json$/.test(id)) return fixture;
+        if (id.endsWith('/impact/pilot-summary.json')) return fileURLToPath(new URL('./buyer-pilot.json', import.meta.url));
         if (id === '../../site.config.json') return configModule;
       },
       load(id) {

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Origin KSA · Buyer session</title>
+  <link rel="stylesheet" href="recorder.css">
+  <script src="recorder.js" defer></script>
+</head>
+<body>
+  <header><strong>Origin KSA · منشأ</strong><button id="language" type="button" lang="ar">العربية</button></header>
+  <main>
+    <h1 data-text="heading">Buyer session</h1>
+    <p class="lede" data-text="intro">Use this on the moderator’s device. The buyer uses the site on a separate tab or device. Entries stay here until you download a CSV.</p>
+    <noscript>Enable JavaScript for the timer and CSV download. يمكنك استخدام نموذج CSV اليدوي دون جافاسكربت.</noscript>
+    <section><h2 data-text="consentHeading">Participant consent</h2>
+      <p data-text="consentScript"></p>
+      <label class="tick"><input type="checkbox" id="consent"><span data-text="consentYes"></span></label>
+      <label class="control"><span data-text="shareYes"></span><select id="share" required><option value="" data-text="choose"></option><option value="yes" data-text="permitted"></option><option value="no" data-text="privateOnly"></option></select></label>
+    </section>
+    <fieldset id="session" disabled>
+      <legend data-text="sessionDetails">Session details</legend>
+      <p class="hint" data-text="codes"></p>
+      <div class="grid">
+        <label><span data-text="sessionCode"></span><input id="sid" dir="ltr" required pattern="T[0-9]{2,6}" placeholder="T01" maxlength="7" autocomplete="off"></label>
+        <label><span data-text="businessCode"></span><input id="bid" dir="ltr" required pattern="B[0-9]{2,6}" placeholder="B01" maxlength="7" autocomplete="off"></label>
+        <label><span data-text="when"></span><input id="date" type="date" required></label>
+        <label><span data-text="version"></span><input id="version" dir="ltr" value="pilot-1" pattern="[a-z0-9][a-z0-9\-]{0,39}" required maxlength="40" autocomplete="off"></label>
+        <label><span data-text="locale"></span><select id="locale" required><option value="" data-text="choose"></option><option value="ar">العربية</option><option value="en">English</option></select></label>
+        <label><span data-text="device"></span><select id="device" required><option value="" data-text="choose"></option><option value="phone" data-text="phone"></option><option value="tablet" data-text="tablet"></option><option value="desktop" data-text="desktop"></option></select></label>
+      </div>
+    </fieldset>
+    <fieldset id="tasks" disabled><legend data-text="taskHeading">Buyer tasks</legend><p class="hint" data-text="scoring"></p><div id="task-list"></div></fieldset>
+    <div class="actions"><button class="primary" id="save" type="button" disabled data-text="save"></button><button type="button" id="clear" data-text="clear"></button></div>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

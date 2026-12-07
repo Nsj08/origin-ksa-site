@@ -7,7 +7,7 @@ test.use({ viewport: { width: 375, height: 812 } });
 
 for (const lang of ['en', 'ar'] as const) {
   const copy = lang === 'ar' ? ar : en;
-  test(`${lang} search metadata and About page authorship`, async ({ page }) => {
+  test(`${lang} search metadata and About page authorship`, async ({ page, request }) => {
     await page.goto(`/${lang}/`);
     const title = copy['seo.homeTitle'] + ' | ' + copy['seo.brand'];
     await expect(page).toHaveTitle(title);
@@ -22,6 +22,17 @@ for (const lang of ['en', 'ar'] as const) {
       await expect(page).toHaveURL(/\/ar\/questions\/$/);
     }
     await page.goto(`/${lang}/about/`);
+    const decisions = page.locator('#project-decisions');
+    await expect(decisions.getByRole('link', {name: copy['article.projectSearchEvidence']})).toHaveAttribute('href', `/${lang}/methods/#search-quality`);
+    const makers = await (await request.get('/makers.json')).json() as {id: string; claim: Record<'en'|'ar', string>}[];
+    const avk = makers.find(maker => maker.id === 'avk-saudi');
+    const evidence = decisions.getByRole('link', {name: copy['article.projectFactoryEvidence']});
+    if (avk) {
+      await expect(decisions).toContainText(avk.claim[lang]);
+      await expect(evidence).toHaveAttribute('href', `/${lang}/maker/${avk.id}/`);
+    } else {
+      await expect(evidence).toHaveCount(0);
+    }
     await expect(page.locator('#why-origin')).toContainText(copy['article.whyOwnerPlaceholder']);
     await expect(page.locator('#contributions')).toContainText(about[lang].ai);
     await expect(page.locator('#contributions')).toContainText(copy['article.ownerResponsibilities']);

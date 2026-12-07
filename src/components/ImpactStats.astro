@@ -1,4 +1,5 @@
 ---
+import BuyerPilotResults from './BuyerPilotResults.astro';
 import { t, type Language, type Product } from '../lib/ui';
 import { searchMakers } from '../lib/search-makers';
 import productsData from '../data/products.json';
@@ -50,6 +51,7 @@ const reportedRows = (['visits','makerSourceClicks','businessesTested','feedback
   return {key,value:localNumber.format(record.value),date:record.date};
 });
 ---
+<BuyerPilotResults lang={lang} />
 {[{heading:'computed',entries:rows},{heading:'reported',entries:reportedRows}].map(({heading,entries})=><section aria-labelledby={`impact-${heading}`}>
   <h2 id={`impact-${heading}`}>{label(heading)}</h2>
   <dl class="impact-metrics">

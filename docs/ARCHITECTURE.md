@@ -17,6 +17,9 @@ flowchart TD
     K --> L[Offline classifier experiment]
     J --> F
     M[Dated owner metrics and corrections] --> F
+    Q[Private session exports and follow-ups] --> R[Consent checks and aggregate calculation]
+    R -->|Owner reviews figures| S[Aggregate pilot summary]
+    S --> F
     F --> N[Pages, indicators CSV and supplier sheets]
     I --> N
     N -->|Explicit visitor action| O[Optional feedback form or share destination]
@@ -30,3 +33,5 @@ flowchart TD
 **Search and measurement.** The site downloads a static search index and ranks locally. `eval/` runs the shared code. `ml/` uses the same metrics offline, with the owner’s four core functions reserved. The Impact page reads build evidence and dated owner-reported figures. Optional feedback and analytics have separate controls.
 
 **Review.** Each pull request builds and checks a preview. The artifact contains compiled public files only. The existing main-branch deployment is outside this review workflow.
+
+The model reference on a supplier sheet is held in the current page. The offline moderator recorder lives under `tools/buyer-pilot/`, outside the public build. The summary calculator reads private CSVs outside the repository. The build accepts only header-only session templates and an aggregate matching the pilot schema. Initially there is no published pilot summary.

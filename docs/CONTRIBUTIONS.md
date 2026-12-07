@@ -16,3 +16,17 @@ Nawaf Aljasser owns Origin KSA and decides what it publishes. He supplied the br
 | Package 9 (documentation) | Sets priorities, reviews outputs and decides whether each package is merged. | Documented architecture, decision history, contributions and remaining owner tasks. |
 
 For each change, record what the owner supplied or approved and what the tools produced. A pending owner decision belongs in `OWNER-TODO.md`.
+
+## Decisions with a public record
+
+| Question | What Nawaf decided | What another reader can check |
+| --- | --- | --- |
+| What evidence earns a Saudi maker entry? | Require a public source specific to a facility and its product. Approve the wording before publication. For AVK, he approved the Jeddah gate-valve and butterfly-valve claim. | The [approved entry](../review/approved/makers.csv) includes the exact claim, the manufacturer's source and the recorded check date. |
+| Should every starter phrase lead to a customs group? | On 8 December he chose a clarifying question for “actuator” and a coverage explanation for a separately supplied mechanical seal. | The [judgments](../eval/queries.csv) identify the two reviewed rows. The [evaluation](../eval/results/2026-12-08-03-owner-review.json) records the expected and actual response for each. |
+| What did the change in search accomplish? | Nawaf supplied the starter phrases. Codex implemented and tested the revised ranking. | The [baseline](../eval/results/2026-12-07-01-baseline.json) placed the expected group first for 39 of 67 provisional labels. The [revised ranking](../eval/results/2026-12-07-02-ranking.json) did so for 65 of the same 67. The tuning set also served as the test set. |
+
+The [buyer protocol](user-test-script.md) defines how Nawaf can measure unassisted completion with consenting buyers. A new contribution entry should identify the actual task, the part Nawaf did, the assistance he used and the file or dated observation that supports the result. The [classifier exercises](../ml/core.py) remain his to implement.
+
+## Small-business pilot
+
+Nawaf asked for a way to demonstrate practical buyer outcomes and document his own decisions. Codex built the bilingual supplier enquiry sheets, moderator recorder, and summary calculation. Technical authorship of those implementations belongs to Codex. Running sessions, documenting observations, choosing the next change, and testing it with buyers are work for Nawaf to record when it happens.

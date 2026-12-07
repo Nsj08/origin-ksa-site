@@ -13,6 +13,7 @@ import privacy from '../../content/privacy.json';
 import terms from '../../content/terms.json';
 import { t } from '../../lib/ui';
 import WorkedExample from '../../components/WorkedExample.astro';
+import ImpactStats from '../../components/ImpactStats.astro';
 import searchBaseline from '../../../eval/results/2026-12-07-01-baseline.json';
 import searchUpdate from '../../../eval/results/2026-12-07-02-ranking.json';
 
@@ -77,7 +78,6 @@ function ranking(key: string) {
   if (series?.growth != null) return `${label('rankingAssumption')} ${percent.format(series.growth)}`;
   return key;
 }
-const launchDate = config.launchDate;
 const tariff = `https://zatca.gov.sa/${lang}/RulesRegulations/Taxes/Pages/Integrated-Tarrifs.aspx`;
 const contactPage = url(`${lang}/about/#contact`);
 const questionLinks = { list: lcgpa, contact: contactPage, tariff };
@@ -132,9 +132,7 @@ function splitEquation(paragraph: string) {
       </>)}
     </dl>}
 
-    {section === 'impact' && (launchDate
-      ? <p class="lede">{pages[lang].impact.launched} <time datetime={launchDate}><bdi>{launchDate}</bdi></time>. {pages[lang].impact.published}</p>
-      : <p class="lede">{current.intro}</p>)}
+    {section === 'impact' && <ImpactStats lang={lang} />}
 
     {section === 'changelog' && changes.map(change => <section>
       <h2>{label(change.type)} · <bdi><time datetime={change.date}>{change.date}</time></bdi></h2>
@@ -227,8 +225,8 @@ function splitEquation(paragraph: string) {
         <p class="small">{label('searchQualityLimit')}</p>
       </section>
 
-      <a class="touch-link" href={url('indicators.csv')} download>{t(lang,'browse.download')}</a>
-      <p>{label('versionNote')} <a href={url('source-fingerprints.csv')} download>{label('fingerprints')}</a></p>
+      <a class="touch-link" href={url('indicators.csv')} download data-origin-count="csv-download">{t(lang,'browse.download')}</a>
+      <p>{label('versionNote')} <a href={url('source-fingerprints.csv')} download data-origin-count="csv-download">{label('fingerprints')}</a></p>
       <p class="source-note">{label('snapshot')} · <code dir="ltr">{checksum}</code></p>
       <section>
         <p class="eyebrow">{label('calculated')}</p>

@@ -59,6 +59,7 @@ const browse = url(`${lang}/browse/`);
 <script>
   import { createSearch, prepareSearchQuery, type SearchEntry } from '../lib/search-rank';
   import { prefilledFeedbackUrl } from '../lib/feedback';
+  import { countEvent } from '../lib/analytics';
   class OriginSearch extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector('form')!;
@@ -204,11 +205,20 @@ const browse = url(`${lang}/browse/`);
           }
         }
       });
+      list.addEventListener('click',event=>{
+        if (event.target instanceof Element && event.target.closest('[role="option"]')) countEvent('search-performed');
+      });
       form.addEventListener('submit', (event) => {
         if (input.value.trim()) {
           event.preventDefault();
           if (!panel.hidden && links.length) (links[selected] ?? links[0]).click();
-          else void search().then(() => { if (links.length && !panel.hidden) links[0].click(); });
+          else void search().then(() => {
+            if (links.length && !panel.hidden) links[0].click();
+            else if (!panel.hidden && (!empty.hidden || !error.hidden)) {
+              countEvent('search-performed');
+              if (!empty.hidden) countEvent('search-no-result');
+            }
+          });
         }
       });
       this.addEventListener('focusout', (event) => {

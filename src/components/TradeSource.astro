@@ -5,9 +5,9 @@ interface Props { lang: Language; source: Product['source']; hs6: string; year?:
 const {lang, source, hs6, year, accessed = source.accessed, calculated} = Astro.props;
 ---
 <p class="source-note">
-  {t(lang,'common.source')}{' '}<a href={source.url} rel="noopener noreferrer">{t(lang,'product.comtrade')}</a>
+  {t(lang,'common.source')}{' '}<a href={source.url} rel="noopener noreferrer" data-origin-count="official-link">{t(lang,'product.comtrade')}</a>
   {year !== undefined && <> · {t(lang,'common.year')}{' '}<bdi>{year}</bdi></>}
   {accessed && <> · {t(lang,'browse.atDate')}{' '}<bdi dir="ltr">{accessed}</bdi></>}
-  {year !== undefined && <> · <a href={tradeQuery(hs6,year)} rel="noopener noreferrer">{t(lang,'product.query')}</a></>}
+  {year !== undefined && <> · <a href={tradeQuery(hs6,year)} rel="noopener noreferrer" data-origin-count="official-link">{t(lang,'product.query')}</a></>}
   {calculated && <> · {t(lang,'product.calculationCredit')}</>}
 </p>

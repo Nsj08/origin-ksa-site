@@ -29,7 +29,7 @@ const pageTitle = `${title} | Origin KSA`;
 const localPath = (locale: Language) => `${locale}/${path}`;
 const href = (segment = '') => url(`${lang}/${segment}`);
 const canonical = absolute(chooser ? '' : localPath(lang));
-const csp = `default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'${counterOrigin ? ' ' + counterOrigin : ''}; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'`;
+const csp = `default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'${counterOrigin ? ' ' + counterOrigin + '/count' : ''}; font-src 'self'; connect-src 'self'${counterOrigin ? ' ' + counterOrigin + '/count' : ''}; base-uri 'none'; form-action 'self'; object-src 'none'`;
 const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'changelog', 'privacy', 'terms'];
 ---
 <!doctype html>
@@ -78,6 +78,12 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
       </div>
     </header>}
     <main id="main" tabindex="-1"><slot /></main>
+    {counterOrigin && !fallback && /^(?:product|maker)\//.test(path) && <aside class="wrap screen-only" aria-labelledby="useful-question" data-useful hidden>
+      <p id="useful-question">{t(lang,'analytics.useful')}</p>
+      <button class="action secondary" type="button" data-origin-count="useful-yes">{t(lang,'analytics.yes')}</button>
+      <button class="action secondary" type="button" data-origin-count="useful-no">{t(lang,'analytics.no')}</button>
+      <p hidden role="status">{t(lang,'analytics.thanks')}</p>
+    </aside>}
     <footer class="site-footer">
       <div class="wrap">
         {!chooser && <div class="footer-inner">
@@ -97,6 +103,39 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
         </div>
       </div>
     </footer>
-    {counterOrigin && <img src={counterOrigin + '/count?p=' + encodeURIComponent(chooser ? '/' : localPath(lang))} alt="" width="1" height="1" aria-hidden="true" referrerpolicy="no-referrer" />}
+    {counterOrigin && <img src={counterOrigin + '/count?p=' + encodeURIComponent(chooser ? '/' : localPath(lang))} alt="" width="1" height="1" aria-hidden="true" referrerpolicy="no-referrer" crossorigin="anonymous" data-counter-origin={counterOrigin} />}
   </body>
 </html>
+
+<script>
+  import { countEvent } from '../lib/analytics';
+
+  const officialHosts = new Set([
+    'comtradeplus.un.org','comtradeapi.un.org','uncomtrade.org','www.wcoomd.org',
+    'justice.gov','www.justice.gov','lcgpa.gov.sa','www.lcgpa.gov.sa','zatca.gov.sa',
+    'saudimade.sa','dgp.sdaia.gov.sa','sdaia.gov.sa',
+  ]);
+  if (document.querySelector('[data-counter-origin]')) {
+    const panel = document.querySelector<HTMLElement>('[data-useful]');
+    if (panel) panel.hidden = false;
+    document.addEventListener('click',event=>{
+      if (!(event.target instanceof Element)) return;
+      const action = event.target.closest<HTMLElement>('[data-origin-count]');
+      if (!action) {
+        const link = event.target.closest<HTMLAnchorElement>('a[href]');
+        if (link && officialHosts.has(link.hostname)) countEvent('official-link');
+        return;
+      }
+      countEvent(action.dataset.originCount);
+      const useful = action.closest('[data-useful]');
+      if (useful) {
+        useful.querySelectorAll('button').forEach(button=>{button.disabled=true;});
+        useful.querySelector<HTMLElement>('[role="status"]')!.hidden=false;
+      }
+    });
+    document.addEventListener('origin:buyer-action',event=>{
+      if (!(event instanceof CustomEvent)) return;
+      if (event.detail === 'question-sheet-copy' || event.detail === 'question-sheet-print') countEvent(event.detail);
+    });
+  }
+</script>

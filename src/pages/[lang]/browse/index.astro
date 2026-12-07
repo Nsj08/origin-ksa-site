@@ -46,7 +46,7 @@ const products = (data as Product[]).map((product) => {
         <noscript><div class="family-links">
           {families.map((family) => <a class="touch-link" href={'#'+family}>{t(lang,'common.'+family)}</a>)}
         </div></noscript>
-        <a href={url('indicators.csv')} class="action secondary" download>{b('download')}</a>
+        <a href={url('indicators.csv')} class="action secondary" download data-origin-count="csv-download">{b('download')}</a>
       </div>
       {families.map((family) => <section class="section-block" id={family} data-family={family}>
         <h2>{t(lang,'common.'+family)}</h2>

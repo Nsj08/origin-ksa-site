@@ -122,7 +122,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
               {!list.items && list.source && <p><a href={list.source} rel="noopener noreferrer">{list.document || p('lcgpaLink')}</a></p>}
               <p>{list.document_date && <>{p('documentDate')}{' '}<bdi dir="ltr">{list.document_date}</bdi> · </>}{list.page && <>{p('documentPage')}{' '}<bdi>{list.page}</bdi> · </>}{list.checked && <>{common('checked')}{' '}<bdi dir="ltr">{list.checked}</bdi></>}</p>
             </> : <p>{p('listEvidence')}</p>}
-            <a class="touch-link" href={lcgpa} rel="noopener noreferrer">{p('lcgpaLink')}</a>
+            <a class="touch-link" href={lcgpa} rel="noopener noreferrer" data-origin-count="official-link">{p('lcgpaLink')}</a>
           </div>
         </Answer>
       </div>
@@ -140,7 +140,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
                   ? <a class="touch-link" href={href('maker/'+directoryByName.get(maker.name)+'/')}><bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi></a>
                   : <bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi>}</th>
               <td>{lang === 'ar' && maker.claim_ar ? maker.claim_ar : maker.claim}</td>
-              <td><a class="touch-link" href={maker.source} rel="noopener noreferrer">{common('source')}</a></td><td><bdi dir="ltr">{maker.checked}</bdi></td>
+              <td><a class="touch-link" href={maker.source} data-origin-count="maker-source" rel="noopener noreferrer">{common('source')}</a></td><td><bdi dir="ltr">{maker.checked}</bdi></td>
             </tr>)}</tbody>
           </table>
         </div></MakerTableWrapper> : <p>{p('makerPending')}</p>}
@@ -175,10 +175,10 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <section class="panel screen-only">
         <h2>{p('links')}</h2>
         <ul>
-          <li><a class="touch-link" href={lcgpa} rel="noopener noreferrer">{p('lcgpaLink')}</a><span class="small"> · {p('lcgpaInfo')}</span></li>
-          <li><a class="touch-link" href={`https://zatca.gov.sa/${lang}/RulesRegulations/Taxes/Pages/Integrated-Tarrifs.aspx`} rel="noopener noreferrer">{t(lang,'article.tariff')}</a><span class="small"> · {p('tariffHelp')}</span></li>
-          <li><a class="touch-link" href={madeInSaudi} rel="noopener noreferrer">{p('madeLink')}</a><span class="small"> · {p('madeInfo')}</span></li>
-          <li><a class="touch-link" href={product.source.url} rel="noopener noreferrer">{p('comtrade')}</a><span class="small"> · {p('comtradeInfo')}</span></li>
+          <li><a class="touch-link" href={lcgpa} rel="noopener noreferrer" data-origin-count="official-link">{p('lcgpaLink')}</a><span class="small"> · {p('lcgpaInfo')}</span></li>
+          <li><a class="touch-link" href={`https://zatca.gov.sa/${lang}/RulesRegulations/Taxes/Pages/Integrated-Tarrifs.aspx`} rel="noopener noreferrer" data-origin-count="official-link">{t(lang,'article.tariff')}</a><span class="small"> · {p('tariffHelp')}</span></li>
+          <li><a class="touch-link" href={madeInSaudi} rel="noopener noreferrer" data-origin-count="official-link">{p('madeLink')}</a><span class="small"> · {p('madeInfo')}</span></li>
+          <li><a class="touch-link" href={product.source.url} rel="noopener noreferrer" data-origin-count="official-link">{p('comtrade')}</a><span class="small"> · {p('comtradeInfo')}</span></li>
         </ul>
       </section>
       <section class="panel">

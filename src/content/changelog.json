@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-07",
+    "type": "measurement",
+    "text": {
+      "en": "Impact now separates figures calculated from project files from dated owner reports.",
+      "ar": "تعرض صفحة الأثر الأرقام المحسوبة من ملفات المشروع والنتائج المؤرخة التي يسجلها المالك."
+    }
+  },
+  {
+    "date": "2026-12-07",
     "type": "buyer-tools",
     "text": {
       "en": "Added supplier question sheets, sharing, optional feedback and values in Saudi riyals.",

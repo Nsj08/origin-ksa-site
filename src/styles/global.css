@@ -93,6 +93,9 @@ details[open] > summary { margin-block-end: 4px; }
 .hero .eyebrow { margin-block-end: 16px; }
 .hero-art { inline-size: 100%; border-radius: 4px; }
 .home-hero .hero { align-items: start; }
+.buyer-links { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-block-start: .35rem; }
+.buyer-links a { gap: .4rem; font-weight: 600; }
+@media (max-width: 410px) { .buyer-links { font-size: .9rem; column-gap: 1rem; } }
 .home-steps ol { counter-reset: home-step; list-style: none; }
 .home-steps li { counter-increment: home-step; }
 .home-steps li strong::before { content: counter(home-step) ". "; color: var(--accent); font-variant-numeric: tabular-nums; }

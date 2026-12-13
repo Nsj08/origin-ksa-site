@@ -26,7 +26,15 @@ const h = (key: string) => t(lang, `home.${key}`);
         <h1>{h('title')}</h1>
         <p class="lede">{h('intro')}</p>
         <Search lang={lang} examples />
-        <a class="touch-link" href={url(lang+'/compare/')}>{t(lang,'compare.title')}</a>
+        <div class="buyer-links">
+          <a class="touch-link" href={url(lang+'/compare/')}>{t(lang,'compare.title')}</a>
+          <a class="touch-link" href={url(lang+'/guide/')}>
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6Zm0 0v15"/>
+            </svg>
+            {t(lang,'common.guide')}
+          </a>
+        </div>
       </div>
       <img class="hero-art" src={url('pump-illustration.svg')} width="480" height="400" alt="" />
     </div>

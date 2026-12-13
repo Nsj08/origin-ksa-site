@@ -7,7 +7,7 @@ import arabic from '../../src/i18n/ar.json' with { type: 'json' };
 const issuesUrl = settings.publicRepositoryUrl
   ? settings.publicRepositoryUrl.replace(/\/$/, '') + '/issues' : '';
 const products = JSON.parse(readFileSync(new URL('../../src/data/products.json', import.meta.url), 'utf8')) as { hs6: string }[];
-const pages=['','compare/','product/848180/','browse/','methods/','questions/','glossary/','about/','impact/','changelog/','privacy/','terms/','404/'];
+const pages=['','guide/','compare/','product/848180/','browse/','methods/','questions/','glossary/','about/','impact/','changelog/','privacy/','terms/','404/'];
 for (const lang of ['en','ar']) {
   const copy = lang === 'ar' ? arabic : english;
   test(lang+' page types, viewport, keyboard and accessibility',async({page},info)=>{

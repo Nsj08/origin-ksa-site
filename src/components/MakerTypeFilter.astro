@@ -13,6 +13,7 @@ const {lang} = Astro.props as {lang: Language};
     </label>
   </div>
   <p role="status" data-no-maker-type hidden>{t(lang,'makerFilter.empty')}</p>
+  <p class="small" data-carry hidden>{t(lang,'makerFilter.carry')}</p>
   <slot />
 </origin-maker-type>
 <script>
@@ -21,6 +22,7 @@ const {lang} = Astro.props as {lang: Language};
       const controls = this.querySelector<HTMLElement>('.metric-controls')!;
       const select = controls.querySelector('select')!;
       const notice = this.querySelector<HTMLElement>('[data-no-maker-type]')!;
+      const carry = this.querySelector<HTMLElement>('[data-carry]')!;
       const table = this.querySelector<HTMLElement>('.table-scroll')!;
       const rows = [...table.querySelectorAll<HTMLElement>('[data-maker-types]')];
       const actions = [...document.querySelectorAll<HTMLAnchorElement>('[data-compare-link], [data-sheet-link]')];
@@ -33,6 +35,7 @@ const {lang} = Astro.props as {lang: Language};
         }
         table.hidden = rows.every(row=>row.hidden);
         notice.hidden = !table.hidden;
+        carry.hidden = !select.value;
       }
       controls.hidden = false;
       select.addEventListener('change',filter);

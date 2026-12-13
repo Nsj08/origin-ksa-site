@@ -1,10 +1,12 @@
 import { cleanReference, followUp, needsDetail, type Quote, type DocumentKey } from './quotation';
 
-type Draft = { quotes: Quote[]; tender: boolean; required: string; output?: string };
+type Draft = { example?: boolean; quotes: Quote[]; tender: boolean; required: string; output?: string };
 const get = <T extends HTMLElement = HTMLElement>(node: ParentNode, selector: string) => node.querySelector<T>(selector)!;
 
 function start(doc: Document, draft?: Draft) {
   const root = get(doc, '[data-compare]');
+  const example = get(root, '[data-example]');
+  example.hidden = !draft?.example;
   const tender = get<HTMLInputElement>(root, '[data-tender]');
   const language = get<HTMLSelectElement>(root, '[data-output]');
   const required = get<HTMLSelectElement>(root, '[data-required]');
@@ -117,6 +119,7 @@ function start(doc: Document, draft?: Draft) {
   tender.addEventListener('change',update);
   language.addEventListener('change',()=>{ explicitOutput = language.value; update(); });
   get(root,'[data-clear]').addEventListener('click',()=>{
+    example.hidden = true;
     cards.forEach(card=>card.clear());
     tender.checked = false;
     required.value = '';
@@ -133,11 +136,20 @@ function start(doc: Document, draft?: Draft) {
   update();
   get(root,'[data-paper]').hidden = true;
   get(root,'[data-live]').hidden = false;
-  return () => ({quotes:cards.map(card=>card.read()), tender:tender.checked, required:required.value, output:explicitOutput});
+  return () => ({example:!example.hidden, quotes:cards.map(card=>card.read()), tender:tender.checked, required:required.value, output:explicitOutput});
 }
 
 // Load only the other static translation. Never put drafts into URLs, history or storage.
-let readDraft = start(document);
+// The guide can start a fixed example. Never accept references or document flags from a link.
+function guideExample(): Draft | undefined {
+  if (location.search !== '?example=valves') return;
+  history.replaceState(null, '', location.pathname);
+  return {
+    example: true, required: 'gate', tender: false,
+    quotes: ['gate','ball'].map(type => ({type, reference:'', received:[]})),
+  };
+}
+let readDraft = start(document, guideExample());
 let turn = 0;
 async function translate(destination: URL, push: boolean) {
   const current = ++turn;

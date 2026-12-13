@@ -49,10 +49,19 @@ for (const lang of ['en','ar'] as const) {
     expect(draftB).not.toContain(marker);
     await second.getByRole('button',{name:words['compare.copy']}).click();
     await expect.poll(()=>copies).toEqual([draftB]);
+    const required=page.locator('[data-required]');
+    await required.selectOption('gate');
+    await expect(first.locator('[data-mismatch]')).toBeHidden();
+    await expect(second.locator('[data-mismatch]')).toBeVisible();
+    expect(await first.locator('textarea').inputValue()).toBe(draftA);
+    const revised=await second.locator('textarea').inputValue();
+    expect(revised).toContain(words['compare.requote'].replace('{type}',words['compare.gate']));
+    expect(revised).toContain('B-32');
+    expect(revised).not.toContain('G-15');
     await page.locator('[data-output]').selectOption(other);
     expect(await second.locator('textarea').inputValue()).toContain(opposite['compare.ball']);
     await page.locator('[data-tender]').check();
-    expect(await second.locator('textarea').inputValue()).toContain(opposite['compare.tender']);
+    expect(await second.locator('textarea').inputValue()).toContain(opposite['compare.newTender']);
     await page.locator('.language-switch').click();
     await expect(page.locator('html')).toHaveAttribute('lang',other);
     await expect(page).toHaveURL('/'+other+'/compare/');
@@ -64,6 +73,9 @@ for (const lang of ['en','ar'] as const) {
     await expect(second.locator('[data-ref]')).toHaveValue('B-32');
     await expect(page.locator('[data-output]')).toHaveValue(other);
     expect(await second.locator('textarea').inputValue()).toContain(opposite['compare.ball']);
+    await expect(required).toHaveValue('gate');
+    await required.selectOption('');
+    expect(await second.locator('textarea').inputValue()).toContain(opposite['compare.tender']);
     await page.locator('[data-output]').selectOption(lang);
     await page.locator('[data-print]').click();
     await expect(page.locator('html')).toHaveAttribute('data-printed','called');
@@ -196,10 +208,13 @@ test('both filled comparisons print on one A4 page',async({page},info)=>{
     await page.goto('/'+lang+'/compare/');
     await example(page);
     await page.locator('[data-tender]').check();
-    await page.emulateMedia({media:'print'});
-    await page.evaluate(()=>document.fonts.ready);
-    const pdf=await page.pdf({format:'A4',preferCSSPageSize:true});
-    expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
-    await page.emulateMedia({media:'screen'});
+    for(const requirement of ['', 'gate']){
+      await page.locator('[data-required]').selectOption(requirement);
+      await page.emulateMedia({media:'print'});
+      await page.evaluate(()=>document.fonts.ready);
+      const pdf=await page.pdf({format:'A4',preferCSSPageSize:true});
+      expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+      await page.emulateMedia({media:'screen'});
+    }
   }
 });

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../components/Layout.astro';
 import Status from '../../../components/Status.astro';
+import { makers } from '../../../lib/makers';
 import data from '../../../data/products.json';
 import { url } from '../../../lib/site';
 import { languages, listLabel, namedPartners, number, tableShare, t, type Language, type Product } from '../../../lib/ui';
@@ -17,7 +18,9 @@ const products = (data as Product[]).map((product) => {
   const latest = product.years.at(-1);
   const supplier = latest && namedPartners(latest)[0];
   const risk = latest?.risk ?? null;
-  return { product, latest, supplier, risk, listKey: listLabel(product) };
+  const covered = makers.filter(m=>m.groups.length===1 && m.groups[0]===product.hs6 && m.activity==='manufactures');
+  const types = [...new Set(covered.flatMap(m=>m.productTypes.map(type=>type[lang])))].join(' · ');
+  return { product, types, latest, supplier, risk, listKey: listLabel(product) };
 }).sort((a,b) => a.product.name[lang].localeCompare(b.product.name[lang], lang));
 ---
 <Layout lang={lang} path="browse/" title={b('title')} description={b('intro')}>
@@ -54,7 +57,7 @@ const products = (data as Product[]).map((product) => {
           <table role="table" aria-label={t(lang,'common.'+family)}>
             <thead role="rowgroup"><tr role="row">{headings.map((label) => <th role="columnheader" scope="col">{label}</th>)}</tr></thead>
             <tbody role="rowgroup" data-sorted>
-              {products.filter(({product}) => product.family === family).map(({product, latest, supplier, risk, listKey}) => <tr
+              {products.filter(({product}) => product.family === family).map(({product, types, latest, supplier, risk, listKey}) => <tr
                 role="row" data-code={product.hs6} data-risk={risk ?? ''} data-share={supplier?.share ?? -1}
               >
                 <th role="rowheader" scope="row">
@@ -62,7 +65,7 @@ const products = (data as Product[]).map((product) => {
                   <bdi class="source-note">{product.hs6}</bdi>
                 </th>
                 <td role="cell"><span class="browse-cell-label" aria-hidden="true">{b('makers')}</span>{product.makers.length
-                  ? <><bdi>{number(product.makers.length,lang)}</bdi> · {p('makerCount')}</>
+                  ? <><bdi>{number(product.makers.length,lang)}</bdi> · {p('makerCount')}<br /><span class="source-note">{types || p('groupOnly')} · {p('checkModel')}</span></>
                   : p('makerPending')}</td>
                 <td role="cell"><span class="browse-cell-label" aria-hidden="true">{b('supplier')}</span>{supplier && latest ? <>
                   <bdi>{supplier.name[lang]}</bdi> · <bdi>{tableShare(supplier.share,lang)}</bdi>

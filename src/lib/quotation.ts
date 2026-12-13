@@ -9,7 +9,7 @@ export const needsDetail = (type: string) => ['unknown','actuator','uncertain'].
 export const cleanReference = (value: string) => value.replace(/[\u0000-\u001f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu,'').trim();
 
 // No score: receipt changes only the next request. Neither a check nor a name is proof.
-export function followUp(quote: Quote, item: string, tender: boolean, words: Record<string,string>) {
+export function followUp(quote: Quote, item: string, tender: boolean, words: Record<string,string>, replacement?: string) {
   const {type, received} = quote;
   const reminder = ({
     unknown: 'askUnknown', actuator:'askActuator', uncertain:'askUncertain',
@@ -17,6 +17,14 @@ export function followUp(quote: Quote, item: string, tender: boolean, words: Rec
   } as Record<string,string>)[type] ?? (/^\d{6}$/.test(type) ? 'askGroup' : undefined);
   const reference = cleanReference(quote.reference);
   const lines = [words.hello, item + (reference ? ' · \u2068' + reference + '\u2069' : '')];
+  if (replacement) {
+    lines.push(words.requote.replace('{type}',replacement),words.newModel);
+    if (tender) lines.push(words.newTender);
+    return lines.join('\n');
+  }
+  if (needsDetail(type) && reminder) {
+    return [words.clarify, reference && '\u2068' + reference + '\u2069', words[reminder]].filter(Boolean).join('\n');
+  }
   if (reminder) lines.push(words[reminder]);
   if (!needsDetail(type)) {
     const request = (keys: DocumentKey[], label: string) => {

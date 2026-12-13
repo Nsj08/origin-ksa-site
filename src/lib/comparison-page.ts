@@ -1,12 +1,14 @@
 import { cleanReference, followUp, needsDetail, type Quote, type DocumentKey } from './quotation';
 
-type Draft = { quotes: Quote[]; tender: boolean; output?: string };
+type Draft = { quotes: Quote[]; tender: boolean; required: string; output?: string };
 const get = <T extends HTMLElement = HTMLElement>(node: ParentNode, selector: string) => node.querySelector<T>(selector)!;
 
 function start(doc: Document, draft?: Draft) {
   const root = get(doc, '[data-compare]');
   const tender = get<HTMLInputElement>(root, '[data-tender]');
   const language = get<HTMLSelectElement>(root, '[data-output]');
+  const required = get<HTMLSelectElement>(root, '[data-required]');
+  required.value = draft?.required ?? '';
   let explicitOutput = draft?.output;
   language.value = explicitOutput ?? doc.documentElement.lang;
   const messages = JSON.parse(root.dataset.messages!) as Record<string,Record<string,string>>;
@@ -36,6 +38,9 @@ function start(doc: Document, draft?: Draft) {
       const generic = /^\d{6}$/.test(value);
       const code = generic ? value : value === 'check' ? '848130'
         : ['gate','ball','globe','butterfly'].includes(value) ? '848180' : '';
+      const mismatch = !!required.value && required.value !== value
+        && [...required.options].some(option=>option.value===value);
+      get(card,'[data-mismatch]').hidden = !mismatch;
       get(card,'[data-item]').textContent = choice.text;
       get(card,'[data-print-ref]').textContent = cleanReference(quote.reference);
       get(card,'[data-group]').textContent = code ? ' · HS6 ' + code : '';
@@ -58,9 +63,11 @@ function start(doc: Document, draft?: Draft) {
       const status = get(card,'[data-remaining]');
       const list = get(card,'[data-list]');
       list.textContent = arrived.map(box=>box.parentElement!.textContent!.trim()).join(' · ') || list.dataset.none!;
-      status.textContent = left ? status.dataset.title + ' · ' + left : status.dataset.complete!;
+      const heading = mismatch ? status.dataset.original : status.dataset.title;
+      status.textContent = left ? heading + ' · ' + left : status.dataset.complete!;
       const lang = language.value;
-      const text = followUp(quote,choice.dataset[lang]!,tender.checked,messages[lang]);
+      const alternative = mismatch ? required.selectedOptions[0].dataset[lang] : undefined;
+      const text = followUp(quote,choice.dataset[lang]!,tender.checked,messages[lang],alternative);
       for (const output of [area,get(card,'[data-print-text]')]) {
         output.lang = lang;
         output.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -106,11 +113,13 @@ function start(doc: Document, draft?: Draft) {
     get(root,'[data-same]').hidden = !reference || reference !== cleanReference(b.reference);
     get(root,'[data-different]').hidden = a.type === b.type || [a,b].some(q=>/^\d{6}$/.test(q.type)) || needsDetail(a.type) || needsDetail(b.type);
   }
+  required.addEventListener('change',update);
   tender.addEventListener('change',update);
   language.addEventListener('change',()=>{ explicitOutput = language.value; update(); });
   get(root,'[data-clear]').addEventListener('click',()=>{
     cards.forEach(card=>card.clear());
     tender.checked = false;
+    required.value = '';
     explicitOutput = undefined;
     language.value = document.documentElement.lang;
     update();
@@ -124,7 +133,7 @@ function start(doc: Document, draft?: Draft) {
   update();
   get(root,'[data-paper]').hidden = true;
   get(root,'[data-live]').hidden = false;
-  return () => ({quotes:cards.map(card=>card.read()), tender:tender.checked, output:explicitOutput});
+  return () => ({quotes:cards.map(card=>card.read()), tender:tender.checked, required:required.value, output:explicitOutput});
 }
 
 // Load only the other static translation. Never put drafts into URLs, history or storage.

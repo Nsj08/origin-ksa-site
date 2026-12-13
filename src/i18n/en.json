@@ -539,5 +539,13 @@
   "compare.langError": "The other page could not load. Your entries are still here. You can change the message language above.",
   "compare.paper": "For each quote, write down the model, check the source for the type and mark the documents you have. Use the supplier sheet for a ready-to-copy request.",
   "compare.same": "Both quotes use the same reference. Check that you are comparing the intended items.",
-  "compare.different": "Different types. Confirm that the proposed alternative meets your specification before comparing documents."
+  "compare.different": "Different types. Confirm that the proposed alternative meets your specification before comparing documents.",
+  "compare.required": "Required valve type (optional)",
+  "compare.any": "No type specified",
+  "compare.mismatch": "The offered type differs from the required valve. The checks below apply only to the original offer. Request a revised quotation.",
+  "compare.requote": "Please send a revised quotation for the required type — {type}.",
+  "compare.newModel": "For the new model, please send the datasheet, factory name and address. If it is Saudi-made, include the industrial licence and a document linking that model to the factory.",
+  "compare.clarify": "Hello, could you clarify the item before we request a quotation?",
+  "compare.newTender": "Please also provide the proof of origin required for the tender.",
+  "compare.original": "Outstanding for original offer"
 }

@@ -18,7 +18,7 @@ const types = ['unknown', ...Object.keys(valveTypes), 'check','dosing','actuator
 const sources = makers.filter(m => m.groups.length === 1 && m.groups[0] === '848180' && m.activity === 'manufactures')
   .map(m => ({...m, types: matchingValveTypes(m.productTypes)})).filter(m => m.types.length);
 const messages = Object.fromEntries(languages.map(locale => [locale, Object.fromEntries(
-  [...documents,'hello','request','ifSaudi','complete','askUnknown','askActuator','askUncertain','askSeal','askDosing','askGroup']
+  [...documents,'hello','request','ifSaudi','complete','askUnknown','askActuator','askUncertain','askSeal','askDosing','askGroup','requote','newModel','newTender','clarify']
     .map(key => [key,t(locale,'compare.'+key)]))]));
 const href = (sub:string) => url(lang + '/' + sub);
 ---
@@ -42,6 +42,12 @@ const href = (sub:string) => url(lang + '/' + sub);
     </div>
     <div data-live hidden>
       <div class="compare-tools screen-only">
+        <label>{c('required')}
+          <select data-required autocomplete="off">
+            <option value="">{c('any')}</option>
+            {[...Object.keys(valveTypes),'check'].map(type=><option value={type} data-en={t('en','compare.'+type)} data-ar={t('ar','compare.'+type)}>{c(type)}</option>)}
+          </select>
+        </label>
         <label><input type="checkbox" data-tender /> {t(lang,'sheet.forTender')}</label>
         <label>{c('language')}
           <select data-output>
@@ -77,6 +83,7 @@ const href = (sub:string) => url(lang + '/' + sub);
           </div>
           <p class="print-only"><strong data-item></strong> · <bdi data-print-ref></bdi></p>
           <div class="quote-source" aria-live="polite">
+            <p class="mismatch" data-mismatch hidden><strong>{c('mismatch')}</strong></p>
             <p data-note="unknown">{c('unknownNote')}</p>
             <p data-note="actuator" hidden>{c('actuatorNote')}</p>
             <p data-note="uncertain" hidden>{t(lang,'search.clarifyPart')}</p>
@@ -102,7 +109,7 @@ const href = (sub:string) => url(lang + '/' + sub);
               {documents.map(key => <label><input type="checkbox" data-doc={key}/>{c(key)}</label>)}
             </fieldset>
             <p class="print-only">{c('received')} · <span data-list data-none={c('none')}></span></p>
-            <p class="remaining" role="status" data-remaining data-title={c('open')} data-complete={c('verify')}></p>
+            <p class="remaining" role="status" data-remaining data-title={c('open')} data-original={c('original')} data-complete={c('verify')}></p>
           </div>
           <h3 id={'follow-'+id}>{c('draft')}</h3>
           <textarea readonly rows="7" class="screen-only" aria-labelledby={'quote-'+id+' follow-'+id}></textarea>

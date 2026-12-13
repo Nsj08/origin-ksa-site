@@ -25,7 +25,9 @@ const {lang} = Astro.props as {lang: Language};
       const rows = [...table.querySelectorAll<HTMLElement>('[data-maker-types]')];
       const actions = [...document.querySelectorAll<HTMLAnchorElement>('[data-compare-link], [data-sheet-link]')];
       function filter() {
-        for (const action of actions) action.hash = select.value;
+        // Keep the authored root-relative path when adding a fixed type hint.
+        const hint = select.value ? '#' + encodeURIComponent(select.value) : '';
+        for (const action of actions) action.setAttribute('href', action.pathname + hint);
         for (const row of rows) {
           row.hidden = Boolean(select.value && !row.dataset.makerTypes?.split(' ').includes(select.value));
         }

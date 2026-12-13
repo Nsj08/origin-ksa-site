@@ -156,7 +156,8 @@ const scope = profile ? matchingValveTypes(profile.productTypes) : [];
       if (reference) lines.push(message.dataset.reference + ' — \u2068' + reference + '\u2069');
       if (size && item) lines.push('',dimension ? size.dataset.sized : size.dataset.typed, size.dataset.origin);
       else lines.push('', message.dataset.body);
-      compare.hash = type?.value || (size?.dataset.check ? 'check' : '');
+      const hint = type?.value || (size?.dataset.check ? 'check' : '');
+      compare.setAttribute('href', compare.pathname + (hint ? '#' + encodeURIComponent(hint) : ''));
       if (scope && pending) {
         scope.hidden = Boolean(type?.value && !scope.dataset.scope!.split(' ').includes(type.value));
         pending.hidden = !scope.hidden;

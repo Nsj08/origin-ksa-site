@@ -80,7 +80,7 @@ const href = (path: string) => url(lang + '/' + path);
   .walkthrough { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); align-items: start; gap: clamp(20px,5vw,64px); }
   .steps { list-style: none; margin: 0; padding: 0; }
   .steps li { display: flex; gap: 1rem; border-block-start: 1px solid var(--rule); padding-block: 1rem; }
-  .step-num { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; direction: ltr; }
+  .step-num { flex: none; align-self: flex-start; white-space: nowrap; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; direction: ltr; }
   .steps p { margin-block-end: .45rem; }
   .steps p:last-child, .numbers p { margin: 0; }
   aside { padding: clamp(18px,2.35vw,32px); background: var(--wash); border-block-start: 4px solid var(--accent); }

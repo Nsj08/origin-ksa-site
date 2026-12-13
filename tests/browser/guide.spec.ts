@@ -18,6 +18,12 @@ for (const lang of ['en','ar'] as const) {
     await expect(page).toHaveURL('/'+lang+'/guide/');
     await expect(page.locator('h1')).toHaveText(copy['guide.title']);
     await expect(page.locator('main ol li')).toHaveCount(4);
+    await page.evaluate(()=>document.fonts.ready);
+    const numbers = page.locator('.step-num');
+    await expect(numbers).toHaveText(['01','02','03','04']);
+    expect(await numbers.evaluateAll(items=>items.every(el=>
+      el.getBoundingClientRect().height <= parseFloat(getComputedStyle(el).lineHeight) + 1
+    ))).toBe(true);
     await page.locator('[data-guide-print]').click();
     await expect(page.locator('html')).toHaveAttribute('data-printed','yes');
     await page.locator('.language-switch').click();

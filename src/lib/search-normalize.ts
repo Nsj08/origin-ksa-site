@@ -17,10 +17,13 @@ export function normalize(value: string): string {
 }
 
 const sizeValue = String.raw`(?:\d+(?:\s*[- ]\s*\d+)?\s*[/⁄]\s*\d+|\d+(?:[.,٫]\d+)?)`;
-const sizeUnit = String.raw`(?:millimetres?|millimeters?|mm|inches|inch|in|ملم|مم|بوصه|بوصات)`;
+const sizeUnit = String.raw`(?:millimetres?|millimeters?|mm|inches|inch|in|ملم|مم|بوصه|بوصات|انش|انشات)`;
 // NFKC folds the inch symbol (double prime) into two single primes.
 const inchMark = String.raw`(?:["“”]|′′)`;
-const size = new RegExp(String.raw`(^|[^\p{L}\p{N}])${sizeValue}\s*(?:${sizeUnit}|${inchMark})(?=[^\p{L}\p{N}]|$)`, 'gu');
+// Keep worded dimensions bounded. A number without its unit may be part of a model or a customs code.
+const inchWords = String.raw`(?:(?:one|two|three|four|six|eight|ten|twelve)[\s‐‑-]+inch(?:es)?|ب?(?:بوصتين|بوصتان|انشين|انشان))`;
+const measure = String.raw`(?:${sizeValue}\s*(?:[‐‑-]\s*)?(?:${sizeUnit}|${inchMark})|${inchWords})`;
+const size = new RegExp(String.raw`(^|[^\p{L}\p{N}])(?:(?:ب?مقاس|size)\s+)?${measure}(?=[^\p{L}\p{N}]|$)`, 'gu');
 
 export function normalizeSearchQuery(value: string): string {
   return normalizeSeparators(normalizeCharacters(value).trim().replace(size, '$1'));

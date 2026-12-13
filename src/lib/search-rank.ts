@@ -24,24 +24,48 @@ const tradeWords = new Map([
 const tokens = (query: string) => query.split(' ').filter(token=>token && !filler.has(token))
   .map(token=>tradeWords.get(token) ?? token);
 
+// Provisional trade names map to existing catalogue hints, never to a tariff decision.
+const buyerPhrases = new Map([
+  ...['بلف عدم رجوع', 'بلف عدم الرجوع', 'محبس عدم الرجوع', 'صمام عدم الرجوع']
+    .map(term => [normalize(term), normalize('صمام عدم رجوع')] as const),
+  ...['مضخة جرعات', 'طرمبة جرعات', 'طرمبة حقن']
+    .map(term => [normalize(term), normalize('مضخة حقن')] as const),
+]);
+
 export const prepareSearchQuery = (value: string) => {
-  const query = normalizeSearchQuery(value);
+  const normalized = normalizeSearchQuery(value);
+  const query = buyerPhrases.get(normalized) ?? normalized;
   const words = tokens(query);
-  return {query, words, ambiguous: isGenericWaterPump(query)};
+  return {query, words, ambiguous: isGenericWaterPump(query), guidance: searchGuidance(words)};
 };
 
 const actuatorQueries = new Set([
   'actuator', 'actuators', 'مشغّل', 'المشغّل', 'مشغّلات', 'المشغّلات',
+  'electric actuator', 'pneumatic actuator', 'مشغّل كهربائي', 'مشغّل هوائي',
 ].map(normalize));
 const mechanicalSealQueries = new Set([
   'mechanical seal', 'mechanical seals', 'مانع تسرّب ميكانيكي',
   'مانع التسرب الميكانيكي', 'ختم ميكانيكي', 'الختم الميكانيكي', 'ميكانيكال سيل',
 ].map(normalize));
 
+const replacementWords = new Set(['replacement', 'spare', 'بديل', 'بديلة', 'احتياطي', 'غيار'].map(normalize));
+const sealWords = new Set(['seal', 'seals', 'سيل', 'السيل', 'تسرب', 'التسرب'].map(normalize));
+
+function searchGuidance(words: string[]) {
+  const part = words.filter(word => !replacementWords.has(word)).join(' ');
+  if (actuatorQueries.has(part)) return 'actuator';
+  // A pump mentioned alongside a seal, or a seal without a type, needs clarification.
+  // Keep the scope explanation for an explicit mechanical seal on its own.
+  if (mechanicalSealQueries.has(part)) return 'seal';
+  if (words.some(word => sealWords.has(word))
+      || [...mechanicalSealQueries].some(term => (' '+part+' ').includes(' '+term+' '))) return 'uncertain';
+  return 'unknown';
+}
+
 export function searchOutcome(prepared: ReturnType<typeof prepareSearchQuery>, matches: SearchEntry[]) {
   if (matches.length) return 'ranked';
-  if (actuatorQueries.has(prepared.query)) return 'clarify';
-  if (mechanicalSealQueries.has(prepared.query)) return 'out_of_scope';
+  if (prepared.guidance === 'seal') return 'out_of_scope';
+  if (prepared.guidance === 'actuator' || prepared.guidance === 'uncertain') return 'clarify';
   return 'no_match';
 }
 
@@ -72,8 +96,8 @@ export function createSearch(entries: SearchEntry[]) {
   const makers = entries.filter((entry): entry is MakerEntry => entry.kind === 'maker');
   const searchable = products.map(item=>({item,words:new Set(tokens(item.normalized))}));
   const fuse = new Fuse(products, {keys:['normalized'],threshold:.36,ignoreLocation:true});
-  return ({query,words,ambiguous}: ReturnType<typeof prepareSearchQuery>): SearchEntry[] => {
-    if (!words.length) return [];
+  return ({query,words,ambiguous,guidance}: ReturnType<typeof prepareSearchQuery>): SearchEntry[] => {
+    if (!words.length || guidance !== 'unknown') return [];
     if (ambiguous) {
       return products.filter(item=>item.hs6==='841370' && !item.isAlias && item.term === '841370').slice(0,1);
     }

@@ -14,6 +14,7 @@
         "title": "Supplier enquiries and buyer sessions",
         "body": [
           "If you enter a model or quotation reference, your browser puts it in your draft enquiry. Origin KSA receives no copy. Copying places the draft on your device’s clipboard. Printing passes it to the printer or PDF destination you choose.",
+          "The comparison uses short references and check marks in this page’s memory. Changing language keeps the entries. Reloading or clearing the comparison removes them. The printed comparison includes both offers. Copy each supplier’s message separately.",
           "During a moderated buyer test, the moderator asks permission to record outcomes and times and asks separately about sharing anonymous totals. The Impact page can publish reviewed totals. Session codes, individual answers and notes stay with the moderator."
         ]
       },
@@ -48,6 +49,7 @@
         "title": "الاستفسارات الموجّهة للمورّدين وتجارب المشترين",
         "body": [
           "إذا أدخلت رقم طراز أو مرجع عرض سعر، يضيفه متصفحك إلى مسودة استفسارك. ولا تصل إلى «منشأ» نسخة من المسودة. يمكنك نسخها إلى حافظة جهازك، أو طباعتها على الطابعة التي تختارها، أو حفظها بصيغة PDF من نافذة الطباعة.",
+          "تبقى مراجع العرضين وعلامات الاستلام في ذاكرة الصفحة عند تبديل اللغة. تُحذف عند إعادة تحميل الصفحة أو مسح العرضين. تتضمّن المقارنة المطبوعة بيانات العرضين، فانسخ رسالة كل مورّد على حدة.",
           "عند تجربة الموقع مع مشرف، يطلب إذنك لتدوين نتائج المهام والوقت الذي استغرقته، ثم يسألك إن كنت توافق على إدراج نتائجك ضمن أرقام إجمالية من دون اسمك. قد ننشر هذه الأرقام في صفحة الأثر بعد مراجعتها. وتبقى رموز الجلسات والإجابات الفردية والملاحظات لدى المشرف."
         ]
       },

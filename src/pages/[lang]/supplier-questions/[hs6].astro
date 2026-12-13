@@ -1,4 +1,6 @@
 ---
+import { valveTypes, matchingValveTypes } from '../../../lib/valve-types';
+import { makers } from '../../../lib/makers';
 import Layout from '../../../components/Layout.astro';
 import guidance from '../../../content/guidance.json';
 import products from '../../../data/products.json';
@@ -23,10 +25,13 @@ const messageLead = sheet('messageLead').replace('{group}', product.name[lang]).
 const requestBody = [sheet(specKey), sheet('askOrigin')].join('\n');
 const baseMessage = messageLead + '\n\n' + requestBody;
 const maker = product.makers[0];
+const profile = makers.find(m=>m.groups.length===1 && m.groups[0]===product.hs6 && m.name.en===maker?.name);
+const scope = profile ? matchingValveTypes(profile.productTypes) : [];
 ---
 <Layout lang={lang} path={path} title={sheet('title') + ' · ' + product.name[lang]} description={sheet('exactModel')}>
   <article class="wrap reading-page supplier-sheet" data-question-sheet>
     <a class="touch-link screen-only" href={url(productPath)}>{sheet('back')}</a>
+    <a class="touch-link screen-only" data-compare-link href={url(lang+'/compare/')}>{t(lang,'compare.title')}</a>
     <header>
       <h1>{sheet('title')}</h1>
       <p class="lede">{product.name[lang]} · <bdi>{product.hs6}</bdi></p>
@@ -35,6 +40,17 @@ const maker = product.makers[0];
     <section class="request" aria-labelledby="supplier-request-title">
       <h2 id="supplier-request-title">{sheet('messageLabel')}</h2>
       <div class="reference-controls screen-only" data-sheet-controls hidden>
+        {product.hs6==='848180' && <label>{sheet('valveType')}
+          <select data-kind>
+            <option value="">{sheet('typePrompt')}</option>
+            {Object.keys(valveTypes).map(kind => <option value={kind}>{t(lang,'compare.'+kind)}</option>)}
+          </select>
+        </label>}
+        {specKey==='askValve' && <label>{sheet('size')}
+          <input type="text" maxlength="24" dir="auto" autocomplete="off" data-size data-label={sheet('sizeLead')}
+            data-sized={sheet('askSized')} data-typed={sheet('askTyped')} data-intro={sheet('typeLead')}
+            data-origin={sheet('askOrigin')} data-check={product.hs6==='848130' ? t(lang,'compare.check') : undefined} />
+        </label>}
         <label for="model-reference">{sheet('modelLabel')}</label>
         <input type="text" id="model-reference" maxlength="96" autocomplete="off" dir="auto" aria-describedby="reference-privacy">
         <p class="small" id="reference-privacy">{sheet('localOnly')}</p>
@@ -51,14 +67,15 @@ const maker = product.makers[0];
     </section>
     <section class="source-summary" aria-labelledby="sheet-evidence">
       <h2 id="sheet-evidence">{sheet('evidenceTitle')}</h2>
-      {maker ? <>
+      {maker ? <div data-scope={scope.join(' ')}>
         <p><strong><bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi></strong></p>
         <p>{lang === 'ar' && maker.claim_ar ? maker.claim_ar : maker.claim}</p>
         <p class="source-note"><a href={maker.source} rel="noopener noreferrer" data-origin-count="maker-source">{sheet('makerSource')}</a>
           {' · '}{t(lang,'common.checked')}{' '}<time datetime={maker.checked}><bdi>{maker.checked}</bdi></time></p>
         <p>{sheet(product.hs6 === '848180' ? 'broadValveLimit' : 'evidenceLimit')}</p>
         {product.makers.length > 1 && <a class="touch-link" href={url(productPath) + '#makers'}>{sheet('moreEvidence')}</a>}
-      </> : <p>{sheet('noEvidence')}</p>}
+      </div> : <p>{sheet('noEvidence')}</p>}
+      {maker && <p hidden data-uncovered>{t(lang,'compare.uncovered')}</p>}
     </section>
     <section aria-labelledby="sheet-checklist">
       <h2 id="sheet-checklist">{sheet('checklist')}</h2>
@@ -69,6 +86,9 @@ const maker = product.makers[0];
   </article>
 </Layout>
 <style>
+  .supplier-sheet > a { margin-inline-end: 1.25rem; }
+  .reference-controls select { display:block; margin-block: 0.25rem .75rem; padding: 0 .5rem; background:var(--white); border:1px solid var(--control); width:100%; }
+  .reference-controls label input { font-weight:400; }
   .request {
     margin-block: 1.7rem;
     padding: clamp(1rem, 3vw, 1.5rem);
@@ -107,6 +127,7 @@ const maker = product.makers[0];
   }
 </style>
 <script>
+  import { cleanReference } from '../../../lib/quotation';
   const tools = document.querySelector<HTMLElement>('[data-question-sheet]');
   if (tools) {
     const copy = tools.querySelector<HTMLButtonElement>('[data-question-sheet-copy]')!;
@@ -119,16 +140,34 @@ const maker = product.makers[0];
     const sendAction = (detail: 'question-sheet-copy' | 'question-sheet-print') => {
       tools.dispatchEvent(new CustomEvent('origin:buyer-action', { detail, bubbles: true }));
     };
+    const size = tools.querySelector<HTMLInputElement>('[data-size]');
+    const type = tools.querySelector<HTMLSelectElement>('[data-kind]');
+    const scope = tools.querySelector<HTMLElement>('[data-scope]');
+    const pending = tools.querySelector<HTMLElement>('[data-uncovered]');
+    const compare = tools.querySelector<HTMLAnchorElement>('[data-compare-link]')!;
+    if (type && [...type.options].some(o=>o.value===location.hash.slice(1))) type.value = location.hash.slice(1);
     function updateRequest() {
-      const reference = model.value.trim();
-      const lines = [message.dataset.lead];
-      if (reference) lines.push(message.dataset.reference + ' — ' + reference);
-      lines.push('', message.dataset.body);
+      const reference = cleanReference(model.value);
+      const dimension = cleanReference(size?.value || '');
+      const item = type?.value ? type.selectedOptions[0].text : size?.dataset.check;
+      const lines = [item ? size!.dataset.intro : message.dataset.lead];
+      if (item) lines.push(item);
+      if (dimension) lines.push(size!.dataset.label + ' — \u2068' + dimension + '\u2069');
+      if (reference) lines.push(message.dataset.reference + ' — \u2068' + reference + '\u2069');
+      if (size && item) lines.push('',dimension ? size.dataset.sized : size.dataset.typed, size.dataset.origin);
+      else lines.push('', message.dataset.body);
+      compare.hash = type?.value || (size?.dataset.check ? 'check' : '');
+      if (scope && pending) {
+        scope.hidden = Boolean(type?.value && !scope.dataset.scope!.split(' ').includes(type.value));
+        pending.hidden = !scope.hidden;
+      }
       if (tender.checked) lines.push(message.dataset.tender);
       message.value = lines.join('\n');
       printMessage.textContent = message.value;
       status.textContent = '';
     }
+    size?.addEventListener('input',updateRequest);
+    type?.addEventListener('change',updateRequest);
     model.addEventListener('input', updateRequest);
     tender.addEventListener('change', updateRequest);
     updateRequest();

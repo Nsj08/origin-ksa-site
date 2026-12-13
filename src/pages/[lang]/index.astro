@@ -26,6 +26,7 @@ const h = (key: string) => t(lang, `home.${key}`);
         <h1>{h('title')}</h1>
         <p class="lede">{h('intro')}</p>
         <Search lang={lang} examples />
+        <a class="touch-link" href={url(lang+'/compare/')}>{t(lang,'compare.title')}</a>
       </div>
       <img class="hero-art" src={url('pump-illustration.svg')} width="480" height="400" alt="" />
     </div>

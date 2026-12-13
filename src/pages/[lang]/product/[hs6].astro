@@ -46,6 +46,7 @@ const approvedMakers = product.makers;
 const makerTypes = new Map(searchMakers([product]).filter(maker=>maker.groups.includes(product.hs6))
   .map(maker=>[maker.name.en,matchingValveTypes(maker.productTypes).join(' ')]));
 const filterMakers = product.hs6 === '848180' && approvedMakers.length > 0;
+const knownTypes = [...new Set(approvedMakers.flatMap(maker => (makerTypes.get(maker.name) || '').split(' ').filter(Boolean)))];
 const MakerTableWrapper = filterMakers ? MakerTypeFilter : Fragment;
 
 const list = product.lcgpa;
@@ -89,13 +90,13 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <h1 itemprop={hasDataset ? 'name' : undefined}>{name}</h1>
       <p itemprop={hasDataset ? 'description' : undefined}>{description}</p>
       <p class="source-note">{p('code')}{' '}<bdi>{product.hs6}</bdi> · {p('codeHelp')}</p>
-      <a class="touch-link screen-only" href={href(`supplier-questions/${product.hs6}/`)}>{t(lang,'sheet.title')}</a>
+      <a class="touch-link screen-only" data-sheet-link href={href(`supplier-questions/${product.hs6}/`)}>{t(lang,'sheet.title')}</a>
     </header>
     <section aria-labelledby="answer-strip">
       <h2 class="visually-hidden" id="answer-strip">{p('answers')}</h2>
       <div class="answer-grid">
-        <Answer lang={lang} question={p('makersQ')} status={approvedMakers.length ? p('confirmed') : p('makerPending')} kind={approvedMakers.length ? 'confirmed' : 'pending'}>
-          <p>{approvedMakers.length ? <><bdi>{number(approvedMakers.length,lang)}</bdi> · {p('makerCount')}</> : p('makerEmpty')}</p>
+        <Answer lang={lang} question={p(approvedMakers.length ? 'factoryScope' : 'makersQ')} status={approvedMakers.length ? p('checkModel') : p('makerPending')} kind="pending">
+          <p>{approvedMakers.length ? (knownTypes.map(type=>t(lang,'makerFilter.'+type)).join(' · ') || p('groupOnly')) : p('makerEmpty')}</p>
           <div slot="evidence">
             <p>{p('makerEvidence')}</p>
             {approvedMakers.length > 0 && <a class="touch-link" href="#makers">{p('makers')}</a>}
@@ -137,6 +138,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <section class="panel screen-only" id="makers">
         <h2>{p('makers')}</h2>
         <p class="small">{p('makerNote')}</p>
+        <a class="touch-link" data-compare-link href={href('compare/')}>{t(lang,'compare.title')}</a>
         {approvedMakers.length ? <MakerTableWrapper lang={lang}><div class="table-scroll" role="region" tabindex="0" aria-label={p('makers')}>
           <table>
             <thead><tr><th scope="col">{p('makerName')}</th><th scope="col">{p('makerClaim')}</th><th scope="col">{common('source')}</th><th scope="col">{common('checked')}</th></tr></thead>
@@ -153,7 +155,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <section class="panel guide-panel">
         <p class="eyebrow">{p('general')}</p>
         <h2>{p('guidance')}</h2>
-        <p>{guide[approvedMakers.length ? 'makerConfirmed' : 'makerPending'][lang]} {guide[latest?.risk === 'high' ? 'risk' : 'imports'][lang]} {guide[listReviewed ? 'listConfirmed' : 'listPending'][lang]}</p>
+        <p>{filterMakers ? p('typesOnly') : guide[approvedMakers.length ? 'makerConfirmed' : 'makerPending'][lang]} {guide[latest?.risk === 'high' ? 'risk' : 'imports'][lang]} {guide[listReviewed ? 'listConfirmed' : 'listPending'][lang]}</p>
       </section>
       {latest && <div class="print-only"><TradeSource hs6={product.hs6} lang={lang} source={product.source} year={latest.year} accessed={latest.accessed} calculated /></div>}
       <ImportChart lang={lang} product={product} />

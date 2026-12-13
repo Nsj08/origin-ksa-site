@@ -1,0 +1,123 @@
+---
+import Layout from '../../../components/Layout.astro';
+import { languages, t, type Language } from '../../../lib/ui';
+import { url } from '../../../lib/site';
+import { makers } from '../../../lib/makers';
+import { matchingValveTypes, valveTypes } from '../../../lib/valve-types';
+import { documents } from '../../../lib/quotation';
+import products from '../../../data/products.json';
+import '../../../styles/compare.css';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({params: {lang}}));
+}
+const lang = Astro.params.lang as Language;
+const c = (key:string) => t(lang, 'compare.' + key);
+const types = ['unknown', ...Object.keys(valveTypes), 'check','dosing','actuator','seal','uncertain'];
+// Do not infer a type-to-group relationship across several unrelated groups.
+const sources = makers.filter(m => m.groups.length === 1 && m.groups[0] === '848180' && m.activity === 'manufactures')
+  .map(m => ({...m, types: matchingValveTypes(m.productTypes)})).filter(m => m.types.length);
+const messages = Object.fromEntries(languages.map(locale => [locale, Object.fromEntries(
+  [...documents,'hello','request','ifSaudi','complete','askUnknown','askActuator','askUncertain','askSeal','askDosing','askGroup']
+    .map(key => [key,t(locale,'compare.'+key)]))]));
+const href = (sub:string) => url(lang + '/' + sub);
+---
+<Layout lang={lang} path="compare/" title={c('title')} description={c('description')}>
+  <article class="wrap comparison" data-compare data-messages={JSON.stringify(messages)}>
+    <header>
+      <p class="eyebrow screen-only"><a href={href('browse/')}>{t(lang,'common.browse')}</a></p>
+      <h1>{c('title')}</h1>
+      <p class="screen-only">{c('description')}</p>
+      <p class="limit">{c('limits')}</p>
+    </header>
+    <div data-paper>
+      <p>{c('paper')}</p>
+      {sources.map(m => <p><a href={m.source} rel="noopener noreferrer"><bdi>{m.name[lang]}</bdi></a> · {m.claim[lang]} <bdi>{m.checked}</bdi></p>)}
+      {['a','b'].map(id => <section>
+        <h2>{c(id)}</h2>
+        <p>{c('type')} ____________ · {c('ref')} ____________</p>
+        <p>{documents.map(key=><span> □ {c(key)} </span>)}</p>
+      </section>)}
+      <a class="touch-link" href={href('supplier-questions/848180/')}>{t(lang,'sheet.title')}</a>
+    </div>
+    <div data-live hidden>
+      <div class="compare-tools screen-only">
+        <label><input type="checkbox" data-tender /> {t(lang,'sheet.forTender')}</label>
+        <label>{c('language')}
+          <select data-output>
+            <option value="en" lang="en" selected={lang==='en'}>{t('ar','nav.language')}</option>
+            <option value="ar" lang="ar" selected={lang==='ar'}>{t('en','nav.language')}</option>
+          </select>
+        </label>
+        <button type="button" class="action secondary" data-clear>{c('clear')}</button>
+      </div>
+      <p class="small screen-only" id="compare-local">{c('local')}</p>
+      <p class="screen-only" data-notice role="status" data-clear-text={c('cleared')} data-error={c('langError')}></p>
+      <div class="comparison-warning" aria-live="polite">
+        <p data-same hidden>{c('same')}</p>
+        <p data-different hidden>{c('different')}</p>
+      </div>
+      <div class="quote-pair">
+        {['a','b'].map(id => <section class="quotation" data-quote={id} aria-labelledby={'quote-'+id}>
+          <h2 id={'quote-'+id}>{c(id)}</h2>
+          <div class="quote-fields screen-only">
+            <label>{c('type')}
+              <select data-type autocomplete="off">
+                <optgroup label={c('types')}>
+                  {types.map(type=><option value={type} data-en={t('en','compare.'+type)} data-ar={t('ar','compare.'+type)}>{c(type)}</option>)}
+                </optgroup>
+                <optgroup label={c('more')}>
+                  {products.map(p => <option value={p.hs6} data-en={p.name.en} data-ar={p.name.ar}>{p.hs6} · {p.name[lang]}</option>)}
+                </optgroup>
+              </select>
+            </label>
+            <label>{c('ref')}
+              <input data-ref type="text" dir="auto" maxlength="48" autocomplete="off" spellcheck="false" aria-describedby="compare-local"/>
+            </label>
+          </div>
+          <p class="print-only"><strong data-item></strong> · <bdi data-print-ref></bdi></p>
+          <div class="quote-source" aria-live="polite">
+            <p data-note="unknown">{c('unknownNote')}</p>
+            <p data-note="actuator" hidden>{c('actuatorNote')}</p>
+            <p data-note="uncertain" hidden>{t(lang,'search.clarifyPart')}</p>
+            <p data-note="seal" hidden>{c('sealNote')}</p>
+            <p data-note="dosing" hidden>{c('dosingNote')}</p>
+            <p data-note="group" hidden>{c('group')}</p>
+            <p data-note="uncovered" hidden>{c('uncovered')}</p>
+            <p data-note="covered" hidden><strong>{c('covered')}</strong></p>
+            {sources.map(m=><div data-types={m.types.join(' ')} hidden>
+              <p><bdi>{m.name[lang]}</bdi></p>
+              <p>{m.claim[lang]}</p>
+              <a class="touch-link" href={m.source} target="_blank" rel="noopener noreferrer" data-origin-count="maker-source">{t(lang,'sheet.makerSource')}</a>
+              <span class="small"> · {t(lang,'common.checked')} <bdi dir="ltr">{m.checked}</bdi></span>
+              <bdi class="print-only">{m.source}</bdi>
+            </div>)}
+            <p class="scope-line"><strong>{t(lang,'product.checkModel')}</strong> <bdi data-group></bdi></p>
+          </div>
+          <p role="status" class="screen-only small" data-changed data-text={c('changed')}></p>
+          <div data-documents>
+            <fieldset class="screen-only">
+              <legend>{c('received')}</legend>
+              <p class="small">{c('receipt')}</p>
+              {documents.map(key => <label><input type="checkbox" data-doc={key}/>{c(key)}</label>)}
+            </fieldset>
+            <p class="print-only">{c('received')} · <span data-list data-none={c('none')}></span></p>
+            <p class="remaining" role="status" data-remaining data-title={c('open')} data-complete={c('verify')}></p>
+          </div>
+          <h3 id={'follow-'+id}>{c('draft')}</h3>
+          <textarea readonly rows="7" class="screen-only" aria-labelledby={'quote-'+id+' follow-'+id}></textarea>
+          <p data-print-text class="print-only"></p>
+          <button class="action screen-only" type="button" data-copy aria-describedby={'quote-'+id}>{c('copy')}</button>
+          <span role="status" class="small screen-only" data-result data-ok={c('copied')} data-fail={c('fallback')}></span>
+        </section>)}
+      </div>
+      <div class="compare-tools">
+        <button class="action screen-only" type="button" data-print>{c('print')}</button>
+        <p class="small">{c('private')}</p>
+      </div>
+    </div>
+  </article>
+</Layout>
+<script>
+  import '../../../lib/comparison-page';
+</script>

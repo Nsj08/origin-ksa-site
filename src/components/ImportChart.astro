@@ -58,6 +58,7 @@ function partnerLabel(partner: Partner) {
                 </tr>)}</tbody>
               </table>
             </div>
+            <p class="source-note">{p('rounding')}</p>
           </details>
         </> : <p>{p('noImportYear')}</p>}
         <TradeSource hs6={product.hs6} lang={lang} source={product.source} year={selected} accessed={year?.accessed} calculated />

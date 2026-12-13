@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-14",
+    "type": "buyer-tools",
+    "text": {
+      "en": "Compare two quotations, see which valve types a factory source names and request the documents missing from each offer. Search also recognises sizes written in words and asks for clarification when a seal or pump is unclear.",
+      "ar": "يمكنك مقارنة عرضَي سعر، ومعرفة أنواع الصمامات التي يذكرها المصنّع، وطلب المستندات الناقصة من كل مورّد. يتعرّف البحث على مقاسات مكتوبة بالحروف ويساعدك على توضيح ما إذا كنت تحتاج إلى مضخة أو مانع تسرّب."
+    }
+  },
+  {
     "date": "2026-12-08",
     "type": "buyer-tools",
     "text": {

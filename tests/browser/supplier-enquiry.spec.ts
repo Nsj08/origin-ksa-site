@@ -56,6 +56,58 @@ for (const lang of ['en','ar'] as const) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
   });
 
+  test(`${lang} supplier language keeps the buyer's model, size, type and tender choice local`, async ({page}) => {
+    const other = lang === 'ar' ? 'en' : 'ar';
+    const words = lang === 'ar' ? en : ar;
+    const requests: string[] = [];
+    const copies: string[] = [];
+    await page.exposeFunction('saveSupplierCopy',(s:string)=>{ copies.push(s); });
+    await page.addInitScript(()=>{
+      const api = window as unknown as {saveSupplierCopy:(s:string)=>Promise<void>};
+      Object.defineProperty(navigator,'clipboard',{value:{writeText:api.saveSupplierCopy}});
+    });
+    page.on('request',r=>requests.push(r.url()+' '+(r.postData()||'')));
+    for (const code of ['848180','848130','841370','841391','841382']) {
+      await page.goto('/'+lang+'/supplier-questions/'+code+'/');
+      const field = page.getByLabel(copy['sheet.language']);
+      const message = page.locator('#supplier-message');
+      const ref = 'buyer-ref-8176';
+      await expect(field).toHaveValue(lang);
+      if (code === '848180') await page.locator('[data-kind]').selectOption('ball');
+      if (code.startsWith('848')) await page.locator('[data-size]').fill('DN50');
+      await page.locator('#model-reference').fill(ref);
+      await page.locator('#tender-enquiry').check();
+      const before = await message.inputValue();
+      await field.selectOption(other);
+      await expect(page.locator('html')).toHaveAttribute('lang',lang);
+      await expect(message).toHaveAttribute('lang',other);
+      await expect(message).toHaveAttribute('dir',other==='ar'?'rtl':'ltr');
+      const translated = await message.inputValue();
+      expect(translated).toContain(words['sheet.askOrigin']);
+      expect(translated).toContain(words['sheet.askTender']);
+      expect(translated).toContain(ref);
+      if (code === '848180' || code === '848130') {
+        expect(translated).toContain('DN50');
+        expect(translated).toContain(words[code==='848180'?'compare.ball':'compare.check']);
+        expect(translated).toContain(words['sheet.askSized']);
+      } else {
+        expect(translated).toContain(words[code==='841370'?'sheet.askPump':code==='841391'?'sheet.askPart':'sheet.askElevator']);
+        expect(translated).toContain(products.find(p=>p.hs6===code)!.name[other]);
+      }
+      if (code==='848180') await expect(page.locator('[data-uncovered]')).toBeVisible();
+      await expect(page.locator('[data-print-message]')).toHaveText(translated);
+      await expect(page.locator('[data-print-message]')).toHaveAttribute('lang',other);
+      await page.locator('[data-question-sheet-copy]').click();
+      await expect.poll(()=>copies.at(-1)).toEqual(translated);
+      await field.selectOption(lang);
+      await expect(message).toHaveValue(before);
+      await expect(page.locator('#tender-enquiry')).toBeChecked();
+      expect(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage,history.state]))).not.toContain(ref);
+      expect(page.url()).not.toContain(ref);
+    }
+    expect(requests.some(s=>s.includes('buyer-ref-8176'))).toBe(false);
+  });
+
   test(`${lang} supplier can read the request without scripts and buyers see no maker claim for an uncovered group`, async ({browser,baseURL}) => {
     const context = await browser.newContext({baseURL,javaScriptEnabled:false});
     try {

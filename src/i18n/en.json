@@ -415,7 +415,7 @@
   "impact.guidance": "Reviewed searches that gave the expected guidance",
   "impact.guidanceMethod": "For searches the owner reviewed, the test checks whether the site asked the agreed question or explained a gap in catalogue coverage.",
   "sheet.modelLabel": "Model or quotation reference (optional)",
-  "sheet.localOnly": "Your reference stays on this page. Copying or printing includes it in the request.",
+  "sheet.localOnly": "Use a non-confidential reference. It appears in the copy and printout. Change the message language below to keep your entries.",
   "sheet.forTender": "I need documents for a tender",
   "sheet.referenceLine": "Model or quotation reference",
   "sheet.messageLead": "Hello, could you quote for {group} (HS {code})?",
@@ -557,10 +557,10 @@
   "guide.source": "Read the factory source",
   "guide.sourceText": "Check the type and factory location. Filter by valve type if you can. No listing? The item could still be Saudi-made.",
   "guide.offer": "One offer or two?",
-  "guide.one": "For one offer, open the product’s supplier questions. Re-enter the size and unit.",
-  "guide.two": "For two, set the required valve type. Enter each offer as quoted, using a short, non-confidential reference. Tick only documents received. Check each against the model.",
+  "guide.one": "For one offer, open the supplier questions on the product page. If there’s a size field, enter the size and unit again.",
+  "guide.two": "For two, select the required valve type if listed. Enter each offer as quoted, using a short, non-confidential reference. Tick only documents received. Check each against the model.",
   "guide.send": "Copy each message separately",
-  "guide.sendText": "Choose Arabic or English. Share only that supplier’s message. Keep the printout private. Reloading clears the comparison.",
+  "guide.sendText": "Choose the message language in the form. Share only that supplier’s message. Keep the printout private. Reloading clears the comparison.",
   "guide.example": "Fictional example",
   "guide.case": "You need a gate valve",
   "guide.shared": "Both offers fall under the same customs code",
@@ -574,5 +574,6 @@
   "guide.tender": "For a tender, check the exact Saudi tariff item and the buyer’s current rules. The six-digit group alone cannot establish eligibility.",
   "guide.print": "Print guide",
   "guide.start": "Search for a product",
-  "makerFilter.carry": "This selection fills Quote A only. Choose the required type and the second offer on the comparison page."
+  "makerFilter.carry": "This selection fills Quote A only. Choose the required type and the second offer on the comparison page.",
+  "sheet.language": "Message language"
 }

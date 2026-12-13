@@ -21,9 +21,18 @@ const path = `supplier-questions/${product.hs6}/`;
 const parts = ['841391', '841392', '848190'];
 const specKey = parts.includes(product.hs6) ? 'askPart' : product.hs6 === '841382' ? 'askElevator'
   : product.family === 'valves' ? 'askValve' : 'askPump';
-const messageLead = sheet('messageLead').replace('{group}', product.name[lang]).replace('{code}', product.hs6);
-const requestBody = [sheet(specKey), sheet('askOrigin')].join('\n');
-const baseMessage = messageLead + '\n\n' + requestBody;
+// Include both translations at build time. A supplier's language can differ from the buyer's.
+function requestCopy(locale: Language) {
+  const line = (key: string) => t(locale, 'sheet.' + key);
+  return {
+    lead: line('messageLead').replace('{group}', product.name[locale]).replace('{code}', product.hs6),
+    spec: line(specKey), origin: line('askOrigin'), reference: line('referenceLine'), tender: line('askTender'),
+    size: line('sizeLead'), sized: line('askSized'), typed: line('askTyped'), intro: line('typeLead'),
+    check: product.hs6 === '848130' ? t(locale,'compare.check') : '',
+  };
+}
+const initial = requestCopy(lang);
+const baseMessage = initial.lead + '\n\n' + initial.spec + '\n' + initial.origin;
 const maker = product.makers[0];
 const profile = makers.find(m=>m.groups.length===1 && m.groups[0]===product.hs6 && m.name.en===maker?.name);
 const scope = profile ? matchingValveTypes(profile.productTypes) : [];
@@ -43,21 +52,25 @@ const scope = profile ? matchingValveTypes(profile.productTypes) : [];
         {product.hs6==='848180' && <label>{sheet('valveType')}
           <select data-kind>
             <option value="">{sheet('typePrompt')}</option>
-            {Object.keys(valveTypes).map(kind => <option value={kind}>{t(lang,'compare.'+kind)}</option>)}
+            {Object.keys(valveTypes).map(kind => <option value={kind} data-en={t('en','compare.'+kind)} data-ar={t('ar','compare.'+kind)}>{t(lang,'compare.'+kind)}</option>)}
           </select>
         </label>}
         {specKey==='askValve' && <label>{sheet('size')}
-          <input type="text" maxlength="24" dir="auto" autocomplete="off" data-size data-label={sheet('sizeLead')}
-            data-sized={sheet('askSized')} data-typed={sheet('askTyped')} data-intro={sheet('typeLead')}
-            data-origin={sheet('askOrigin')} data-check={product.hs6==='848130' ? t(lang,'compare.check') : undefined} />
+          <input type="text" maxlength="24" dir="auto" autocomplete="off" data-size />
         </label>}
         <label for="model-reference">{sheet('modelLabel')}</label>
         <input type="text" id="model-reference" maxlength="96" autocomplete="off" dir="auto" aria-describedby="reference-privacy">
         <p class="small" id="reference-privacy">{sheet('localOnly')}</p>
         <label class="tender-choice"><input type="checkbox" id="tender-enquiry">{sheet('forTender')}</label>
+        <label>{sheet('language')}
+          <select data-sheet-language autocomplete="off">
+            {languages.map(locale => <option value={locale} lang={locale} selected={lang===locale} data-copy={JSON.stringify(requestCopy(locale))}>
+              {t(locale === 'en' ? 'ar' : 'en','nav.language')}
+            </option>)}
+          </select>
+        </label>
       </div>
-      <textarea class="screen-only" aria-labelledby="supplier-request-title" id="supplier-message" rows="6" readonly
-        data-lead={messageLead} data-body={requestBody} data-reference={sheet('referenceLine')} data-tender={sheet('askTender')}>{baseMessage}</textarea>
+      <textarea class="screen-only" aria-labelledby="supplier-request-title" id="supplier-message" rows="6" readonly>{baseMessage}</textarea>
       <p class="print-only print-message" data-print-message>{baseMessage}</p>
       <div class="product-actions screen-only">
         <button type="button" class="action" data-question-sheet-copy data-success={sheet('copied')} data-error={sheet('copyError')} hidden>{sheet('copy')}</button>
@@ -140,6 +153,7 @@ const scope = profile ? matchingValveTypes(profile.productTypes) : [];
     const sendAction = (detail: 'question-sheet-copy' | 'question-sheet-print') => {
       tools.dispatchEvent(new CustomEvent('origin:buyer-action', { detail, bubbles: true }));
     };
+    const output = tools.querySelector<HTMLSelectElement>('[data-sheet-language]')!;
     const size = tools.querySelector<HTMLInputElement>('[data-size]');
     const type = tools.querySelector<HTMLSelectElement>('[data-kind]');
     const scope = tools.querySelector<HTMLElement>('[data-scope]');
@@ -149,26 +163,32 @@ const scope = profile ? matchingValveTypes(profile.productTypes) : [];
     function updateRequest() {
       const reference = cleanReference(model.value);
       const dimension = cleanReference(size?.value || '');
-      const item = type?.value ? type.selectedOptions[0].text : size?.dataset.check;
-      const lines = [item ? size!.dataset.intro : message.dataset.lead];
+      const language = output.value;
+      const words = JSON.parse(output.selectedOptions[0].dataset.copy!) as Record<string,string>;
+      const item = type?.value ? type.selectedOptions[0].dataset[language] : words.check;
+      const lines = [item ? words.intro : words.lead];
       if (item) lines.push(item);
-      if (dimension) lines.push(size!.dataset.label + ' — \u2068' + dimension + '\u2069');
-      if (reference) lines.push(message.dataset.reference + ' — \u2068' + reference + '\u2069');
-      if (size && item) lines.push('',dimension ? size.dataset.sized : size.dataset.typed, size.dataset.origin);
-      else lines.push('', message.dataset.body);
-      const hint = type?.value || (size?.dataset.check ? 'check' : '');
+      if (dimension) lines.push(words.size + ' — \u2068' + dimension + '\u2069');
+      if (reference) lines.push(words.reference + ' — \u2068' + reference + '\u2069');
+      lines.push('', size && item ? (dimension ? words.sized : words.typed) : words.spec, words.origin);
+      const hint = type?.value || (words.check ? 'check' : '');
       compare.setAttribute('href', compare.pathname + (hint ? '#' + encodeURIComponent(hint) : ''));
       if (scope && pending) {
         scope.hidden = Boolean(type?.value && !scope.dataset.scope!.split(' ').includes(type.value));
         pending.hidden = !scope.hidden;
       }
-      if (tender.checked) lines.push(message.dataset.tender);
+      if (tender.checked) lines.push(words.tender);
+      for (const node of [message,printMessage]) {
+        node.lang = language;
+        node.dir = language === 'ar' ? 'rtl' : 'ltr';
+      }
       message.value = lines.join('\n');
       printMessage.textContent = message.value;
       status.textContent = '';
     }
     size?.addEventListener('input',updateRequest);
     type?.addEventListener('change',updateRequest);
+    output.addEventListener('change', updateRequest);
     model.addEventListener('input', updateRequest);
     tender.addEventListener('change', updateRequest);
     updateRequest();
@@ -176,8 +196,9 @@ const scope = profile ? matchingValveTypes(profile.productTypes) : [];
     copy.hidden = print.hidden = false;
     copy.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(message.value);
-        status.textContent = copy.dataset.success ?? '';
+        const text = message.value;
+        await navigator.clipboard.writeText(text);
+        if (message.value === text) status.textContent = copy.dataset.success ?? '';
         sendAction('question-sheet-copy');
       } catch {
         message.focus();

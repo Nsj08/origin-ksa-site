@@ -5,6 +5,8 @@ onlyBuiltDependencies:
   - esbuild
   - '@parcel/watcher'
 overrides:
+  # Both css-select and svgo still resolve the affected 7.x parser.
+  css-what: 8.1.0
   'vite@8>lightningcss': '-'
   # Temporary fork pending a suitable official Picomatch release.
   'picomatch@2.3.2': 'npm:@ryotsu/picomatch@4.0.7-a'

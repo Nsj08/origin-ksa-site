@@ -308,6 +308,16 @@
               "not_found",
               "pending"
             ]
+          },
+          "item_wording": {
+            "type": "string",
+            "minLength": 1
+          },
+          "item_lang": {
+            "enum": [
+              "ar",
+              "en"
+            ]
           }
         },
         "required": [

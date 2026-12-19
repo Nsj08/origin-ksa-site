@@ -5,6 +5,11 @@
   "dependencies": {
     "@lhci/cli": "0.16.1",
     "axe-core": "4.14.1",
-    "html-validate": "11.21.1"
+    "html-validate": "11.23.0"
+  },
+  "overrides": {
+    "@lhci/cli": {
+      "chrome-launcher": "1.2.3"
+    }
   }
 }

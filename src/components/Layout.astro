@@ -1,5 +1,7 @@
 ---
 import latin from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import latinSemiBold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
+import latinBold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
 import arabic from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
 import arabicSemiBold from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url';
 import arabicBold from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url';
@@ -11,7 +13,8 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
 import '../styles/global.css';
 import Brand from './Brand.astro';
-import { url, absolute, counterOrigin } from '../lib/site';
+import { url, absolute, counterOrigin, feedbackForm } from '../lib/site';
+import { pageMetadata } from '../lib/metadata';
 import { t, type Language } from '../lib/ui';
 
 interface Props {
@@ -25,22 +28,22 @@ interface Props {
 }
 const { lang, path, title, description, image = 'og/site.png', chooser, fallback } = Astro.props;
 const other = lang === 'en' ? 'ar' : 'en';
-const pageTitle = `${title} | Origin KSA`;
+const meta = pageMetadata(lang, path, title, description, chooser);
 const localPath = (locale: Language) => `${locale}/${path}`;
 const href = (segment = '') => url(`${lang}/${segment}`);
 const canonical = absolute(chooser ? '' : localPath(lang));
-const csp = `default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'${counterOrigin ? ' ' + counterOrigin : ''}; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'`;
+const csp = `default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'${counterOrigin ? ' ' + counterOrigin + '/count' : ''}; font-src 'self'; connect-src 'self'${counterOrigin ? ' ' + counterOrigin + '/count' : ''}; base-uri 'none'; form-action 'self'; object-src 'none'`;
 const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'changelog', 'privacy', 'terms'];
 ---
 <!doctype html>
-<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} class:list={{'home-page':!chooser && path === ''}}>
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content={csp} />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
     {fallback && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={absolute(localPath('en'))} />
@@ -52,14 +55,18 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
     <link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32x32.png')} />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="preload" as="font" href={lang === 'ar' ? arabic : latin} type="font/woff2" crossorigin="anonymous" />
-    {lang === 'ar' && path === 'browse/' && <>
+    {lang === 'ar' && (path === 'browse/' || (!chooser && path === '')) && <>
       <link rel="preload" as="font" href={arabicSemiBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
       <link rel="preload" as="font" href={arabicBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
     </>}
+    {lang === 'en' && !chooser && path === '' && <>
+      <link rel="preload" as="font" href={latinSemiBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
+      <link rel="preload" as="font" href={latinBold} type="font/woff2" crossorigin="anonymous" media="(max-width: 640px)" />
+    </>}
     {chooser && <link rel="preload" as="font" href={arabic} type="font/woff2" crossorigin="anonymous" />}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={/^https?:/.test(image) ? image : absolute(image)} />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
@@ -78,6 +85,12 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
       </div>
     </header>}
     <main id="main" tabindex="-1"><slot /></main>
+    {counterOrigin && !fallback && /^(?:product|maker)\//.test(path) && <aside class="wrap screen-only" aria-labelledby="useful-question" data-useful hidden>
+      <p id="useful-question">{t(lang,'analytics.useful')}</p>
+      <button class="action secondary" type="button" data-origin-count="useful-yes">{t(lang,'analytics.yes')}</button>
+      <button class="action secondary" type="button" data-origin-count="useful-no">{t(lang,'analytics.no')}</button>
+      <p hidden role="status">{t(lang,'analytics.thanks')}</p>
+    </aside>}
     <footer class="site-footer">
       <div class="wrap">
         {!chooser && <div class="footer-inner">
@@ -92,10 +105,44 @@ const footerLinks = ['methods', 'questions', 'glossary', 'about', 'impact', 'cha
             <p>{t(locale, 'footer.affiliation')}</p>
             <p>{t(locale, 'footer.accuracy')} {t(locale, 'footer.advice')}</p>
             <p><bdi>{t(locale, 'footer.copyright')}</bdi>. {t(locale, 'footer.free')}</p>
+            {feedbackForm && <p><a class="touch-link" href={feedbackForm.href} rel="noopener noreferrer">{t(locale, 'footer.feedback')}</a></p>}
           </div>)}
         </div>
       </div>
     </footer>
-    {counterOrigin && <img src={counterOrigin + '/count?p=' + encodeURIComponent(chooser ? '/' : localPath(lang))} alt="" width="1" height="1" aria-hidden="true" referrerpolicy="no-referrer" />}
+    {counterOrigin && <img src={counterOrigin + '/count?p=' + encodeURIComponent(chooser ? '/' : localPath(lang))} alt="" width="1" height="1" aria-hidden="true" referrerpolicy="no-referrer" crossorigin="anonymous" data-counter-origin={counterOrigin} />}
   </body>
 </html>
+
+<script>
+  import { countEvent } from '../lib/analytics';
+
+  const officialHosts = new Set([
+    'comtradeplus.un.org','comtradeapi.un.org','uncomtrade.org','www.wcoomd.org',
+    'justice.gov','www.justice.gov','lcgpa.gov.sa','www.lcgpa.gov.sa','zatca.gov.sa',
+    'saudimade.sa','dgp.sdaia.gov.sa','sdaia.gov.sa',
+  ]);
+  if (document.querySelector('[data-counter-origin]')) {
+    const panel = document.querySelector<HTMLElement>('[data-useful]');
+    if (panel) panel.hidden = false;
+    document.addEventListener('click',event=>{
+      if (!(event.target instanceof Element)) return;
+      const action = event.target.closest<HTMLElement>('[data-origin-count]');
+      if (!action) {
+        const link = event.target.closest<HTMLAnchorElement>('a[href]');
+        if (link && officialHosts.has(link.hostname)) countEvent('official-link');
+        return;
+      }
+      countEvent(action.dataset.originCount);
+      const useful = action.closest('[data-useful]');
+      if (useful) {
+        useful.querySelectorAll('button').forEach(button=>{button.disabled=true;});
+        useful.querySelector<HTMLElement>('[role="status"]')!.hidden=false;
+      }
+    });
+    document.addEventListener('origin:buyer-action',event=>{
+      if (!(event instanceof CustomEvent)) return;
+      if (event.detail === 'question-sheet-copy' || event.detail === 'question-sheet-print') countEvent(event.detail);
+    });
+  }
+</script>

@@ -1,0 +1,46 @@
+---
+import { t, type Language } from '../lib/ui';
+import { valveTypes } from '../lib/valve-types';
+const {lang} = Astro.props as {lang: Language};
+---
+<origin-maker-type>
+  <div class="metric-controls" hidden>
+    <label>{t(lang,'makerFilter.label')}
+      <select>
+        <option value="">{t(lang,'makerFilter.all')}</option>
+        {Object.keys(valveTypes).map(type=><option value={type}>{t(lang,`makerFilter.${type}`)}</option>)}
+      </select>
+    </label>
+  </div>
+  <p role="status" data-no-maker-type hidden>{t(lang,'makerFilter.empty')}</p>
+  <p class="small" data-carry hidden>{t(lang,'makerFilter.carry')}</p>
+  <slot />
+</origin-maker-type>
+<script>
+  class OriginMakerType extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>('.metric-controls')!;
+      const select = controls.querySelector('select')!;
+      const notice = this.querySelector<HTMLElement>('[data-no-maker-type]')!;
+      const carry = this.querySelector<HTMLElement>('[data-carry]')!;
+      const table = this.querySelector<HTMLElement>('.table-scroll')!;
+      const rows = [...table.querySelectorAll<HTMLElement>('[data-maker-types]')];
+      const actions = [...document.querySelectorAll<HTMLAnchorElement>('[data-compare-link], [data-sheet-link]')];
+      function filter() {
+        // Keep the authored root-relative path when adding a fixed type hint.
+        const hint = select.value ? '#' + encodeURIComponent(select.value) : '';
+        for (const action of actions) action.setAttribute('href', action.pathname + hint);
+        for (const row of rows) {
+          row.hidden = Boolean(select.value && !row.dataset.makerTypes?.split(' ').includes(select.value));
+        }
+        table.hidden = rows.every(row=>row.hidden);
+        notice.hidden = !table.hidden;
+        carry.hidden = !select.value;
+      }
+      controls.hidden = false;
+      select.addEventListener('change',filter);
+      filter();
+    }
+  }
+  if (!customElements.get('origin-maker-type')) customElements.define('origin-maker-type',OriginMakerType);
+</script>

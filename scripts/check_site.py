@@ -11,6 +11,7 @@ import re
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
 from review import ROOT, ledger, project
+from buyer_pilot import check_public_inputs, riyadh_today
 
 
 class Page(HTMLParser):
@@ -28,6 +29,7 @@ class Page(HTMLParser):
 
 
 def main():
+    check_public_inputs(ROOT, riyadh_today())
     out = ROOT / "dist"
     failures = []
     en, ar = [json.loads((ROOT / f"src/i18n/{lang}.json").read_text()) for lang in ("en","ar")]

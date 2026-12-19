@@ -1,0 +1,70 @@
+---
+import BuyerPilotResults from './BuyerPilotResults.astro';
+import { t, type Language, type Product } from '../lib/ui';
+import { searchMakers } from '../lib/search-makers';
+import productsData from '../data/products.json';
+import before from '../../eval/results/2026-12-07-01-baseline.json';
+import after from '../../eval/results/2026-12-07-02-ranking.json';
+import ownerReview from '../../eval/results/2026-12-08-03-owner-review.json';
+import timings from '../../eval/results/2026-12-07-02-ranking-latency.json';
+import reported from '../../impact/reported.json';
+import corrections from '../../impact/corrections.json';
+
+const {lang} = Astro.props as {lang: Language};
+const products = productsData as Product[];
+const label = (key: string)=>t(lang,`impact.${key}`);
+const metricsDate = products.flatMap(product=>[
+  product.source.accessed, product.lcgpa.approved ? product.lcgpa.checked : null,
+  ...product.makers.map(maker=>maker.checked),
+]).filter((date): date is string=>Boolean(date)).sort().at(-1);
+const localNumber = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en',{maximumFractionDigits:1});
+const proportion = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en',{style:'percent',maximumFractionDigits:1});
+const makers = searchMakers(products);
+const groupsWithMakers = new Set(makers.flatMap(maker=>maker.groups));
+const dateValid = (value: unknown): value is string => typeof value === 'string'
+  && /^\d{4}-\d{2}-\d{2}$/.test(value)
+  && new Date(value).toJSON()?.slice(0,10) === value;
+
+const closed = corrections as {id:string;closedAt:string}[];
+if (!Array.isArray(closed) || closed.some(row=>!row || typeof row.id !== 'string' || !row.id.trim() || !dateValid(row.closedAt))
+  || new Set(closed.map(row=>row.id)).size !== closed.length) {
+  throw new Error('Invalid or repeated record in impact/corrections.json');
+}
+const rows = [
+  {key:'makers',value:localNumber.format(makers.length),date:metricsDate},
+  {key:'makerCoverage',value:`${localNumber.format(groupsWithMakers.size)} / ${localNumber.format(products.length)}`,date:metricsDate},
+  {key:'listMatches',value:localNumber.format(products.filter(product=>product.lcgpa.approved && product.lcgpa.status==='listed').length),date:metricsDate},
+  {key:'searchBefore',value:proportion.format(before.metrics.overall.top1_accuracy),date:before.date},
+  {key:'searchAfter',value:proportion.format(after.metrics.overall.top1_accuracy),date:after.date},
+  {key:'guidance',value:ownerReview.metrics.guidance.queries ? `${ownerReview.metrics.guidance.correct} / ${ownerReview.metrics.guidance.queries}` : null,date:ownerReview.date},
+  {key:'latencyMedian',value:`${localNumber.format(timings.warm_query_to_paint.median_ms)} ${label('milliseconds')}`,date:after.date},
+  {key:'latencyP95',value:`${localNumber.format(timings.warm_query_to_paint.p95_ms)} ${label('milliseconds')}`,date:after.date},
+  {key:'corrections',value:closed.length ? localNumber.format(closed.length) : null,date:closed.map(row=>row.closedAt).sort().at(-1)},
+];
+
+const reportedRows = (['visits','makerSourceClicks','businessesTested','feedbackReceived','changesFromFeedback'] as const).map(key=>{
+  const record = reported[key] as {value:number;date:string}|null;
+  if (!record) return {key,value:null,date:null};
+  if (!Number.isSafeInteger(record.value) || record.value<0 || !dateValid(record.date)) {
+    throw new Error(`Invalid impact report for ${key}`);
+  }
+  return {key,value:localNumber.format(record.value),date:record.date};
+});
+---
+<BuyerPilotResults lang={lang} />
+{[{heading:'computed',entries:rows},{heading:'reported',entries:reportedRows}].map(({heading,entries})=><section aria-labelledby={`impact-${heading}`}>
+  <h2 id={`impact-${heading}`}>{label(heading)}</h2>
+  <dl class="impact-metrics">
+    {entries.map(({key,value,date})=><div>
+      <dt>{label(key)}</dt>
+      <dd>{value !== null && date ? <><strong><bdi>{value}</bdi></strong> · <bdi dir="ltr"><time datetime={date}>{date}</time></bdi></> : label('unavailable')}</dd>
+      <dd class="small">{label(`${key}Method`)}</dd>
+    </div>)}
+  </dl>
+</section>)}
+<style>
+  .impact-metrics { display:grid; gap:12px 20px; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); }
+  .impact-metrics div { border-block-start:1px solid var(--rule); padding-block-start:8px; }
+  .impact-metrics dt { margin-block-start:0; }
+  .impact-metrics dd { margin-inline:0; }
+</style>

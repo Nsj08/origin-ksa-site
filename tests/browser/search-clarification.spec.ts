@@ -55,3 +55,64 @@ for (const lang of ['en', 'ar'] as const) {
     await expect(page).toHaveURL(`/${lang}/`);
   });
 }
+
+for (const lang of ['en','ar'] as const) {
+  const copy = lang === 'en' ? en : ar;
+  const other = lang === 'en' ? 'ar' : 'en';
+  const translated = lang === 'en' ? ar : en;
+
+  test(lang+' asks about dosing mechanism before including a customs group in the message', async ({page,browser,baseURL})=>{
+    const sheet='/'+lang+'/supplier-questions/841350/';
+    const plain=await browser.newPage({baseURL,javaScriptEnabled:false});
+    try {
+      await plain.goto(sheet);
+      const question = await plain.locator('#supplier-message').inputValue();
+      expect(question).toContain(copy['sheet.pumpDetail']);
+      expect(question).not.toContain('841350');
+    } finally { await plain.close(); }
+    await page.goto('/'+lang+'/');
+    await page.getByRole('combobox').fill(lang==='en'?'dosing pump':'مضخة جرعات');
+    await page.getByRole('link',{name:copy['search.askMechanism']}).click();
+    await expect(page).toHaveURL(sheet+'#dosing');
+    const confirm=page.locator('[data-pump-confirm]');
+    const message=page.locator('#supplier-message');
+    const tender=page.locator('#tender-enquiry');
+    await expect(tender).toBeHidden();
+    await expect(confirm).not.toBeChecked();
+    expect(await message.inputValue()).toContain(copy['sheet.pumpDetail']);
+    await page.locator('#model-reference').fill('DEMO-05');
+    await page.locator('[data-sheet-language]').selectOption(other);
+    expect(await message.inputValue()).toContain(translated['sheet.pumpDetail']);
+    expect(await message.inputValue()).toContain(translated['sheet.dosingClarify']);
+    expect(await message.inputValue()).not.toContain('841350');
+    await confirm.check();
+    await tender.check();
+    const request=await message.inputValue();
+    for (const term of ['841350','DEMO-05',translated['sheet.askTender'],translated['sheet.askOrigin']]) expect(request).toContain(term);
+    await confirm.uncheck();
+    const reset=await message.inputValue();
+    expect(reset).not.toContain('841350');
+    expect(reset).not.toContain(translated['sheet.askTender']);
+    expect(reset).toContain(translated['sheet.pumpDetail']);
+    await expect(page.locator('[data-print-message]')).toHaveText(reset);
+    await expect(page).toHaveURL(sheet+'#dosing');
+  });
+
+  test(lang+' buyer can choose the requested type without inventing an offered type', async ({page})=>{
+    await page.goto('/'+lang+'/');
+    const input=page.getByRole('combobox');
+    const requirement=page.locator('[data-require]');
+    await input.fill(lang==='ar'?'صمام بوابي':'gate valve');
+    await expect(requirement).toHaveAttribute('href','/'+lang+'/compare/#require-gate');
+    await input.fill('848180');
+    await expect(requirement).toBeHidden();
+    await input.fill(lang==='ar'?'صمام بوابي':'gate valve');
+    await requirement.click();
+    await expect(page.locator('[data-required]')).toHaveValue('gate');
+    for (const key of ['a','b']) await expect(page.locator('[data-quote="'+key+'"] [data-type]')).toHaveValue('unknown');
+    await page.locator('[data-quote="b"] [data-type]').selectOption('ball');
+    await expect(page.locator('[data-quote="b"] [data-mismatch]')).toBeVisible();
+    await page.locator('[data-clear]').click();
+    await expect(page.locator('[data-required]')).toHaveValue('');
+  });
+}

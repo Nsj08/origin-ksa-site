@@ -26,13 +26,16 @@ function requestCopy(locale: Language) {
   const line = (key: string) => t(locale, 'sheet.' + key);
   return {
     lead: line('messageLead').replace('{group}', product.name[locale]).replace('{code}', product.hs6),
+    clarify: product.hs6 === '841350' ? line('pumpClarify') : '',
+    dosing: product.hs6 === '841350' ? line('dosingClarify') : '',
+    mechanism: product.hs6 === '841350' ? line('pumpDetail') : '',
     spec: line(specKey), origin: line('askOrigin'), reference: line('referenceLine'), tender: line('askTender'),
     size: line('sizeLead'), sized: line('askSized'), typed: line('askTyped'), intro: line('typeLead'),
     check: product.hs6 === '848130' ? t(locale,'compare.check') : '',
   };
 }
 const initial = requestCopy(lang);
-const baseMessage = initial.lead + '\n\n' + initial.spec + '\n' + initial.origin;
+const baseMessage = initial.clarify ? initial.clarify + '\n\n' + initial.mechanism : initial.lead + '\n\n' + initial.spec + '\n' + initial.origin;
 const sources = product.makers.map(maker => {
   const profile = makers.find(m => m.groups.length === 1 && m.groups[0] === product.hs6 && m.name.en === maker.name);
   return { maker, scope: profile ? matchingValveTypes(profile.productTypes) : [] };
@@ -49,7 +52,9 @@ const sources = product.makers.map(maker => {
     </header>
     <section class="request" aria-labelledby="supplier-request-title">
       <h2 id="supplier-request-title">{sheet('messageLabel')}</h2>
+      {initial.clarify && <p class="screen-only">{sheet('pumpIntro')}</p>}
       <div class="reference-controls screen-only" data-sheet-controls hidden>
+        {initial.clarify && <label class="tender-choice"><input type="checkbox" data-pump-confirm />{sheet('pumpConfirmed')}</label>}
         {product.hs6==='848180' && <label>{sheet('valveType')}
           <select data-kind>
             <option value="">{sheet('typePrompt')}</option>
@@ -126,7 +131,7 @@ const sources = product.makers.map(maker => {
   .reference-controls input[type="text"] { margin-block: 0.25rem; }
   .tender-choice { display: flex; align-items: center; gap: 0.6rem; min-block-size: 44px; cursor: pointer; }
   .tender-choice input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--accent); }
-  .request textarea { resize: vertical; margin-block: 0.5rem 1rem; background: var(--paper); }
+  .request textarea { field-sizing: content; min-block-size: 8rem; resize: vertical; margin-block: 0.5rem 1rem; background: var(--paper); }
   [data-sheet-result]:empty { margin: 0; }
   .source-summary p { margin-block-end: 0.5rem; }
   .supplier-sheet li { margin-block-end: 0.5rem; }
@@ -155,6 +160,7 @@ const sources = product.makers.map(maker => {
     const message = tools.querySelector<HTMLTextAreaElement>('#supplier-message')!;
     const model = tools.querySelector<HTMLInputElement>('#model-reference')!;
     const tender = tools.querySelector<HTMLInputElement>('#tender-enquiry')!;
+    const confirmed = tools.querySelector<HTMLInputElement>('[data-pump-confirm]');
     const printMessage = tools.querySelector<HTMLElement>('[data-print-message]')!;
     const status = tools.querySelector<HTMLElement>('[data-sheet-result]')!;
     const sendAction = (detail: 'question-sheet-copy' | 'question-sheet-print') => {
@@ -174,11 +180,16 @@ const sources = product.makers.map(maker => {
       const language = output.value;
       const words = JSON.parse(output.selectedOptions[0].dataset.copy!) as Record<string,string>;
       const item = type?.value ? type.selectedOptions[0].dataset[language] : words.check;
-      const lines = [item ? words.intro : words.lead];
+      const clarify = confirmed && !confirmed.checked;
+      tender.disabled = Boolean(clarify);
+      tender.parentElement!.hidden = Boolean(clarify);
+      const question = location.hash === '#dosing' ? words.dosing : words.clarify;
+      const lines = [clarify ? question : item ? words.intro : words.lead];
       if (item) lines.push(item);
       if (dimension) lines.push(words.size + ' — \u2068' + dimension + '\u2069');
       if (reference) lines.push(words.reference + ' — \u2068' + reference + '\u2069');
-      lines.push('', size && item ? (dimension ? words.sized : words.typed) : words.spec, words.origin);
+      if (clarify) lines.push('', words.mechanism);
+      else lines.push('', size && item ? (dimension ? words.sized : words.typed) : words.spec, words.origin);
       const hint = type?.value || (words.check ? 'check' : '');
       compare.setAttribute('href', compare.pathname + (hint ? '#' + encodeURIComponent(hint) : ''));
       for (const scope of scopes) {
@@ -188,7 +199,7 @@ const sources = product.makers.map(maker => {
         pending.hidden = scopes.some(scope => !scope.hidden);
         limit.hidden = !pending.hidden;
       }
-      if (tender.checked) lines.push(words.tender);
+      if (!clarify && tender.checked) lines.push(words.tender);
       for (const node of [message,printMessage]) {
         node.lang = language;
         node.dir = language === 'ar' ? 'rtl' : 'ltr';
@@ -196,6 +207,11 @@ const sources = product.makers.map(maker => {
       message.value = lines.join('\n');
       printMessage.textContent = message.value;
       status.textContent = '';
+    }
+    if (confirmed) {
+      confirmed.checked = false;
+      confirmed.addEventListener('change', updateRequest);
+      window.addEventListener('hashchange', updateRequest);
     }
     size?.addEventListener('input',updateRequest);
     type?.addEventListener('change',updateRequest);

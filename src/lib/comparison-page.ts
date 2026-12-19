@@ -10,7 +10,8 @@ function start(doc: Document, draft?: Draft) {
   const tender = get<HTMLInputElement>(root, '[data-tender]');
   const language = get<HTMLSelectElement>(root, '[data-output]');
   const required = get<HTMLSelectElement>(root, '[data-required]');
-  required.value = draft?.required ?? '';
+  const requested = [...required.options].find(option => option.value && location.hash === '#require-' + option.value);
+  required.value = draft?.required ?? requested?.value ?? '';
   let explicitOutput = draft?.output;
   language.value = explicitOutput ?? doc.documentElement.lang;
   const messages = JSON.parse(root.dataset.messages!) as Record<string,Record<string,string>>;

@@ -29,6 +29,11 @@ const browse = url(`${lang}/browse/`);
       <button class="search-submit" type="submit">{t(lang,'search.action')}</button>
     </div>
     <div class="search-results" data-panel hidden>
+      <div class="search-message" data-context-action hidden>
+        <a class="touch-link" data-pump-question hidden href={url(lang+'/supplier-questions/841350/')}>{t(lang,'search.askMechanism')}</a>
+        <a class="touch-link" data-require hidden data-label={t(lang,'search.requireValve')}
+          data-types={JSON.stringify(Object.fromEntries(['gate','ball','butterfly','globe'].map(type=>[type,t(lang,'compare.'+type)])))}></a>
+      </div>
       <ul role="listbox" id="product-search-results" aria-label={t(lang,'search.count')} hidden></ul>
       <div class="search-message" data-loading hidden>{t(lang,'search.loading')}</div>
       <div class="search-message" data-empty hidden>
@@ -61,6 +66,7 @@ const browse = url(`${lang}/browse/`);
 </origin-search>
 <script>
   import { createSearch, prepareSearchQuery, type SearchEntry } from '../lib/search-rank';
+  import { matchingValveTypes } from '../lib/valve-types';
   import { prefilledFeedbackUrl } from '../lib/feedback';
   import { countEvent } from '../lib/analytics';
   class OriginSearch extends HTMLElement {
@@ -75,6 +81,10 @@ const browse = url(`${lang}/browse/`);
       const defaultMessage = emptyMessage.textContent;
       const nextStep = empty.querySelector<HTMLAnchorElement>('[data-next-step]')!;
       const comparisonPath = nextStep.getAttribute('href')!;
+      const action = this.querySelector<HTMLElement>('[data-context-action]')!;
+      const askPump = action.querySelector<HTMLAnchorElement>('[data-pump-question]')!;
+      const requirement = action.querySelector<HTMLAnchorElement>('[data-require]')!;
+      const valveNames = JSON.parse(requirement.dataset.types!) as Record<string,string>;
       const error = this.querySelector<HTMLElement>('[data-error]')!;
       const announcement = this.querySelector<HTMLElement>('[data-announcement]')!;
       const lang = this.dataset.lang === 'ar' ? 'ar' : 'en';
@@ -118,6 +128,7 @@ const browse = url(`${lang}/browse/`);
       }
 
       function reset() {
+        action.hidden = askPump.hidden = requirement.hidden = true;
         list.replaceChildren();
         links = [];
         select(-1);
@@ -170,7 +181,21 @@ const browse = url(`${lang}/browse/`);
                 ? `${this.dataset.group}: ${item.names[lang]} (${item.hs6}). ${this.dataset.note}`
                 : item.hs6;
               if (!ambiguous && item.hs6 === '841370' && item.isAlias) secondary.textContent += ' ' + this.dataset.fit;
-              if (item.hs6 === '841350' && item.isAlias) secondary.textContent += ' ' + this.dataset.dosing;
+              if (item.hs6 === '841350' && item.isAlias) {
+                secondary.textContent = this.dataset.dosing + ' ' + item.names[lang] + ' (841350)';
+                // Only forward an explicit dosing intent, never the query or model text.
+                askPump.hash = prepared.query === 'dosing pump' || prepared.query === 'مضخه حقن' ? 'dosing' : '';
+                action.hidden = askPump.hidden = false;
+              }
+              if (item.hs6 === '848180' && matches.length === 1) {
+                // A searched type is only a requirement if the buyer explicitly chooses this link.
+                const [kind] = matchingValveTypes([{en:prepared.query,ar:prepared.query}]);
+                if (kind) {
+                  requirement.href = comparisonPath + '#require-' + kind;
+                  requirement.textContent = requirement.dataset.label!.replace('{type}', valveNames[kind]);
+                  action.hidden = requirement.hidden = false;
+                }
+              }
               anchor.id = `product-result-${item.hs6}`;
             }
             anchor.href = item.hrefs[lang];

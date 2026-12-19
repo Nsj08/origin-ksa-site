@@ -28,7 +28,7 @@
 .quotation fieldset label:hover { background: var(--paper); }
 .quotation .remaining { padding-block: .5rem; font-weight: 600; color: var(--accent); }
 .quotation h3 { margin-block: 1rem .55rem; }
-.quotation textarea { margin-block-end: .75rem; resize: vertical; line-height: 1.5; }
+.quotation textarea { field-sizing: content; min-block-size: 8rem; margin-block-end: .75rem; resize: vertical; line-height: 1.5; }
 .quotation [data-result] { margin-inline-start: .5rem; }
 .comparison-warning p, .quote-source .mismatch { background: var(--mid-bg); color: var(--mid-ink); padding: .65rem 1rem; font-weight: 600; }
 /* Keep corresponding sections aligned when only one quote has a source. */

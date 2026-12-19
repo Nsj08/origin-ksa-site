@@ -92,6 +92,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <h1 itemprop={hasDataset ? 'name' : undefined}>{name}</h1>
       <p itemprop={hasDataset ? 'description' : undefined}>{description}</p>
       <p class="source-note">{p('code')}{' '}<bdi>{product.hs6}</bdi> · {p('codeHelp')}</p>
+      {product.hs6 === '841350' && <p><strong>{t(lang,'sheet.pumpIntro')}</strong></p>}
       <div class="buyer-links screen-only">
         {filterMakers && <a class="touch-link" href="#makers">{t(lang,'makerFilter.jump')}</a>}
         <a class="touch-link" data-sheet-link href={href(`supplier-questions/${product.hs6}/`)}>{t(lang,'sheet.title')}</a>

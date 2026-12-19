@@ -71,7 +71,18 @@ for (const lang of ['en','ar'] as const) {
       expect(question).not.toContain('841350');
     } finally { await plain.close(); }
     await page.goto('/'+lang+'/');
-    await page.getByRole('combobox').fill(lang==='en'?'dosing pump':'مضخة جرعات');
+    const search=page.getByRole('combobox');
+    const action=page.getByRole('link',{name:copy['search.askMechanism']});
+    for (const query of ['طرمبة جرعات','مضخة حقن','مضخة جرعات','طرمبة حقن']) {
+      await search.fill(query);
+      await expect(action).toHaveAttribute('href',query.includes('جرعات')?sheet+'#dosing':sheet);
+      if (query.includes('جرعات')) await expect(page.getByRole('option').first()).toContainText(copy['compare.dosing']);
+    }
+    await action.click();
+    expect(await page.locator('#supplier-message').inputValue()).toContain(copy['sheet.pumpClarify']);
+    expect(await page.locator('#supplier-message').inputValue()).not.toContain(copy['sheet.dosingClarify']);
+    await page.goto('/'+lang+'/');
+    await search.fill(lang==='en'?'dosing pump':'مضخة جرعات');
     await page.getByRole('link',{name:copy['search.askMechanism']}).click();
     await expect(page).toHaveURL(sheet+'#dosing');
     const confirm=page.locator('[data-pump-confirm]');

@@ -15,6 +15,7 @@ const browse = url(`${lang}/browse/`);
   data-note={t(lang,'search.note')}
   data-water={t(lang,'search.water')}
   data-dosing={t(lang,'search.dosingNote')}
+  data-dosing-name={t(lang,'compare.dosing')}
   data-maker={t(lang,'search.maker')}
   data-count={t(lang,'search.count')}
   data-browse={browse}
@@ -66,9 +67,11 @@ const browse = url(`${lang}/browse/`);
 </origin-search>
 <script>
   import { createSearch, prepareSearchQuery, type SearchEntry } from '../lib/search-rank';
+  import { normalizeSearchQuery } from '../lib/search-normalize';
   import { matchingValveTypes } from '../lib/valve-types';
   import { prefilledFeedbackUrl } from '../lib/feedback';
   import { countEvent } from '../lib/analytics';
+  const dosingQueries = new Set(['dosing pump','مضخة جرعات','طرمبة جرعات'].map(normalizeSearchQuery));
   class OriginSearch extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector('form')!;
@@ -148,7 +151,8 @@ const browse = url(`${lang}/browse/`);
 
       const search = async () => {
         input.dir = input.value ? 'auto' : lang === 'ar' ? 'rtl' : 'ltr';
-        const prepared = prepareSearchQuery(input.value);
+        const entered = input.value;
+        const prepared = prepareSearchQuery(entered);
         const {words, ambiguous} = prepared;
         const request = ++current;
         reset();
@@ -184,7 +188,12 @@ const browse = url(`${lang}/browse/`);
               if (item.hs6 === '841350' && item.isAlias) {
                 secondary.textContent = this.dataset.dosing + ' ' + item.names[lang] + ' (841350)';
                 // Only forward an explicit dosing intent, never the query or model text.
-                askPump.hash = prepared.query === 'dosing pump' || prepared.query === 'مضخه حقن' ? 'dosing' : '';
+                const dosing = dosingQueries.has(normalizeSearchQuery(entered));
+                if (dosing) {
+                  primary.textContent = this.dataset.dosingName!;
+                  primary.lang = lang;
+                }
+                askPump.hash = dosing ? 'dosing' : '';
                 action.hidden = askPump.hidden = false;
               }
               if (item.hs6 === '848180' && matches.length === 1) {

@@ -203,6 +203,10 @@ test('English and Arabic print summaries fit one A4 page', async ({page, browser
       const route = `/${lang}/product/${hs6}/`;
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
+      const citation = page.locator('.product-body .source-note:visible:has(a[data-origin-count="official-link"])');
+      await expect(citation, route).toHaveCount(1);
+      await expect(citation.locator('a'), route).toHaveCount(2);
+      await expect(page.locator('.product-body p.print-only a'), route).toBeVisible();
       const pdf = await page.pdf({format:'A4', preferCSSPageSize:true});
       expect.soft(pdf.toString('latin1'), route).toMatch(/\/Count 1\b/);
     }

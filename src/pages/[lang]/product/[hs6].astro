@@ -163,7 +163,8 @@ const hasDataset = Boolean(latest && product.source.accessed);
         <h2>{p('guidance')}</h2>
         <p>{filterMakers ? p('typesOnly') : guide[approvedMakers.length ? 'makerConfirmed' : 'makerPending'][lang]} {guide[latest?.risk === 'high' ? 'risk' : 'imports'][lang]} {guide[listReviewed ? 'listConfirmed' : 'listPending'][lang]}</p>
       </section>
-      {latest && <div class="print-only"><TradeSource hs6={product.hs6} lang={lang} source={product.source} year={latest.year} accessed={latest.accessed} calculated /></div>}
+      {/* The scenario already prints this same citation when available. */}
+      {latest && !scenario && <div class="print-only"><TradeSource hs6={product.hs6} lang={lang} source={product.source} year={latest.year} accessed={latest.accessed} calculated /></div>}
       <ImportChart lang={lang} product={product} />
       <Trend lang={lang} product={product} />
       <section class="panel">

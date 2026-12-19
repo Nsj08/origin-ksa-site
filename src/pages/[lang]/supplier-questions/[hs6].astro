@@ -33,9 +33,10 @@ function requestCopy(locale: Language) {
 }
 const initial = requestCopy(lang);
 const baseMessage = initial.lead + '\n\n' + initial.spec + '\n' + initial.origin;
-const maker = product.makers[0];
-const profile = makers.find(m=>m.groups.length===1 && m.groups[0]===product.hs6 && m.name.en===maker?.name);
-const scope = profile ? matchingValveTypes(profile.productTypes) : [];
+const sources = product.makers.map(maker => {
+  const profile = makers.find(m => m.groups.length === 1 && m.groups[0] === product.hs6 && m.name.en === maker.name);
+  return { maker, scope: profile ? matchingValveTypes(profile.productTypes) : [] };
+});
 ---
 <Layout lang={lang} path={path} title={sheet('title') + ' · ' + product.name[lang]} description={sheet('exactModel')}>
   <article class="wrap reading-page supplier-sheet" data-question-sheet>
@@ -80,15 +81,16 @@ const scope = profile ? matchingValveTypes(profile.productTypes) : [];
     </section>
     <section class="source-summary" aria-labelledby="sheet-evidence">
       <h2 id="sheet-evidence">{sheet('evidenceTitle')}</h2>
-      {maker ? <div data-scope={scope.join(' ')}>
+      {sources.map(({maker, scope}) => <div data-scope={scope.join(' ')}>
         <p><strong><bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi></strong></p>
         <p>{lang === 'ar' && maker.claim_ar ? maker.claim_ar : maker.claim}</p>
         <p class="source-note"><a href={maker.source} rel="noopener noreferrer" data-origin-count="maker-source">{sheet('makerSource')}</a>
           {' · '}{t(lang,'common.checked')}{' '}<time datetime={maker.checked}><bdi>{maker.checked}</bdi></time></p>
-        <p>{sheet(product.hs6 === '848180' ? 'broadValveLimit' : 'evidenceLimit')}</p>
-        {product.makers.length > 1 && <a class="touch-link" href={url(productPath) + '#makers'}>{sheet('moreEvidence')}</a>}
-      </div> : <p>{sheet('noEvidence')}</p>}
-      {maker && <p hidden data-uncovered>{t(lang,'compare.uncovered')}</p>}
+      </div>)}
+      {sources.length ? <>
+        <p data-scope-limit>{sheet(product.hs6 === '848180' ? 'broadValveLimit' : 'evidenceLimit')}</p>
+        <p hidden data-uncovered>{t(lang,'compare.uncovered')}</p>
+      </> : <p>{sheet('noEvidence')}</p>}
     </section>
     <section aria-labelledby="sheet-checklist">
       <h2 id="sheet-checklist">{sheet('checklist')}</h2>
@@ -130,13 +132,18 @@ const scope = profile ? matchingValveTypes(profile.productTypes) : [];
   .supplier-sheet li { margin-block-end: 0.5rem; }
   @media print {
     .supplier-sheet { padding-block: 0; }
-    .supplier-sheet h1 { font-size: 23pt; }
-    .supplier-sheet h2 { margin-block: 8pt 4pt; font-size: 13pt; }
-    .request { margin-block: 8pt; padding: 6pt 9pt; }
+    .supplier-sheet h1 { font-size: 20pt; }
+    .supplier-sheet :is(p, li) { font-size: 10pt; line-height: 1.28; margin-block: 0 2pt; }
+    :global([dir=rtl]) .supplier-sheet :is(p, li) { line-height: 1.38; }
+    .supplier-sheet .source-note { font-size: 9pt; }
+    .supplier-sheet ol { margin-block: 2pt; }
+    [data-scope] { break-inside: avoid; }
+    .supplier-sheet h2 { margin-block: 5pt 3pt; font-size: 12pt; }
+    .request { margin-block: 5pt; padding: 4pt 8pt; }
     .request h2 { margin-block-start: 0; }
     .print-message { white-space: pre-line; overflow-wrap: anywhere; }
     .supplier-sheet li { margin-block-end: 2pt; break-inside: avoid; }
-    .source-summary p { margin-block-end: 3pt; }
+    .source-summary p { margin-block-end: 2pt; }
   }
 </style>
 <script>
@@ -156,7 +163,8 @@ const scope = profile ? matchingValveTypes(profile.productTypes) : [];
     const output = tools.querySelector<HTMLSelectElement>('[data-sheet-language]')!;
     const size = tools.querySelector<HTMLInputElement>('[data-size]');
     const type = tools.querySelector<HTMLSelectElement>('[data-kind]');
-    const scope = tools.querySelector<HTMLElement>('[data-scope]');
+    const scopes = [...tools.querySelectorAll<HTMLElement>('[data-scope]')];
+    const limit = tools.querySelector<HTMLElement>('[data-scope-limit]');
     const pending = tools.querySelector<HTMLElement>('[data-uncovered]');
     const compare = tools.querySelector<HTMLAnchorElement>('[data-compare-link]')!;
     if (type && [...type.options].some(o=>o.value===location.hash.slice(1))) type.value = location.hash.slice(1);
@@ -173,9 +181,12 @@ const scope = profile ? matchingValveTypes(profile.productTypes) : [];
       lines.push('', size && item ? (dimension ? words.sized : words.typed) : words.spec, words.origin);
       const hint = type?.value || (words.check ? 'check' : '');
       compare.setAttribute('href', compare.pathname + (hint ? '#' + encodeURIComponent(hint) : ''));
-      if (scope && pending) {
+      for (const scope of scopes) {
         scope.hidden = Boolean(type?.value && !scope.dataset.scope!.split(' ').includes(type.value));
-        pending.hidden = !scope.hidden;
+      }
+      if (pending && limit) {
+        pending.hidden = scopes.some(scope => !scope.hidden);
+        limit.hidden = !pending.hidden;
       }
       if (tender.checked) lines.push(words.tender);
       for (const node of [message,printMessage]) {

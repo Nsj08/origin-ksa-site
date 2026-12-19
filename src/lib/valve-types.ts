@@ -2,7 +2,7 @@ import { normalize } from './search-normalize';
 
 export const valveTypes = {
   gate: ['gate valve','gate valves','صمام بوابي','صمامات بوابية','صمام بوابة'],
-  ball: ['ball valve','ball valves','صمام كروي','صمامات كروية'],
+  ball: ['ball valve','ball valves','industrial ball valves','صمام كروي','صمامات كروية','صمامات كروية صناعية'],
   butterfly: ['butterfly valve','butterfly valves','صمام فراشة','صمامات فراشة'],
   globe: ['globe valve','globe valves','صمام غلوب','صمامات غلوب'],
 } as const;

@@ -46,7 +46,9 @@ const approvedMakers = product.makers;
 const makerTypes = new Map(searchMakers([product]).filter(maker=>maker.groups.includes(product.hs6))
   .map(maker=>[maker.name.en,matchingValveTypes(maker.productTypes).join(' ')]));
 const filterMakers = product.hs6 === '848180' && approvedMakers.length > 0;
-const knownTypes = [...new Set(approvedMakers.flatMap(maker => (makerTypes.get(maker.name) || '').split(' ').filter(Boolean)))];
+const knownTypes = [...new Set(searchMakers([product])
+  .filter(maker => maker.groups.length === 1 && maker.groups[0] === product.hs6 && approvedMakers.some(row => row.name === maker.name.en))
+  .flatMap(maker => maker.productTypes.map(label => label[lang])))];
 const MakerTableWrapper = filterMakers ? MakerTypeFilter : Fragment;
 
 const list = product.lcgpa;
@@ -99,7 +101,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
       <h2 class="visually-hidden" id="answer-strip">{p('answers')}</h2>
       <div class="answer-grid">
         <Answer lang={lang} question={p(approvedMakers.length ? 'factoryScope' : 'makersQ')} status={approvedMakers.length ? p('checkModel') : p('makerPending')} kind="pending">
-          <p>{approvedMakers.length ? (knownTypes.map(type=>t(lang,'makerFilter.'+type)).join(' · ') || p('groupOnly')) : p('makerEmpty')}</p>
+          <p>{approvedMakers.length ? (knownTypes.join(' · ') || p('groupOnly')) : p('makerEmpty')}</p>
           <div slot="evidence">
             <p>{p('makerEvidence')}</p>
             {approvedMakers.length > 0 && <a class="touch-link" href="#makers">{p('makers')}</a>}
@@ -116,7 +118,7 @@ const hasDataset = Boolean(latest && product.source.accessed);
             {latest?.reason === 'top1' && latest.top1 !== null && latest.risk && <p>{p('shareBand').replace('{share}',percent(latest.top1,lang)).replace('{label}',p(latest.risk)).replace('{threshold}',percent(latest.risk === 'high' ? 0.5 : 0.3,lang))}</p>}
             <p>{p('riskNote')}</p><TradeSource hs6={product.hs6} lang={lang} source={product.source} year={latest?.year} accessed={latest?.accessed} calculated /><a class="touch-link" href={href('methods/')}>{p('methods')}</a></div>
         </Answer>
-        <Answer lang={lang} question={p('listQ')} status={t(lang,listStatus)} kind={listReviewed ? list.status === 'listed' ? 'confirmed' : 'recorded' : 'pending'}>
+        <Answer lang={lang} question={p('listQ')} status={t(lang,listStatus)} kind={listReviewed ? 'recorded' : 'pending'}>
           {listReviewed
             ? <p data-list-hs={product.hs6} data-list-status={list.status}>{list.items?.length ? p('reviewedItems').replace('{n}', String(list.items.length)) : lang === 'ar' ? list.claim_ar || list.claim : list.claim} · {p('listScope')}{list.document_date && <> · <bdi dir="ltr">{list.document_date}</bdi></>}</p>
             : <p>{p('listPendingAnswer')}</p>}

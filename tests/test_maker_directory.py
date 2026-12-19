@@ -21,6 +21,26 @@ def test_public_fields_scope_and_revocation():
     assert project_directory([dict(row, claim="different scope") for row in published], profiles) == []
 
 
+def test_valve_maker_approvals_are_independent():
+    profiles = json.loads((ROOT / "review/maker-profiles.json").read_text())
+    with (ROOT / "review/approved/makers.csv").open() as file:
+        rows = list(csv.DictReader(file))
+    directory = {maker["id"]: maker for maker in project_directory(rows, profiles)}
+    avk = directory["avk-saudi"]
+    oms = directory["oms-saleri-saudia"]
+    assert avk["groups"] == oms["groups"] == ["848180"]
+    assert avk["city"] == {"en": "Jeddah", "ar": "جدة"}
+    assert {kind["en"] for kind in avk["productTypes"]} == {"Gate valves", "Butterfly valves"}
+    assert oms["city"] == {"en": "Dammam", "ar": "الدمام"}
+    assert oms["productTypes"] == [{"en": "Industrial ball valves", "ar": "صمامات كروية صناعية"}]
+    for maker in (avk, oms):
+        expected = {key: value for key, value in directory.items() if key != maker["id"]}
+        for change in ({"approved": ""}, {"approved": "Yes"}, {"claim_ar": "نطاق مختلف"},
+                       {"source": "https://example.org/other-facility"}):
+            edited = [dict(row, **change) if row["name"] == maker["name"]["en"] else row for row in rows]
+            assert {record["id"]: record for record in project_directory(edited, profiles)} == expected
+
+
 def test_source_checker_only_reports():
     rec = {"id": "example", "source": "https://example.org", "recheck": "2026-11-01"}
     assert not findings([rec], date(2026, 1, 1), lambda _: True)

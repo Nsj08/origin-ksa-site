@@ -39,7 +39,13 @@ for (const lang of ['en','ar'] as const) {
     await expect(first.locator('[data-type]')).toHaveValue('gate');
     await expect(first.locator('[data-note="covered"]')).toBeVisible();
     await expect(second.locator('[data-type]')).toHaveValue('ball');
+    await expect(second.locator('[data-note="covered"]')).toBeVisible();
+    await expect(second.locator('[data-types]:visible')).toContainText('OMS');
+    await expect(first.locator('[data-types]:visible')).toContainText('AVK');
+    await second.locator('[data-type]').selectOption('globe');
     await expect(second.locator('[data-note="uncovered"]')).toBeVisible();
+    await expect(second.locator('[data-types]:visible')).toHaveCount(0);
+    await second.locator('[data-type]').selectOption('ball');
     await expect(second.locator('[data-mismatch]')).toBeVisible();
     expect(await second.locator('textarea').inputValue()).toContain(copy['compare.requote'].replace('{type}',copy['compare.gate']));
     await expect(page.locator('[data-doc]:checked')).toHaveCount(0);
@@ -64,8 +70,11 @@ for (const lang of ['en','ar'] as const) {
     await search.fill(copy['search.example.ball']);
     await page.locator('#product-result-848180').click();
     await page.getByRole('link',{name:copy['makerFilter.jump']}).click();
-    await page.locator('#makers select').selectOption('ball');
+    await page.locator('#makers select').selectOption('globe');
     await expect(page.locator('[data-no-maker-type]')).toBeVisible();
+    await page.locator('#makers select').selectOption('ball');
+    await expect(page.locator('[data-no-maker-type]')).toBeHidden();
+    await expect(page.locator('[data-maker-hs]:visible')).toContainText('OMS');
     await expect(page.locator('[data-carry]')).toHaveText(copy['makerFilter.carry']);
     await expect(page.locator('[data-carry]')).toBeVisible();
     await page.locator('[data-compare-link]').click();

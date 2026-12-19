@@ -19,5 +19,25 @@
       }
     ],
     "recheck": "2027-11-18"
+  },
+  {
+    "id": "oms-saleri-saudia",
+    "claimKey": "503a5d2fde04a63164ed4810d82f06a96effb76c6342bb5e79cd11ec2aa66cd7",
+    "city": {
+      "en": "Dammam",
+      "ar": "الدمام"
+    },
+    "zone": {
+      "en": "Second Industrial City (MODON)",
+      "ar": "المدينة الصناعية الثانية"
+    },
+    "activity": "manufactures",
+    "productTypes": [
+      {
+        "en": "Industrial ball valves",
+        "ar": "صمامات كروية صناعية"
+      }
+    ],
+    "recheck": "2027-03-07"
   }
 ]

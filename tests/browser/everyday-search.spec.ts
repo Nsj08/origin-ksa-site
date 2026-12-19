@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test';
 
 import en from '../../src/i18n/en.json' with {type:'json'};
 import ar from '../../src/i18n/ar.json' with {type:'json'};
+import directory from '../../src/data/makers.json' with {type:'json'};
 
-for (const lang of ['en', 'ar']) {
+for (const lang of ['en', 'ar'] as const) {
   test(`${lang} water search offers a likely group and keeps the mechanism guidance`, async ({page}) => {
     await page.goto(`/${lang}/`);
     const input = page.getByRole('combobox');
@@ -67,20 +68,38 @@ for (const lang of ['en', 'ar']) {
     const result = page.getByRole('option').first();
     await expect(result).toContainText('AVK Saudi');
     await expect(result).toHaveAttribute('href',new RegExp(`^/${lang}/(?:product/848180/#makers|maker/[a-z0-9-]+/)$`));
+    const maker = directory.find(m=>m.id==='oms-saleri-saudia')!;
+    await input.fill(maker.name[lang]);
+    await expect(result).toContainText(maker.name[lang]);
+    await expect(result).toHaveAttribute('href',`/${lang}/maker/${maker.id}/`);
     await page.goto(`/${lang}/product/848180/#makers`);
     const makers = page.locator('#makers');
     const filter = makers.getByRole('combobox');
     const avk=makers.getByRole('row').filter({hasText:'AVK Saudi'});
+    const oms=makers.getByRole('row').filter({hasText:maker.name[lang]});
     await expect(avk).toBeVisible();
-    await filter.selectOption('gate');
-    await expect(avk).toBeVisible();
-    await filter.selectOption('butterfly');
-    await expect(avk).toBeVisible();
+    await expect(oms).toBeVisible();
+    for (const type of ['gate','butterfly']) {
+      await filter.selectOption(type);
+      await expect(avk).toBeVisible();
+      await expect(oms).toBeHidden();
+      await expect(makers.getByRole('status')).toBeHidden();
+    }
     await filter.selectOption('ball');
+    await expect(makers.getByRole('status')).toBeHidden();
+    await expect(avk).toBeHidden();
+    await expect(oms).toBeVisible();
+    await expect(oms).toContainText(maker.claim[lang]);
+    await expect(oms.locator('[data-origin-count="maker-source"]')).toHaveAttribute('href',maker.source);
+    await filter.selectOption('globe');
     await expect(makers.getByRole('status')).toBeVisible();
     await expect(avk).toBeHidden();
+    await expect(oms).toBeHidden();
+    await expect(makers.locator('[data-maker-hs]:visible')).toHaveCount(0);
     await filter.selectOption('');
     await expect(avk).toBeVisible();
+    await expect(oms).toBeVisible();
+    await expect(makers.getByRole('status')).toBeHidden();
   });
 
   test(`${lang} ball valve plurals and sizes resolve to 848180 with keyboard navigation`, async ({ page }) => {

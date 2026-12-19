@@ -4,7 +4,7 @@
     "intro":"Origin KSA brings public information on pumps and valves into one place. You can use it to check for published evidence of Saudi manufacturing, see where reported imports come from, and find the official list for government procurement.",
     "story":"I’m Nawaf Aljasser, a student in Riyadh planning to study engineering.",
     "independence":"Origin KSA is an independent student project. It is not affiliated with or endorsed by LCGPA, the Ministry of Industry and Mineral Resources, the Saudi Export Development Authority, the Made in Saudi programme, UN Comtrade, or any company listed.",
-    "ai":"OpenAI Codex designed and coded the site using a brief prepared with Anthropic’s Claude. Codex also drafted the English and Arabic text. I set the project’s goals and rules. Public company entries and list matches require my approval.",
+    "ai":"OpenAI Codex designed and coded the site using a brief prepared with Anthropic’s Claude. Codex also drafted the English and Arabic text. I set the project’s goals and rules. Codex also helped check company records and Mandatory List examples against published sources. I decide what goes live.",
     "cite":"Cite Origin KSA, the page title and URL, and your access date. For a trade figure, also include the product code, reporting year and original UN Comtrade source shown on the page."
   },
   "ar": {
@@ -12,7 +12,7 @@
     "intro":"يجمع «منشأ» معلومات منشورة عن المضخات والصمامات. يمكنك الرجوع إلى مصادر عن تصنيعها في السعودية، ومعرفة البلدان التي استوردت منها المملكة بحسب بيانات الواردات، والاطلاع على القائمة الإلزامية للمنتجات الوطنية في المشتريات الحكومية.",
     "story":"أنا نواف الجاسر، طالب من الرياض وأخطط لدراسة الهندسة.",
     "independence":"«منشأ» مشروع طلابي مستقل. لا يتبع أيًّا من الجهات التالية ولا يحظى بتأييدها: هيئة المحتوى المحلي والمشتريات الحكومية، ووزارة الصناعة والثروة المعدنية، وهيئة تنمية الصادرات السعودية، وبرنامج «صنع في السعودية»، وقاعدة بيانات الأمم المتحدة للتجارة الدولية. وينطبق ذلك أيضًا على الشركات المذكورة في الموقع.",
-    "ai":"صممت أداة Codex من OpenAI الموقع وبرمجته، وكتبت مسودات نصوصه بالعربية والإنجليزية، استنادًا إلى وصف للمشروع أُعدّ بمساعدة Claude من Anthropic. أنا من حدّد أهداف المشروع وقواعده. وأراجع بنفسي كل سجل مصنّع وكل مطابقة لبند في القائمة الإلزامية قبل الموافقة على نشرها.",
+    "ai":"صممت أداة Codex من OpenAI الموقع وبرمجته، وكتبت مسودات نصوصه بالعربية والإنجليزية، استنادًا إلى وصف للمشروع أُعدّ بمساعدة Claude من Anthropic. أنا من حدّد أهداف المشروع وقواعده. وساعدتني أداة Codex في مراجعة سجلات المصنّعين وأمثلة من القائمة الإلزامية بالرجوع إلى المصادر المنشورة. والقرار النهائي بشأن ما يُنشر على الموقع لي.",
     "cite":"عند الاستشهاد بالموقع، اذكر اسمه «منشأ» وعنوان الصفحة ورابطها وتاريخ اطلاعك عليها. وإذا استشهدت برقم عن الواردات، فأضف الرمز الجمركي وسنة البيانات ومصدرها الأصلي في قاعدة الأمم المتحدة للتجارة الدولية كما يرد في الصفحة."
   }
 }

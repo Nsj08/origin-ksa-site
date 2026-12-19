@@ -2,6 +2,7 @@ import {expect, test} from '@playwright/test';
 import en from '../../src/i18n/en.json' with {type:'json'};
 import ar from '../../src/i18n/ar.json' with {type:'json'};
 import products from '../../src/data/products.json' with {type:'json'};
+import makers from '../../src/data/makers.json' with {type:'json'};
 
 test.use({viewport:{width:375,height:812}});
 
@@ -10,7 +11,7 @@ for (const lang of ['en','ar'] as const) {
 
   test(`${lang} prepares a private model-specific enquiry and preserves the maker claim’s scope`, async ({page}) => {
     const reference = 'P-241/B <b>buyer-ref-8176</b> $&';
-    const [maker] = products.find(row => row.hs6 === '848180')!.makers;
+    const records = products.find(row => row.hs6 === '848180')!.makers;
     const copied: string[] = [];
     await page.exposeFunction('captureSupplierClipboard',(value: string) => { copied.push(value); });
     await page.addInitScript(() => {
@@ -19,8 +20,14 @@ for (const lang of ['en','ar'] as const) {
     });
     await page.goto(`/${lang}/supplier-questions/848180/`);
     const evidence = page.getByRole('region',{name:copy['sheet.evidenceTitle']});
-    await expect(evidence.getByText(lang === 'ar' ? maker.claim_ar : maker.claim,{exact:true})).toBeVisible();
-    await expect(evidence.getByRole('link',{name:copy['sheet.makerSource']})).toHaveAttribute('href',maker.source);
+    await expect(evidence.locator('[data-scope]:visible')).toHaveCount(records.length);
+    for (const maker of records) {
+      const claim = lang === 'ar' ? maker.claim_ar : maker.claim;
+      const row = evidence.locator('[data-scope]').filter({hasText:claim});
+      await expect(row.getByText(claim,{exact:true})).toBeVisible();
+      await expect(row.getByRole('link',{name:copy['sheet.makerSource']})).toHaveAttribute('href',maker.source);
+    }
+    await expect(evidence.locator('[data-uncovered]')).toBeHidden();
     await expect(evidence).toContainText(copy['sheet.broadValveLimit']);
 
     const requests: string[] = [];
@@ -94,7 +101,12 @@ for (const lang of ['en','ar'] as const) {
         expect(translated).toContain(words[code==='841370'?'sheet.askPump':code==='841391'?'sheet.askPart':'sheet.askElevator']);
         expect(translated).toContain(products.find(p=>p.hs6===code)!.name[other]);
       }
-      if (code==='848180') await expect(page.locator('[data-uncovered]')).toBeVisible();
+      if (code==='848180') {
+        const oms = makers.find(m=>m.id==='oms-saleri-saudia')!;
+        await expect(page.locator('[data-uncovered]')).toBeHidden();
+        await expect(page.locator('[data-scope]:visible')).toContainText(oms.claim[lang]);
+        expect(translated).not.toContain(oms.name[other]);
+      }
       await expect(page.locator('[data-print-message]')).toHaveText(translated);
       await expect(page.locator('[data-print-message]')).toHaveAttribute('lang',other);
       await page.locator('[data-question-sheet-copy]').click();
@@ -102,6 +114,15 @@ for (const lang of ['en','ar'] as const) {
       await field.selectOption(lang);
       await expect(message).toHaveValue(before);
       await expect(page.locator('#tender-enquiry')).toBeChecked();
+      if (code==='848180') {
+        await page.locator('[data-kind]').selectOption('globe');
+        await expect(page.locator('[data-uncovered]')).toBeVisible();
+        await expect(page.locator('[data-scope]:visible')).toHaveCount(0);
+        await field.selectOption(other);
+        expect(await message.inputValue()).toContain(words['compare.globe']);
+        await expect(page.locator('[data-uncovered]')).toBeVisible();
+        await expect(page.getByRole('link',{name:copy['sheet.makerSource']})).toHaveCount(0);
+      }
       expect(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage,history.state]))).not.toContain(ref);
       expect(page.url()).not.toContain(ref);
     }

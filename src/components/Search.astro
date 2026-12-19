@@ -86,6 +86,7 @@ const browse = url(`${lang}/browse/`);
       const comparisonPath = nextStep.getAttribute('href')!;
       const action = this.querySelector<HTMLElement>('[data-context-action]')!;
       const askPump = action.querySelector<HTMLAnchorElement>('[data-pump-question]')!;
+      const pumpPath = askPump.getAttribute('href')!.split('#')[0];
       const requirement = action.querySelector<HTMLAnchorElement>('[data-require]')!;
       const valveNames = JSON.parse(requirement.dataset.types!) as Record<string,string>;
       const error = this.querySelector<HTMLElement>('[data-error]')!;
@@ -193,7 +194,7 @@ const browse = url(`${lang}/browse/`);
                   primary.textContent = this.dataset.dosingName!;
                   primary.lang = lang;
                 }
-                askPump.hash = dosing ? 'dosing' : '';
+                askPump.setAttribute('href', dosing ? pumpPath + '#dosing' : pumpPath);
                 action.hidden = askPump.hidden = false;
               }
               if (item.hs6 === '848180' && matches.length === 1) {

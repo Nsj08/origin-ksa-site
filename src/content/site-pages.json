@@ -2,8 +2,7 @@
   "en": {
     "changelog": {
       "title": "Changelog",
-      "intro": "Changes to coverage and the method are recorded here. Check a product page for the date its trade data was retrieved.",
-      "initial": "This version covers pumps, valves and their parts. It adds bilingual search, reported import origins and values, concentration labels, supplier-stop illustrations and a process for reviewing local evidence."
+      "intro": "Changes to coverage and the method are recorded here. Check a product page for the date its trade data was retrieved."
     },
     "impact": {
       "title": "Impact",
@@ -15,13 +14,12 @@
   "ar": {
     "changelog": {
       "title": "سجل التغييرات",
-      "intro": "نسجل هنا التغييرات في نطاق الموقع والمنهجية. راجع صفحة المنتج لمعرفة تاريخ جلب بيانات الواردات الخاصة به.",
-      "initial": "تشمل هذه النسخة المضخات والصمامات وأجزاءها. وتتيح البحث باللغتين، وتعرض مصادر الواردات وقيمها وتصنيف تركّزها ومثالًا افتراضيًا لتوقف أكبر مورّد. كما تتيح للمالك مراجعة أدلة التصنيع المحلي."
+      "intro": "نسجّل هنا ما تغيّر في الفئات التي يغطيها الموقع وفي طريقة حساب المؤشرات. وتجد في صفحة كل منتج تاريخ الحصول على بيانات وارداته."
     },
     "impact": {
       "title": "الأثر",
-      "intro": "تُعرض هنا أرقام استخدام منشأ عند توفر بيانات يمكن التحقق منها.",
-      "published": "ستظهر هنا أول أرقام جرى التحقق منها.",
+      "intro": "ننشر هنا الأرقام التي نتحقق منها عن استخدام «منشأ» عند توفرها.",
+      "published": "ستظهر هنا أولى أرقام الاستخدام بعد التحقق منها.",
       "launched": "تاريخ الإطلاق"
     }
   }

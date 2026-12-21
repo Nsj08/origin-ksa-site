@@ -1,0 +1,241 @@
+---
+import { valveTypes, matchingValveTypes } from '../../../lib/valve-types';
+import { makers } from '../../../lib/makers';
+import Layout from '../../../components/Layout.astro';
+import guidance from '../../../content/guidance.json';
+import products from '../../../data/products.json';
+import { url, absolute } from '../../../lib/site';
+import { languages, t, type Language, type Product } from '../../../lib/ui';
+
+export function getStaticPaths() {
+  return languages.flatMap(lang => (products as Product[]).map(product => ({
+    params: { lang, hs6: product.hs6 }, props: { product },
+  })));
+}
+
+const lang = Astro.params.lang as Language;
+const { product } = Astro.props as { product: Product };
+const sheet = (key: string) => t(lang, 'sheet.' + key);
+const productPath = `${lang}/product/${product.hs6}/`;
+const path = `supplier-questions/${product.hs6}/`;
+const parts = ['841391', '841392', '848190'];
+const specKey = parts.includes(product.hs6) ? 'askPart' : product.hs6 === '841382' ? 'askElevator'
+  : product.family === 'valves' ? 'askValve' : 'askPump';
+// Include both translations at build time. A supplier's language can differ from the buyer's.
+function requestCopy(locale: Language) {
+  const line = (key: string) => t(locale, 'sheet.' + key);
+  return {
+    lead: line('messageLead').replace('{group}', product.name[locale]).replace('{code}', product.hs6),
+    clarify: product.hs6 === '841350' ? line('pumpClarify') : '',
+    dosing: product.hs6 === '841350' ? line('dosingClarify') : '',
+    mechanism: product.hs6 === '841350' ? line('pumpDetail') : '',
+    spec: line(specKey), origin: line('askOrigin'), reference: line('referenceLine'), tender: line('askTender'),
+    size: line('sizeLead'), sized: line('askSized'), typed: line('askTyped'), intro: line('typeLead'),
+    check: product.hs6 === '848130' ? t(locale,'compare.check') : '',
+  };
+}
+const initial = requestCopy(lang);
+const baseMessage = initial.clarify ? initial.clarify + '\n\n' + initial.mechanism : initial.lead + '\n\n' + initial.spec + '\n' + initial.origin;
+const sources = product.makers.map(maker => {
+  const profile = makers.find(m => m.groups.length === 1 && m.groups[0] === product.hs6 && m.name.en === maker.name);
+  return { maker, scope: profile ? matchingValveTypes(profile.productTypes) : [] };
+});
+---
+<Layout lang={lang} path={path} title={sheet('title') + ' · ' + product.name[lang]} description={sheet('exactModel')}>
+  <article class="wrap reading-page supplier-sheet" data-question-sheet>
+    <a class="touch-link screen-only" href={url(productPath)}>{sheet('back')}</a>
+    <a class="touch-link screen-only" data-compare-link href={url(lang+'/compare/')}>{t(lang,'compare.title')}</a>
+    <header>
+      <h1>{sheet('title')}</h1>
+      <p class="lede">{product.name[lang]} · <bdi>{product.hs6}</bdi></p>
+      <p>{sheet('exactModel')}</p>
+    </header>
+    <section class="request" aria-labelledby="supplier-request-title">
+      <h2 id="supplier-request-title">{sheet('messageLabel')}</h2>
+      {initial.clarify && <p class="screen-only">{sheet('pumpIntro')}</p>}
+      <div class="reference-controls screen-only" data-sheet-controls hidden>
+        {initial.clarify && <label class="tender-choice"><input type="checkbox" data-pump-confirm />{sheet('pumpConfirmed')}</label>}
+        {product.hs6==='848180' && <label>{sheet('valveType')}
+          <select data-kind>
+            <option value="">{sheet('typePrompt')}</option>
+            {Object.keys(valveTypes).map(kind => <option value={kind} data-en={t('en','compare.'+kind)} data-ar={t('ar','compare.'+kind)}>{t(lang,'compare.'+kind)}</option>)}
+          </select>
+        </label>}
+        {specKey==='askValve' && <label>{sheet('size')}
+          <input type="text" maxlength="24" dir="auto" autocomplete="off" data-size />
+        </label>}
+        <label for="model-reference">{sheet('modelLabel')}</label>
+        <input type="text" id="model-reference" maxlength="96" autocomplete="off" dir="auto" aria-describedby="reference-privacy">
+        <p class="small" id="reference-privacy">{sheet('localOnly')}</p>
+        <label class="tender-choice"><input type="checkbox" id="tender-enquiry">{sheet('forTender')}</label>
+        <label>{sheet('language')}
+          <select data-sheet-language autocomplete="off">
+            {languages.map(locale => <option value={locale} lang={locale} selected={lang===locale} data-copy={JSON.stringify(requestCopy(locale))}>
+              {t(locale === 'en' ? 'ar' : 'en','nav.language')}
+            </option>)}
+          </select>
+        </label>
+      </div>
+      <textarea class="screen-only" aria-labelledby="supplier-request-title" id="supplier-message" rows="6" readonly>{baseMessage}</textarea>
+      <p class="print-only print-message" data-print-message>{baseMessage}</p>
+      <div class="product-actions screen-only">
+        <button type="button" class="action" data-question-sheet-copy data-success={sheet('copied')} data-error={sheet('copyError')} hidden>{sheet('copy')}</button>
+        <button type="button" class="action secondary" data-question-sheet-print hidden>{sheet('print')}</button>
+      </div>
+      <p class="small screen-only" aria-live="polite" data-sheet-result></p>
+    </section>
+    <section class="source-summary" aria-labelledby="sheet-evidence">
+      <h2 id="sheet-evidence">{sheet('evidenceTitle')}</h2>
+      {sources.map(({maker, scope}) => <div data-scope={scope.join(' ')}>
+        <p><strong><bdi>{lang === 'ar' && maker.name_ar ? maker.name_ar : maker.name}</bdi></strong></p>
+        <p>{lang === 'ar' && maker.claim_ar ? maker.claim_ar : maker.claim}</p>
+        <p class="source-note"><a href={maker.source} rel="noopener noreferrer" data-origin-count="maker-source">{sheet('makerSource')}</a>
+          {' · '}{t(lang,'common.checked')}{' '}<time datetime={maker.checked}><bdi>{maker.checked}</bdi></time></p>
+      </div>)}
+      {sources.length ? <>
+        <p data-scope-limit>{sheet(product.hs6 === '848180' ? 'broadValveLimit' : 'evidenceLimit')}</p>
+        <p hidden data-uncovered>{t(lang,'compare.uncovered')}</p>
+      </> : <p>{sheet('noEvidence')}</p>}
+    </section>
+    <section aria-labelledby="sheet-checklist">
+      <h2 id="sheet-checklist">{sheet('checklist')}</h2>
+      <ol>{['matchDatasheet','matchFactory','matchLicence','matchTender'].map(key => <li>{sheet(key)}</li>)}</ol>
+      <p class="small">{guidance.listPending[lang]}</p>
+    </section>
+    <p class="print-only source-note">{t(lang,'seo.brand')} · <a href={absolute(productPath)}><bdi>{absolute(productPath)}</bdi></a></p>
+  </article>
+</Layout>
+<style>
+  .supplier-sheet > a { margin-inline-end: 1.25rem; }
+  .reference-controls select { display:block; margin-block: 0.25rem .75rem; padding: 0 .5rem; background:var(--white); border:1px solid var(--control); width:100%; }
+  .reference-controls label input { font-weight:400; }
+  .request {
+    margin-block: 1.7rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--rule);
+    border-block-start: 3px solid var(--accent);
+    background: var(--white);
+  }
+  .request h2 { margin-block-start: 0; }
+  .request label { font-weight: 600; }
+  .reference-controls input[type="text"], .request textarea {
+    display: block;
+    inline-size: 100%;
+    border: 1px solid var(--control);
+    border-radius: 4px;
+    padding: 0.6rem 0.75rem;
+    color: var(--ink);
+    background: var(--white);
+    font: inherit;
+  }
+  .reference-controls input[type="text"] { margin-block: 0.25rem; }
+  .tender-choice { display: flex; align-items: center; gap: 0.6rem; min-block-size: 44px; cursor: pointer; }
+  .tender-choice input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--accent); }
+  .request textarea { field-sizing: content; min-block-size: 8rem; resize: vertical; margin-block: 0.5rem 1rem; background: var(--paper); }
+  [data-sheet-result]:empty { margin: 0; }
+  .source-summary p { margin-block-end: 0.5rem; }
+  .supplier-sheet li { margin-block-end: 0.5rem; }
+  @media print {
+    .supplier-sheet { padding-block: 0; }
+    .supplier-sheet h1 { font-size: 20pt; }
+    .supplier-sheet :is(p, li) { font-size: 10pt; line-height: 1.28; margin-block: 0 2pt; }
+    :global([dir=rtl]) .supplier-sheet :is(p, li) { line-height: 1.38; }
+    .supplier-sheet .source-note { font-size: 9pt; }
+    .supplier-sheet ol { margin-block: 2pt; }
+    [data-scope] { break-inside: avoid; }
+    .supplier-sheet h2 { margin-block: 5pt 3pt; font-size: 12pt; }
+    .request { margin-block: 5pt; padding: 4pt 8pt; }
+    .request h2 { margin-block-start: 0; }
+    .print-message { white-space: pre-line; overflow-wrap: anywhere; }
+    .supplier-sheet li { margin-block-end: 2pt; break-inside: avoid; }
+    .source-summary p { margin-block-end: 2pt; }
+  }
+</style>
+<script>
+  import { cleanReference } from '../../../lib/quotation';
+  const tools = document.querySelector<HTMLElement>('[data-question-sheet]');
+  if (tools) {
+    const copy = tools.querySelector<HTMLButtonElement>('[data-question-sheet-copy]')!;
+    const print = tools.querySelector<HTMLButtonElement>('[data-question-sheet-print]')!;
+    const message = tools.querySelector<HTMLTextAreaElement>('#supplier-message')!;
+    const model = tools.querySelector<HTMLInputElement>('#model-reference')!;
+    const tender = tools.querySelector<HTMLInputElement>('#tender-enquiry')!;
+    const confirmed = tools.querySelector<HTMLInputElement>('[data-pump-confirm]');
+    const printMessage = tools.querySelector<HTMLElement>('[data-print-message]')!;
+    const status = tools.querySelector<HTMLElement>('[data-sheet-result]')!;
+    const sendAction = (detail: 'question-sheet-copy' | 'question-sheet-print') => {
+      tools.dispatchEvent(new CustomEvent('origin:buyer-action', { detail, bubbles: true }));
+    };
+    const output = tools.querySelector<HTMLSelectElement>('[data-sheet-language]')!;
+    const size = tools.querySelector<HTMLInputElement>('[data-size]');
+    const type = tools.querySelector<HTMLSelectElement>('[data-kind]');
+    const scopes = [...tools.querySelectorAll<HTMLElement>('[data-scope]')];
+    const limit = tools.querySelector<HTMLElement>('[data-scope-limit]');
+    const pending = tools.querySelector<HTMLElement>('[data-uncovered]');
+    const compare = tools.querySelector<HTMLAnchorElement>('[data-compare-link]')!;
+    if (type && [...type.options].some(o=>o.value===location.hash.slice(1))) type.value = location.hash.slice(1);
+    function updateRequest() {
+      const reference = cleanReference(model.value);
+      const dimension = cleanReference(size?.value || '');
+      const language = output.value;
+      const words = JSON.parse(output.selectedOptions[0].dataset.copy!) as Record<string,string>;
+      const item = type?.value ? type.selectedOptions[0].dataset[language] : words.check;
+      const clarify = confirmed && !confirmed.checked;
+      tender.disabled = Boolean(clarify);
+      tender.parentElement!.hidden = Boolean(clarify);
+      const question = location.hash === '#dosing' ? words.dosing : words.clarify;
+      const lines = [clarify ? question : item ? words.intro : words.lead];
+      if (item) lines.push(item);
+      if (dimension) lines.push(words.size + ' — \u2068' + dimension + '\u2069');
+      if (reference) lines.push(words.reference + ' — \u2068' + reference + '\u2069');
+      if (clarify) lines.push('', words.mechanism);
+      else lines.push('', size && item ? (dimension ? words.sized : words.typed) : words.spec, words.origin);
+      const hint = type?.value || (words.check ? 'check' : '');
+      compare.setAttribute('href', compare.pathname + (hint ? '#' + encodeURIComponent(hint) : ''));
+      for (const scope of scopes) {
+        scope.hidden = Boolean(type?.value && !scope.dataset.scope!.split(' ').includes(type.value));
+      }
+      if (pending && limit) {
+        pending.hidden = scopes.some(scope => !scope.hidden);
+        limit.hidden = !pending.hidden;
+      }
+      if (!clarify && tender.checked) lines.push(words.tender);
+      for (const node of [message,printMessage]) {
+        node.lang = language;
+        node.dir = language === 'ar' ? 'rtl' : 'ltr';
+      }
+      message.value = lines.join('\n');
+      printMessage.textContent = message.value;
+      status.textContent = '';
+    }
+    if (confirmed) {
+      confirmed.checked = false;
+      confirmed.addEventListener('change', updateRequest);
+      window.addEventListener('hashchange', updateRequest);
+    }
+    size?.addEventListener('input',updateRequest);
+    type?.addEventListener('change',updateRequest);
+    output.addEventListener('change', updateRequest);
+    model.addEventListener('input', updateRequest);
+    tender.addEventListener('change', updateRequest);
+    updateRequest();
+    tools.querySelector<HTMLElement>('[data-sheet-controls]')!.hidden = false;
+    copy.hidden = print.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        const text = message.value;
+        await navigator.clipboard.writeText(text);
+        if (message.value === text) status.textContent = copy.dataset.success ?? '';
+        sendAction('question-sheet-copy');
+      } catch {
+        message.focus();
+        message.select();
+        status.textContent = copy.dataset.error ?? '';
+      }
+    });
+    print.addEventListener('click', () => {
+      sendAction('question-sheet-print');
+      window.print();
+    });
+  }
+</script>

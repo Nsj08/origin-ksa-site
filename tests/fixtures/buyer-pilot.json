@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "version": "synthetic-ui-test",
+  "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-03"
+  },
+  "sessions": 3,
+  "businesses": 2,
+  "tasks": {
+    "find_group": {
+      "success": 2,
+      "assisted": 1,
+      "blocked": 0,
+      "skipped": 0,
+      "attempted": 3,
+      "timed_successes": 2,
+      "median_seconds": 70.5
+    },
+    "check_evidence": {
+      "success": 0,
+      "assisted": 0,
+      "blocked": 0,
+      "skipped": 3,
+      "attempted": 0,
+      "timed_successes": 0,
+      "median_seconds": null
+    },
+    "prepare_enquiry": {
+      "success": 1,
+      "assisted": 0,
+      "blocked": 1,
+      "skipped": 1,
+      "attempted": 2,
+      "timed_successes": 0,
+      "median_seconds": null
+    }
+  },
+  "follow_up": {
+    "responses": 1,
+    "used": 0,
+    "through": "2026-12-05"
+  }
+}

@@ -4,10 +4,10 @@ import path from 'node:path';
 import settings from '../../site.config.json' with { type: 'json' };
 import english from '../../src/i18n/en.json' with { type: 'json' };
 import arabic from '../../src/i18n/ar.json' with { type: 'json' };
-const issuesUrl = !settings.mailboxEnabled && !settings.feedbackFormUrl && settings.publicRepositoryUrl
+const issuesUrl = settings.publicRepositoryUrl
   ? settings.publicRepositoryUrl.replace(/\/$/, '') + '/issues' : '';
 const products = JSON.parse(readFileSync(new URL('../../src/data/products.json', import.meta.url), 'utf8')) as { hs6: string }[];
-const pages=['','product/848180/','browse/','methods/','questions/','glossary/','about/','impact/','changelog/','privacy/','terms/','404/'];
+const pages=['','guide/','compare/','product/848180/','browse/','methods/','questions/','glossary/','about/','impact/','changelog/','privacy/','terms/','404/'];
 for (const lang of ['en','ar']) {
   const copy = lang === 'ar' ? arabic : english;
   test(lang+' page types, viewport, keyboard and accessibility',async({page},info)=>{
@@ -100,11 +100,10 @@ for (const lang of ['en','ar']) {
       const targetCopy = target === 'ar' ? arabic : english;
       await expect(correction).toContainText(targetCopy['common.publicFeedbackNotice']);
       await expect(correction.getByRole('link', {name:targetCopy['common.publicFeedbackLink']})).toHaveAttribute('href',issuesUrl);
-    } else if (settings.feedbackFormUrl) {
-      await expect(correction.locator('a').first()).toHaveAttribute('href',settings.feedbackFormUrl);
-    } else if (settings.mailboxEnabled) {
-      await expect(correction.locator('a')).toHaveAttribute('href','mailto:' + settings.email + '?subject=Origin%20KSA%20848180');
-    } else {
+    }
+    if (settings.mailboxEnabled) {
+      await expect(correction.locator('a').first()).toHaveAttribute('href','mailto:' + settings.email + '?subject=Origin%20KSA%20848180');
+    } else if (!issuesUrl) {
       await expect(correction.locator('a')).toHaveCount(0);
     }
     await page.emulateMedia({media:'print'}); await expect(page.locator('h1')).toBeVisible();
@@ -204,6 +203,10 @@ test('English and Arabic print summaries fit one A4 page', async ({page, browser
       const route = `/${lang}/product/${hs6}/`;
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
+      const citation = page.locator('.product-body .source-note:visible:has(a[data-origin-count="official-link"])');
+      await expect(citation, route).toHaveCount(1);
+      await expect(citation.locator('a'), route).toHaveCount(2);
+      await expect(page.locator('.product-body p.print-only a'), route).toBeVisible();
       const pdf = await page.pdf({format:'A4', preferCSSPageSize:true});
       expect.soft(pdf.toString('latin1'), route).toMatch(/\/Count 1\b/);
     }

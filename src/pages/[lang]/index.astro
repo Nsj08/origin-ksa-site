@@ -1,6 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';
 import Search from '../../components/Search.astro';
+import { makers } from '../../lib/makers';
 import data from '../../data/products.json';
 import {tradeQuery} from '../../lib/trade';
 import { url } from '../../lib/site';
@@ -25,15 +26,24 @@ const h = (key: string) => t(lang, `home.${key}`);
         <h1>{h('title')}</h1>
         <p class="lede">{h('intro')}</p>
         <Search lang={lang} examples />
+        <div class="buyer-links">
+          <a class="touch-link" href={url(lang+'/compare/')}>{t(lang,'compare.title')}</a>
+          <a class="touch-link" href={url(lang+'/guide/')}>
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6Zm0 0v15"/>
+            </svg>
+            {t(lang,'common.guide')}
+          </a>
+        </div>
       </div>
       <img class="hero-art" src={url('pump-illustration.svg')} width="480" height="400" alt="" />
     </div>
   </section>
-  <section class="section-block wrap home-steps">
-    <h2>{h('how')}</h2>
-    <ol role="list">
-      {[1,2,3].map((n) => <li><strong>{h(`step${n}`)}</strong><span>{h(`step${n}body`)}</span></li>)}
-    </ol>
+  <section class="section-block wrap home-makers">
+    <h2>{t(lang,'makers.homeHeading')}</h2>
+    <p>{t(lang,'makers.coverage').replace('{n}',String(new Set(makers.flatMap(m=>m.groups)).size)).replace('{total}',String(products.length))}</p>
+    {makers.map(m=><p><a class="touch-link" href={url(lang+'/maker/'+m.id+'/')}><bdi>{m.name[lang]}</bdi></a> · {m.city[lang]}</p>)}
+    <a class="touch-link" href={url(lang+'/makers/')}>{t(lang,'makers.title')}</a>
   </section>
   <section class="section-block wrap">
     <h2>{h('concentration')}</h2>

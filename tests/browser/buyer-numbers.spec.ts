@@ -15,7 +15,7 @@ for (const lang of ['en', 'ar'] as const) {
     const cards = page.locator('.answer-grid article');
     await expect(cards).toHaveCount(4);
     await expect(cards.nth(2).getByRole('heading')).toHaveText(lang === 'ar'
-      ? 'إلى أي مدى تعتمد الواردات على دول قليلة؟'
+      ? 'هل تعتمد واردات هذه الفئة على عدد قليل من البلدان؟'
       : 'Do imports rely on a few countries?');
     const evidence = cards.nth(2).locator('summary');
     await evidence.focus();

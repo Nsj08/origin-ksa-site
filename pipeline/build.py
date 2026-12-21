@@ -34,7 +34,7 @@ NONCOUNTRY_CODES = {129, 221, 290, 471, 472, 473, 490, 527, 568, 577, 636, 637,
 UNSPECIFIED_NAME = {"en": "Unspecified", "ar": "غير محدد"}
 DOMESTIC_NOTE = {
     "en": "No domestic production volumes are available here, so the share of Saudi demand met by imports is unknown.",
-    "ar": "لا تتوفر هنا بيانات عن حجم الإنتاج المحلي، لذلك لا نعرف حصة الواردات من الطلب السعودي.",
+    "ar": "لا تتوفر لدينا بيانات عن حجم الإنتاج المحلي. لذلك لا يمكننا حساب نسبة الطلب في السعودية التي تغطيها الواردات.",
 }
 
 
@@ -213,16 +213,20 @@ def observations(rows, year, hs6, references, arabic_names):
     return partners, world, SCOPE_REVISIONS[revisions.pop()]
 
 
+def scope_notes(config, notes):
+    scope = config.get("notes", notes.get(config["hs6"], {}))
+    return {lang: f"{scope.get(lang, '')} {DOMESTIC_NOTE[lang]}".strip()
+            for lang in ("en", "ar")}
+
+
 def make_product(config, notes, years, history):
     code = config["hs6"]
     revisions = sorted({year["revision"] for year in years})
     accessed = max((year["accessed"] for year in years), default=None)
     name = {lang: config["name"][lang] for lang in ("en", "ar")}
-    scope_note = config.get("notes", notes.get(code, {}))
     return {
         "hs6": code, "family": config["family"], "name": name,
-        "notes": {lang: f"{scope_note.get(lang, '')} {DOMESTIC_NOTE[lang]}".strip()
-                  for lang in ("en", "ar")},
+        "notes": scope_notes(config, notes),
         "classification": "HS 2022",
         "content_type": "guidance",
         "source": {"url": SOURCE, "accessed": accessed, "revision": " / ".join(revisions) or None},

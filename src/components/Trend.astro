@@ -1,6 +1,6 @@
 ---
 import TradeSource from './TradeSource.astro';
-import {money, percent, tableShare, wholeDollars, t, type Language, type Product} from '../lib/ui';
+import {money, percent, tableShare, wholeDollars, wholeRiyals, t, type Language, type Product} from '../lib/ui';
 interface Props { lang: Language; product: Product }
 const {lang, product} = Astro.props;
 const years = product.years.slice(-5);
@@ -43,8 +43,8 @@ const metrics = [
             })}
           </svg>
           <figcaption class="source-note">
-            {first[key] !== null && <><bdi>{first.year}</bdi> · <bdi>{format(first[key])}</bdi></>}
-            {last !== first && last[key] !== null && <> / <bdi>{last.year}</bdi> · <bdi>{format(last[key])}</bdi></>}
+            {first[key] !== null && <><bdi>{first.year}</bdi> · <bdi>{format(first[key])}</bdi>{key === 'total' && <> · <bdi>{money(first.total,lang,'SAR')}</bdi></>}</>}
+            {last !== first && last[key] !== null && <> / <bdi>{last.year}</bdi> · <bdi>{format(last[key])}</bdi>{key === 'total' && <> · <bdi>{money(last.total,lang,'SAR')}</bdi></>}</>}
           </figcaption>
         </figure>;
       })}
@@ -54,10 +54,11 @@ const metrics = [
       <div class="table-scroll" role="region" tabindex="0" aria-label={p('trend')}>
         <table>
           <caption>{p('trend')}</caption>
-          <thead><tr><th scope="col">{t(lang,'common.year')}</th><th scope="col">{p('value')}</th><th scope="col">{p('trendShare')}</th><th scope="col">{t(lang,'browse.atDate')}</th></tr></thead>
+          <thead><tr><th scope="col">{t(lang,'common.year')}</th><th scope="col">{p('value')}</th><th scope="col">{p('trendShare')}</th><th scope="col">{t(lang,'browse.atDate')}</th><th scope="col">{p('sarValue')}</th></tr></thead>
           <tbody>{years.map(({year,total,top1,accessed}) => <tr>
             <th scope="row"><bdi>{year}</bdi></th><td><bdi>{wholeDollars(total,lang)}</bdi></td>
             <td>{top1 === null ? t(lang,'common.pending') : <bdi>{tableShare(top1,lang)}</bdi>}</td><td>{accessed || product.source.accessed ? <bdi dir="ltr">{accessed ?? product.source.accessed}</bdi> : t(lang,'common.pending')}</td>
+            <td><bdi>{wholeRiyals(total,lang)}</bdi></td>
           </tr>)}</tbody>
         </table>
       </div>

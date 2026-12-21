@@ -1,0 +1,35 @@
+---
+import { absolute, url } from '../lib/site';
+import { t, type Language } from '../lib/ui';
+
+interface Props {
+  lang: Language;
+  kind: 'indicators' | 'makers';
+}
+const { lang, kind } = Astro.props;
+const page = absolute(`${lang}/${kind === 'indicators' ? 'methods' : 'makers'}/`);
+---
+<section id="dataset" itemscope itemtype="https://schema.org/Dataset" itemid={page + '#dataset'}>
+  <meta itemprop="url" content={page} />
+  <meta itemprop="license" content="https://creativecommons.org/licenses/by/4.0/" />
+  <meta itemprop="inLanguage" content="en" />
+  <meta itemprop="inLanguage" content="ar" />
+  <h2 itemprop="name">{t(lang,`dataset.${kind}Name`)}</h2>
+  <p itemprop="description">{t(lang,`dataset.${kind}Description`)}</p>
+  <p>
+    <span itemprop="distribution" itemscope itemtype="https://schema.org/DataDownload">
+      <meta itemprop="encodingFormat" content="text/csv" />
+      <a class="touch-link" itemprop="contentUrl" href={url(`${kind}.csv`)} data-origin-count="csv-download" download>
+        {t(lang,kind === 'indicators' ? 'browse.download' : 'makers.csv')}
+      </a>
+    </span>
+    {kind === 'makers' && <>
+      {' · '}
+      <span itemprop="distribution" itemscope itemtype="https://schema.org/DataDownload">
+        <meta itemprop="encodingFormat" content="application/json" />
+        <a class="touch-link" itemprop="contentUrl" href={url('makers.json')} download>{t(lang,'makers.json')}</a>
+      </span>
+    </>}
+  </p>
+  <slot />
+</section>

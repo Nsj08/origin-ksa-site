@@ -267,7 +267,7 @@
   "product.correctionForm": "Open the correction form",
   "article.maintenance": "Maintenance",
   "article.emailPrivacyTitle": "Corrections by email",
-  "article.emailPrivacyBody": "If you send us an email, we receive your email address, message and any attachments you choose to send. We use them to review your request and reply. Gmail processes these messages under Google’s privacy policy. Send only the details needed for your request.",
+  "article.emailPrivacyBody": "If you send us an email, we receive your email address, message and any attachments you choose to send. We use them to review your request and reply. Our email provider, Namecheap, processes these messages under its privacy policy. Send only the details needed for your request.",
   "product.reportByEmail": "Send a correction by email",
   "search.maker": "We reviewed the source for this listing. Check which products and factory it names.",
   "makerFilter.label": "Filter makers by valve type",

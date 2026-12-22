@@ -21,13 +21,13 @@ test('bilingual changelog and correction routes work at 375px without JavaScript
 
     await page.goto(`/${lang}/about/#contact`);
     const links = page.locator('#contact a');
-    await expect(links.first()).toHaveAttribute('href', 'mailto:originksa@gmail.com');
+    await expect(links.first()).toHaveAttribute('href', 'mailto:hello@originksa.com');
     await expect(page.locator('#contact').getByRole('link', { name: copy['common.publicFeedbackLink'] }))
       .toHaveAttribute('href', 'https://github.com/Nsj08/origin-ksa-site/issues');
 
     await page.goto(`/${lang}/privacy/`);
     await expect(page.getByText(copy['article.emailPrivacyBody'])).toBeVisible();
     await expect(page.getByRole('link', { name: copy['article.mailProviderPrivacy'] }))
-      .toHaveAttribute('href', 'https://policies.google.com/privacy');
+      .toHaveAttribute('href', 'https://www.namecheap.com/legal/general/privacy-policy/');
   }
 });

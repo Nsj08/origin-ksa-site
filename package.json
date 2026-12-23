@@ -21,7 +21,7 @@
     "eval:search": "node eval/search.mjs"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-sans": "5.3.0",
+    "@fontsource/ibm-plex-sans": "5.3.1",
     "@fontsource/ibm-plex-sans-arabic": "5.3.0",
     "astro": "7.4.13",
     "fuse.js": "7.5.0"
